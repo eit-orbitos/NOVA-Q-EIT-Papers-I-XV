@@ -1,0 +1,4 @@
+independence ['011', '001', '101']
+p 5 residue order over cubic extension 6 formal torsion excluded by e=3<p-1
+p 7 residue order over cubic extension 12 formal torsion excluded by e=3<p-1
+PASS. Finite data for the strict local bound.

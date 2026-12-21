@@ -1,0 +1,36 @@
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+
+Copyright (c) 2026 Toni Mladenovski and Mihail Mladenski. All rights reserved except as licensed below or otherwise provided by law.
+
+NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)
+Toni Mladenovski (ORCID 0009-0009-8343-662X) and Mihail Mladenski
+December 21, 2026
+
+LICENSE AND ATTRIBUTION
+
+The authors offer their original material in this edition under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0). This offer covers their manuscripts, original data contributions, certificates and original software scripts to the extent they hold the relevant rights.
+
+License summary
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Full legal code
+https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en
+
+You may copy and share the unadapted material for noncommercial purposes under the license. Credit Toni Mladenovski and Mihail Mladenski, identify the work, include a link to the license and retain the notices and source information required by the license. The authors ask that you cite the official DOI for the edition used once it is published.
+
+The license allows private noncommercial adaptations. It does not authorize sharing adapted material or using the licensed material commercially. The legal code governs.
+
+COMMERCIAL LICENSING AND PERMISSIONS
+
+For commercial products, proprietary AI model training, enterprise AI use or distribution of adaptations, please contact Toni Mladenovski for prior written permission where those uses require authorization. This request includes uses of the authors’ texts, mathematical definitions as expressed in the work, datasets, certificates and software scripts. It is a permissions notice from the authors. It adds no restrictions to the Creative Commons license.
+
+Toni Mladenovski
+https://orcid.org/0009-0009-8343-662X
+
+SCOPE AND PREVIOUS EDITIONS
+
+This notice applies to the material supplied in this edition. Third-party rights, public-domain material, unprotected facts and ideas, and applicable exceptions and limitations remain unaffected. Rights already granted under earlier licenses remain in effect for material covered by those grants.
+
+Earlier editions of the 15 manuscripts
+https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/5c58669b45cc6eecdcd7bc32439c376872f2b9ff
+https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/5284d6c0e57a72d20ed0ad1c5f24cfc2ab8856f7

@@ -1,7 +1,6 @@
 {
-  "title": "NOVA Q / EIT Research Series (Papers I–XV)",
-  "description": "This collection brings together fifteen English preprints by Toni Mladenovski and Mihail Mladenski, comprising 118 pages. The papers examine formal proof checking, rank and leading-coefficient evidence for the Birch and Swinnerton-Dyer conjecture, isogenies, Mordell–Weil lattices and the 5D atlas of 23,661 elliptic curve models. The final papers discuss spherical forecasts, pair separation and a six-dimensional arithmetic model. The individual papers state their assumptions and distinguish numerical tests from proofs. This edition keeps the manuscripts unchanged and updates the terms offered for reuse. The authors offer their original texts and data in this edition under CC BY-NC 4.0 and any accompanying original software under PolyForm Noncommercial 1.0.0. Earlier license grants and third-party rights remain in effect.",
-  "version": "2026.12.21-nc1",
+  "title": "NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)",
+  "version": "V0.2-R01-ND1",
   "creators": [
     {
       "name": "Mladenovski, Toni",
@@ -11,17 +10,19 @@
       "name": "Mladenski, Mihail"
     }
   ],
-  "license": "cc-by-nc-4.0",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "access_right": "open",
-  "language": "eng",
   "keywords": [
     "Elliptic curves",
     "Birch and Swinnerton-Dyer conjecture",
-    "Mordell-Weil lattices",
-    "Isogenies",
+    "Mordell-Weil lattice",
+    "Tate-Shafarevich group",
+    "2-saturation",
+    "Arb interval arithmetic",
     "NOVA Q / EIT",
-    "Geometric forecasts"
-  ]
+    "5D Mordell-Weil Atlas"
+  ],
+  "description": "This dataset accompanies fifteen English preprints by Toni Mladenovski and Mihail Mladenski. The 5D Mordell–Weil Energy-Information Atlas contains 23,661 labeled elliptic curve models over the rationals with conductor below one million. The extension adds 14,173 models to a baseline of 9,488. Of the added point tuples, 3,967 required index corrections. Derived rational points provide checkable evidence for rank lower bounds and saturation at two on the additions. The release documents the precision of two numerical comparisons using PARI and distinguishes sensitivity to the height determinant from uncertainty in the analytic inputs.\n\nAcross twelve decision and noise scenarios, the five recorded coordinates give 423 colliding pair occurrences. A three-bit label computed from the Weierstrass invariants separates every pair within each scenario. A group of eight models shows that three fixed bits are necessary for this catalogue. With the conductor supplied separately, one bit suffices. Paper XV develops a separate six-dimensional weighting model and illustrates it on five curves.\n\nLocal Study R01 examines the 5- and 7-primary parts of the Tate–Shafarevich group for the Stewart–Top specialization at t = 2, of conductor 36,018,675, outside the atlas range. It also presents bounds for 234446.a1 at the twelve primes from 5 through 43. These arguments await independent mathematical review. The calculations leave the general Birch and Swinnerton-Dyer conjecture open.\n\nThe authors offer the original manuscripts, documentation, data and verification software in this edition under CC BY-NC-ND 4.0. Earlier license grants remain in effect. Third-party materials retain their own terms.",
+  "license": "cc-by-nc-nd-4.0",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "language": "eng"
 }

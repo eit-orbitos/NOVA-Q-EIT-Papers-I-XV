@@ -1,0 +1,39 @@
+{
+  "title": "NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)",
+  "version": "V0.2-R01-ND1",
+  "resource_type": "Dataset",
+  "creators": [
+    {
+      "name": "Mladenovski, Toni",
+      "orcid": "0009-0009-8343-662X"
+    },
+    {
+      "name": "Mladenski, Mihail"
+    }
+  ],
+  "description": "This dataset accompanies fifteen English preprints by Toni Mladenovski and Mihail Mladenski. The 5D Mordell–Weil Energy-Information Atlas contains 23,661 labeled elliptic curve models over the rationals with conductor below one million. The extension adds 14,173 models to a baseline of 9,488. Of the added point tuples, 3,967 required index corrections. Derived rational points provide checkable evidence for rank lower bounds and saturation at two on the additions. The release documents the precision of two numerical comparisons using PARI and distinguishes sensitivity to the height determinant from uncertainty in the analytic inputs.\n\nAcross twelve decision and noise scenarios, the five recorded coordinates give 423 colliding pair occurrences. A three-bit label computed from the Weierstrass invariants separates every pair within each scenario. A group of eight models shows that three fixed bits are necessary for this catalogue. With the conductor supplied separately, one bit suffices. Paper XV develops a separate six-dimensional weighting model and illustrates it on five curves.\n\nLocal Study R01 examines the 5- and 7-primary parts of the Tate–Shafarevich group for the Stewart–Top specialization at t = 2, of conductor 36,018,675, outside the atlas range. It also presents bounds for 234446.a1 at the twelve primes from 5 through 43. These arguments await independent mathematical review. The calculations leave the general Birch and Swinnerton-Dyer conjecture open.\n\nThe authors offer the original manuscripts, documentation, data and verification software in this edition under CC BY-NC-ND 4.0. Earlier license grants remain in effect. Third-party materials retain their own terms.",
+  "keywords": [
+    "Elliptic curves",
+    "Birch and Swinnerton-Dyer conjecture",
+    "Mordell-Weil lattice",
+    "Tate-Shafarevich group",
+    "2-saturation",
+    "Arb interval arithmetic",
+    "NOVA Q / EIT",
+    "5D Mordell-Weil Atlas"
+  ],
+  "languages": [
+    "English",
+    "Macedonian"
+  ],
+  "related_identifier": {
+    "url": "https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV",
+    "relation": "Is supplemented by",
+    "scope": "Individual English preprints"
+  },
+  "licenses_by_material": {
+    "original_texts_and_original_data": "CC-BY-NC-ND-4.0",
+    "original_software": "CC-BY-NC-ND-4.0",
+    "other_materials": "See LICENSE.txt and atlas/ecdata-LICENSE.txt"
+  }
+}

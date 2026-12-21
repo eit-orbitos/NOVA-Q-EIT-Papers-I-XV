@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,graphicx,xcolor,fancyhdr,tikz}
+\usepackage[letterpaper,top=0.93in,bottom=0.89in,left=0.96in,right=0.96in,headheight=22pt,headsep=19pt,footskip=31pt]{geometry}
+\usepackage[colorlinks=true,urlcolor=tealtext,linkcolor=tealtext]{hyperref}
+\hypersetup{pdftitle={Prime components of Sha at t=2 and on curve 234446.a1},pdfauthor={Toni Mladenovski and Mihail Mladenski}}
+\definecolor{ink}{HTML}{192E43}
+\definecolor{bluegrey}{HTML}{445F75}
+\definecolor{tealtext}{HTML}{006D69}
+\definecolor{linegrey}{HTML}{CBDAE0}
+\definecolor{copper}{HTML}{AE4F2B}
+\definecolor{pale}{HTML}{EDF5F4}
+\definecolor{gold}{HTML}{D69F50}
+\definecolor{loss}{HTML}{596E8A}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\fontsize{8.8}{10}\selectfont\color{tealtext}NOVA Q / EIT\quad\textcolor{bluegrey}{\normalfont\sffamily RESEARCH SERIES}}
+\fancyhead[R]{\sffamily\fontsize{8.8}{10}\selectfont\color{bluegrey}BSD LOCAL STUDY\quad / \quad R01}
+\fancyfoot[L]{\sffamily\fontsize{8.5}{10}\selectfont\color{bluegrey}RESEARCH NOTE\qquad 21 DEC 2026}
+\fancyfoot[R]{\sffamily\fontsize{8.5}{10}\selectfont\color{bluegrey}ARITHMETIC SUPPLEMENT\qquad \textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegrey}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linegrey}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\newcommand{\major}[1]{\par{\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\minor}[1]{\par\addvspace{9pt}{\sffamily\bfseries\fontsize{12.5}{15.4}\selectfont\color{tealtext}#1\par}\nopagebreak}
+\newcommand{\captext}[1]{\par{\fontsize{9.4}{11.8}\selectfont\color{bluegrey}\itshape #1\par}}
+\linespread{1.04}\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\htc}{\widehat h}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proofend}{\hfill$\square$\par}
+\newcommand{\result}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\small\color{tealtext}#1}}\par\medskip\endgroup}
+\newcommand{\tblstart}{\par\begingroup\small\sffamily\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}}
+\newcommand{\tblend}{\end{tabular*}\par\endgroup}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\shead}[1]{{\sffamily\bfseries\small\color{tealtext}#1\par}}
+\major{Prime components of the Tate--Shafarevich group}
+\shead{Toni Mladenovski and Mihail Mladenski}
+\captext{Arithmetic supplement R01. Computer-assisted arguments for review.}
+\minor{1\quad Two different arithmetic questions}
+At $t=2$ put $m=13860=2^2 3^2\cdot5\cdot7\cdot11$. The parameter $m$ is distinct from the common conductor $A=36018675$ of the following pair:
+\[
+ F:\ Y^2=X^3+m^2,\qquad E:\ y^2=x^3-27m^2 .
+\]
+We write $\Sha(B)$ for the Tate--Shafarevich group of $B/\Q$ and $[p^\infty]$ for its $p$-primary subgroup. The finite computations in this supplement and the standard results cited below give the following proposed conclusion.
+\result{\textbf{For $p=5,7$}\quad $\dim_{\F_p}\Sel_p(F/\Q)=3$ and
+$\Sha(F)[p^\infty]=\Sha(E)[p^\infty]=0$.\\[4pt]
+The class-number argument uses the fields of individual torsion points. The two required valuations are $v_5(h_{K_5})=2$ and $v_7(h_{K_7})=2$.}
+Section 10 sets out the remaining calculation at 11 within this note. The cases at 2 and 3 are outside its scope. The two new valuations do not require either earlier descent, any numerical BSD quotient or a conjecture about the order of $\Sha$.
+\minor{A separate rank-four curve}
+For $B=234446.\mathrm{a}1$ the curve and method change. We calculate cyclotomic coefficients at the twelve primes from 5 through 43. The Iwasawa-theoretic deductions are on page 5 and in the companion notes. They concern the indicated primary groups. The complex order of vanishing for $B$ remains in $\{2,4\}$ in this work.
+\minor{How to audit the argument}
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Input & Location in this supplement & Result used\\\midrule
+Points and local data & \textsf{local.py} & lower and local bounds\\
+Degree 24 & \textsf{cmreview/PROOF.md}, \textsf{verify5.py} & $5$-valuation\\
+Degree 12 & \textsf{p7/verify7.py}, \textsf{witness7.json} & $7$-valuation\\
+Modular symbols & \textsf{rankreview/}, \textsf{kato\_audit/} & ordinary coefficients\\
+\bottomrule\tblend
+\captext{The scripts check finite data and analytic enclosures. The logical deductions require mathematical review. Neither a formal proof assistant nor an external referee has certified this supplement.}
+
+\newpage
+\major{A strict local bound at 5 and 7}
+\minor{2\quad Three global classes and one local dimension}
+Three rational points of $F$ and the tests for independence are
+\[
+\begin{array}{lll}
+P_1=(-495,8415), & P_2=(-440,10340), & P_3=(-360,12060),\\
+(q,b)=(23,10), & (29,20), &(41,16).
+\end{array}
+\]
+For each pair lift the simple root $b$ of $X^3+m^2$ to $\beta\in\Z_q$. The local squareclass of $X-\beta$ is a homomorphism with value 1 at infinity and $3\beta^2$ at $(\beta,0)$, by evaluating the cubic minus a squared line at $\beta$ and using a derivative at the exceptional point. Encoding nonsquares by 1 gives rows $011,001,101$, of rank three. Since $-m^2$ is no rational cube, $F(\Q)[2]=0$. The Mordell--Weil theorem gives rank at least three.
+ 
+For $p=5,7$, take $\pi^3=p$. Over the totally ramified cubic extension the substitution $X=\pi^2 u,\ Y=\pi^3 v$ gives good reduction $v^2=u^3+(m/p)^2$. The residue orders are respectively 6 and 12. The formal group has no $p$-torsion since $e=3<p-1$. Thus $F(\Q_p)[p]=0$. The local group contains an open copy of $\Z_p$, so $F(\Q_p)/pF(\Q_p)$ has dimension one. Write $S^0$ for the kernel of localization at $p$ on $\Sel_p(F/\Q)$. Then $\dim\Sel_p\le1+\dim S^0$.
+\minor{3\quad From the strict kernel to ideal classes}
+Let $V=F[p]$, $L=\Q(V)$ and $G=\Gal(L/\Q)$. The automorphism $(X,Y)\mapsto(\zeta_3X,Y)$ over $\Q(\zeta_3)$ has determinant one and minimal polynomial $z^2+z+1$ on $V$. Its centralizer has order $24$ at $5$ and $36$ at $7$. The image lies in that centralizer up to index two, so $p\nmid |G|$. The integral equation $y^2+3465y=x^3$ has good reduction at two with three points. The Frobenius polynomial $z^2+2$ is irreducible modulo both primes. Thus $V$ is irreducible.
+ 
+Restriction injects $S^0$ into $\Hom_G(\Cl(L)/p,V)$ by inflation--restriction and global reciprocity. Indeed the classes restrict to homomorphisms over $L$. At good primes away from $p$ the local Kummer image is unramified by smooth reduction and invertibility of $p$ on the formal kernel. At $3,5,7,11$ away from $p$ reduction is additive with component group of order at most four, so the local quotient by $p$ is zero. Here the valuations of the short-model discriminant are $11,4,4,4$ and the reductions are cuspidal. At $p$ localization vanishes by definition. Real places contribute nothing at odd order.
+ 
+For $0\ne T\in V$ let $K=\Q(T)$ and $H=\Gal(L/K)$. Each nonzero equivariant map onto $V$ remains surjective onto $V^H$ on taking $H$-invariants, by averaging. Compose with a fixed functional taking $T$ to 1. This gives an injection into the dual of $(\Cl(L)/p)^H$. Extension of ideals and norm identify the latter invariant space with $\Cl(K)/p$, since both norm composites act by $|H|$ on the appropriate spaces. Consequently
+\[
+ 3\le\dim\Sel_p(F/\Q)\le1+\dim_{\F_p}\Cl(K)/p\le1+v_p(h_K).
+\]
+When $v_p(h_K)=2$, Kummer gives $\Sha(F)[p]=0$, hence no $p$-power torsion. The degree-three isogeny with $x$-coordinate $(X^3+4m^2)/X^2$ and its dual transfer this conclusion to $E$.
+
+\newpage
+\major{The two auxiliary fields}
+\minor{4\quad Class numbers from finite-order Hecke characters}
+Write $h_D,R_D,w_D,d_D$ for the class number, regulator, number of roots of unity and absolute discriminant of a field $D$. In each case use a smaller field $J\subset K$. The two fields have the same number of real places and roots of unity. Each of the $s$ degree-two factors of $\zeta_K/\zeta_J$ has conductor $A=36018675$, with one even and one odd archimedean character. Set $b=2\pi/\sqrt A$. With $U$ the listed units including roots of unity, $I=[\mathcal O_K^\times:U]$ and $R_U=I R_K$, the analytic class number formula gives, since $h_J=1$ and $d_K/d_J=A^s$,
+\[
+ \frac{h_K}{I}=\frac{R_J}{R_U}b^{-s}\prod_{j=1}^s L_j(1).
+\]
+For $L_j(s)=\sum a_n n^{-s}$ use $f(t)=\sum a_n e^{-bnt}$ and its functional equation $f(t)=Wt^{-1}\overline{f(1/t)}$. The enclosure of $f(1)$ excludes zero, giving $W=f(1)/\overline{f(1)}$. Splitting the Mellin integral at one gives
+\[
+ L_j(1)=\sum_{n\ge1} a_n e^{-bn}/n+bW\sum_{n\ge1}\overline{a_n}E_1(bn),
+ \qquad E_1(x)=\int_x^\infty e^{-u}\,du/u.
+\]
+Use $|a_n|\le d(n)\le n$ and $E_1(x)\le e^{-x}/x$. With $r=e^{-b}$ the error on each of the three input sums through $M$ is bounded by $r^{M+1}(M+1-Mr)/(1-r)^2$. The programs add this radius before any division. This calculation uses Artin induction for characters of an abelian subgroup and the classical Hecke functional equation.
+\minor{5\quad At five}
+Here $K=\Q(Y(T)/X(T))$ has degree 24 and $J=\Q(Y(T))$ degree 8. The full group over $\Q(\zeta_3)$ is $\F_{25}^\times$, as shown by the degree-24 orbit and a real choice of $T$. Conjugation pairs exponents $j,5j$ modulo 24. Removing the degree-eight field leaves $j=1,2,4,7,8,13,14,19$ and $s=8$. The discriminants, inertia calculation, coefficients and regulator proof appear in \textsf{cmreview/PROOF.md}. The direct check in \textsf{review5/} reproduces 10,585 split-prime traces and all 240,000 coefficient multisets.
+ 
+Thirteen residue rows at 271 and 631 give $5\nmid I$. The four real embeddings give $R_K\ge1300^{-13}$ by applying the norm to $v^2-1$ for a nontorsion unit $v$. Thus $I<10^{64}$. The interval calculation yields $|h_K/I-225|<10^{-80}$. The integer $h_K-225I$ has absolute value below one and must vanish. This proves $v_5(h_K)=2$ without presuming $I=1$. The direct general-purpose class certification was too large for the present calculation. The residue method supplies the required valuation separately.
+
+\newpage
+\major{The degree-twelve calculation at seven}
+\minor{6\quad The field and its four factors}
+Choose $T$ above a root of $X^6-109771200X^3+84348014446080000$, a factor of the seventh division polynomial. There are twelve candidate points. For $u=Y(T)/X(T)$ the resultant gives an irreducible polynomial of degree twelve,
+\[
+ u^{12}-1250362575u^6+405327628989793125=0 .
+\]
+Hence $K=\Q(T)=\Q(u)$. For $\omega=e^{2\pi i/3}$ choose the embedding with $u^6=\beta=694645875+138929175\omega$. Over $k=\Q(\omega)$ this is cyclic of degree six. Put $J=\Q(u^3)$ and $J'=\Q(u^2)$. The exact discriminants in absolute value are $189$, $3A^2$, $189A^4$ for $J,J',K$. Both $J$ and $K$ contain precisely six roots of unity, checked by \textsf{nfrootsof1}. Full certification for $J$ gives $h_J=1$.
+ 
+Write $\chi(\sigma)=\sigma(u)/u$ over $k$. The quotient $\zeta_K/\zeta_J$ uses $\chi^j$ for $j=1,2,4,5$. The order-three conjugate pair has common conductor $A$ by $d_{J'}/d_k=A^2$, and the other pair by $d_K/d_J=A^4$. All primes over $3,5,7,11$ ramify for each character. Indeed the valuations of $\beta$ there are $17,2,(2,1),2$, none divisible by three. The cubic subextension ramifies at each. Consequently all corresponding local factors are one.
+ 
+At other primes $\mathfrak q$ of $k$ away from two use $\beta^{(N\mathfrak q-1)/6}$ in the residue field, identified with the corresponding sixth root of unity. At two the norm is four. The square of the character is $\omega^2$ by cubic reduction, while its cube is $-1$ since 2 has residue degree four in $J$. Thus $\chi(\mathrm{Frob}_2)=-\omega$. The script sums over both primes above a split rational prime and uses only even powers at inert primes. With $M=190000$ it gets a product of the four factors near $1.00546055576906762890642107151913$.
+\minor{7\quad Separating the exact integer}
+Five unit signatures at simple roots $72,145,169,182,196$ modulo 547 have rank five over $\F_7$, so $7\nmid I$. The five independent units have $R_U<10^9$. If the first five weighted logs of a nontorsion unit $v$ were all below $4\cdot10^{-8}$ in absolute value then all six ordinary logs would have absolute value below $10^{-7}$. Divide each argument circle into eight bins. Among the powers $0$ through $8^6$ two share all bins. For their difference $1\le j\le8^6$ every embedding satisfies
+\[
+ |\sigma(v)^j-1|\le e^{8^6/10^7}-1+\pi/4<1.
+\]
+This contradicts the nonzero integer norm. Packing cubes gives $R_K\ge(4\cdot10^{-8})^5$ and $I<10^{46}$. The checked bound $|h_K/I-1323|<10^{-55}$ forces $h_K=1323 I$. Since $1323=27\cdot7^2$, this proves $v_7(h_K)=2$.
+
+\newpage
+\major{A different method for 234446.a1}
+\minor{8\quad What the cyclotomic computation measures}
+Put $B:y^2+xy=x^3-x^2-79x+289$. For each prime $p$ in the table let $L_p(B,T)=\sum c_jT^j$ be the ordinary cyclotomic series, using generator $1+p$ and the full real period convention of Stein--Wuthrich. The symbol $c_j$ here refers to a power-series coefficient. The displayed residues come from the finite modular-symbol calculations in \textsf{rankreview/PROOF.md} and \textsf{kato\_audit/proof.md}.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}
+\toprule
+$p$&5&7&11&13&17&19&23&29&31&37&41&43\\\midrule
+$a_p$&$-4$&$-5$&$-6$&$-6$&$-6$&$-8$&$-6$&$-6$&$-4$&$-11$&$-9$&$-4$\\
+$c_4\bmod p$&1&0&2&11&4&1&12&2&23&32&1&33\\
+\bottomrule\tblend
+The optimal curve has squarefree conductor, trivial rational torsion and four independent points. The Manin constant and the rational cusp at zero put the required symbols on a quarter-integer grid. Arb enclosures isolate each grid value. At 5 a separate implementation using integer arithmetic reproduces the unit coefficient. At 7 a calculation at denominator 343 gives $c_4\equiv21\bmod 49$ and $c_6\equiv4\bmod7$.
+\minor{9\quad Why a zero residue at seven needs a separate step}
+At each listed prime the residual representation is irreducible by a Frobenius witness. Inertia at $117223$ supplies a transvection, giving the full image. For the dual $X$ of the infinite cyclotomic Selmer group, Kato gives a characteristic series dividing $L_p$. A unit coefficient gives $\mu=0$. Greenberg's result excludes finite submodules, so $X$ is free of finite rank $d$ over $\Z_p$. The absence of rational $p$-torsion also gives injective restriction of the classical Selmer group. With $M$ the matrix for $T$ on $X$, duality gives
+\[
+ \operatorname{coker} M \twoheadrightarrow
+ \Sel_{p^\infty}(B/\Q)^\vee \twoheadrightarrow \Z_p^{r},\qquad r\ge4.
+\]
+The characteristic series is $\det(TI-M)$ up to a unit. Its order is at least four by the last display, and at most four by $c_4\ne0$. Thus $r=4$ and $\operatorname{rank}M=d-4$. The sum of signed principal minors of size $d-4$ is its fourth coefficient. The ideal of all minors of this size contains that sum. By Smith normal form, torsion in the cokernel has length at most $v_p(c_4)$. The dual of $\Sha(B)[p^\infty]$ is a quotient of that torsion since the composite has equal source and target ranks. Its order is thus at most one, except at seven where it is at most seven. Once finite, this primary part has square order by the alternating Cassels--Tate pairing modulo the divisible subgroup. It must vanish at seven as well.
+\result{The argument gives $\dim\Sel_p(B/\Q)=4$ for these twelve primes. The conclusion concerns a finite set of primes. It yields no equality between the cyclotomic and complex orders of vanishing.}
+
+\newpage
+\major{What remains to prove}
+\minor{10\quad The scope of the conclusions}
+For the specialization $t=2$, the new calculation removes two prime components, subject to verification of the proof and software. For $234446.\mathrm{a}1$ it removes twelve. Both conclusions are independent of the match of a decimal quotient to one. A \href{https://zenodo.org/records/23933270}{separate preprint record by D. Bhattacharjee} reports results on a larger range for $234446.\mathrm{a}1$. No result from that record is used here and we claim no priority.
+ 
+In the rank-four case the exact distinction is
+\[
+ r_{\rm an}(B)=4\ \Longleftrightarrow\ L''(B,1)=0
+ \quad\text{given }r_{\rm an}(B)\in\{2,4\}.
+\]
+An arbitrarily small certified interval containing zero need not establish equality. The missing implication is from arithmetic or an exact analytic identity to vanishing of this \emph{complex} derivative. Even such an identity for this curve would leave a universal theorem over $\Q$ to prove.
+ 
+For $F$ at eleven, $11$ is inert in $\Q(\zeta_3)$. The same good cubic extension has residue order 12 and ramification index three. The polynomial $x^2+2$ now splits modulo 11, so the particular irreducibility witness used in section 3 must be replaced. Counting at 13 gives $a_{13}=-7$, with $a_{13}^2-52\equiv8\bmod 11$ a nonsquare. The order-three automorphism now has centralizer of order 120. Its normalizer has order 240, prime to 11. The script \textsf{eleven.py} verifies irreducibility of the degree-60 division polynomial and the degree-120 primitive resultant for $Y(T)/X(T)$. The point field thus has degree 120. The proof on page 2 gives the new target
+\[
+ 2\le\dim_{\F_{11}}\Hom_{G}(\Cl(L)/11,F[11])\le\dim_{\F_{11}}\Cl(K_{11})/11 .
+\]
+An upper bound of two on the middle dimension would suffice. The computation stops before this bound. A larger full class group need not obstruct a bound on the relevant representation.
+\minor{Selected references and evidence}
+{\small
+\textbf{Local and global arithmetic.} J. Silverman, \emph{The Arithmetic of Elliptic Curves}, Chapters IV, VII and X. J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory} and \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{Algebraic Number Theory}. D. Prasad and C. S. Yogananda, \href{https://www.math.iitb.ac.in/~dprasad/artin.pdf}{A Report on Artin's holomorphy conjecture}, sections 2--3.
+ 
+\textbf{Modular and cyclotomic inputs.} W. Stein and C. Wuthrich, \href{https://wstein.org/papers/mcom2649-iwasawa-alg.pdf}{Algorithms for the arithmetic of elliptic curves using Iwasawa theory}, sections 3 and 6, Proposition 7.2 and Theorem 7.3. R. Greenberg, \href{https://arxiv.org/abs/math/9809206}{Iwasawa Theory for Elliptic Curves}, Proposition 4.14. K. \v Cesnavi\v cius, \href{https://arxiv.org/abs/1703.02951}{Theorem 1.2 on Manin constants}. B. Poonen and M. Stoll, \href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate pairing on polarized abelian varieties}.
+ 
+\textbf{Verification.} Run \textsf{python3 -B replay.py} as described in the accompanying README. The exact witnesses, precision settings, separate derivations and test logs are included. The results await independent mathematical review.}
+\end{document}

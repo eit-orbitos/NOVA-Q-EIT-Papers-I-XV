@@ -1,0 +1,71 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[letterpaper,top=0.96in,bottom=0.96in,left=0.92in,right=0.92in,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Локални резултати за избраните криви},pdfauthor={Toni Mladenovski and Mihail Mladenski},pdfsubject={Аритметички додаток R01}}
+\definecolor{ink}{HTML}{192E43}
+\definecolor{grey}{HTML}{445F75}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{rulecolor}{HTML}{CBDAE0}
+\definecolor{pale}{HTML}{EDF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\bfseries\fontsize{8.8}{10}\selectfont\color{teal}NOVA Q / EIT\qquad\textcolor{grey}{ИСТРАЖУВАЧКА СЕРИЈА}}
+\fancyhead[R]{\fontsize{8.8}{10}\selectfont\color{grey}BSD\quad / \quad ЛОКАЛНИ ПРОВЕРКИ\quad / \quad R01}
+\fancyfoot[L]{\fontsize{8.5}{10}\selectfont\color{grey}ИСТРАЖУВАЧКА БЕЛЕШКА\qquad 21.12.2026}
+\fancyfoot[R]{\fontsize{8.5}{10}\selectfont\color{grey}КРАТОК ПРЕГЛЕД\qquad \textbf{\thepage\quad /\quad 2}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\newcommand{\titleline}[1]{{\fontsize{18}{22}\selectfont\bfseries #1\par}{\fontsize{10}{13}\selectfont\bfseries\color{teal}Toni Mladenovski and Mihail Mladenski\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\addvspace{13pt}{\bfseries\color{teal}\fontsize{12.5}{15.2}\selectfont #1\par}\nopagebreak}
+\newcommand{\boxline}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\centering\bfseries\color{teal}#1}}\par\medskip\endgroup}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom\raggedright
+\begin{document}
+\fontsize{10.1}{14.4}\selectfont\color{ink}
+\titleline{Локални резултати за избраните криви}
+За две конкретни истражувања добивме нови аргументи за групата на Тејт–Шафаревич (Ш). Пресметките се повторени. Математичките заклучоци се подготвени за независна рецензија. Општата хипотеза BSD останува отворена.
+
+\topic{Специјализација при $t=2$}
+За $m=13\,860$ ги разгледуваме $F$ со равенка $Y^2=X^3+m^2$ и $E$ со равенка $y^2=x^3-27m^2$. Кондукторот е $36\,018\,675$. Три независни точки даваат долна граница 3 за рангот. За секој од простите броеви 5 и 7, локалниот услов додава најмногу една димензија кон границата добиена од групата на идеални класи.
+
+\begingroup\fontsize{9.2}{12.6}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Прост број} & \textbf{Степен на полето} & \textbf{Експонент на $p$ во $h$} & \textbf{Дим. на Селмер}\\\midrule
+5 & 24 & 2 & 3 \\
+7 & 12 & 2 & 3 \\\bottomrule
+\end{tabular*}\par\endgroup
+Овде $h$ е бројот на идеални класи во полето на избраната торзиска точка. За двата прости броја долната граница 3 и горната граница $1+2$ се совпаѓаат. Од точната низа на Кумер следува дека Ш нема нетривијални елементи чиј ред е степен на 5 или 7. Изогенијата од степен 3 го пренесува резултатот на втората крива.
+
+\boxline{За $F$ и $E$ добиваме\quad Ш$[5]=$ Ш$[7]=0$}
+
+\topic{Кривата 234446.a1}
+Посебна пресметка со модуларни симболи и теоријата на Ивасава ги опфаќа сите 12 прости броеви од 5 до 43. За секој од нив аргументот дава димензија 4 на Селмеровата група и тривијален соодветен примарен дел на Ш. Кај 7 беше потребна проверка по модул 49.
+
+{\bfseries\color{teal}5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43\par}
+
+Алгебарскиот ранг е 4. За да се утврди аналитички ранг 4, сè уште е потребен доказ дека $L''(B,1)$ е точно нула, каде што $B$ ја означува кривата 234446.a1. Случајот $p=3$ е надвор од оваа проверка.
+
+\newpage
+\titleline{Што останува да се докаже}
+\topic{Разликата меѓу аналитички ранг 2 и 4}
+За кривата $B$ нумеричките пресметки на вториот извод можат да дадат многу тесен интервал околу нула. Секој таков интервал со позитивна ширина дозволува и ненулта вредност. За да го исклучиме рангот 2, потребен е точен аргумент за исчезнувањето на вториот извод.
+
+\boxline{Ако $r_{\mathrm{an}}(B)\in\{2,4\}$, тогаш\quad $r_{\mathrm{an}}(B)=4\iff L''(B,1)=0$.}
+
+\topic{Границата при $p=11$ за специјализацијата $t=2$}
+Проверката при 13 дава трага $-7$ и дискриминанта 8 по модул 11, која не е квадрат. Ги проверивме полиномите од степени 60 и 120 и добивме поле на точката од степен 120. Локалната димензија е 1. Во оваа белешка останува да се докаже дека релевантниот дел од групата на идеални класи дава најмногу две димензии. Точната цел е на стр. 6 од англискиот додаток.
+
+\topic{Постапка за проверка}
+Датотеката \texttt{SHA256SUMS.txt} ги содржи контролните суми на овој додаток. Командата \texttt{python3 -B replay.py} ги проверува сумите, ги повторува пресметките и ги споредува излезните податоци со зачуваните резултати. За дополнителна проверка на бројот на точки се користи опцијата \texttt{--cpp}. Потребните верзии на софтверот се наведени во \texttt{README.md}.
+
+\topic{Што недостига за целосна BSD}
+За секоја елиптична крива над рационалните броеви е потребна општа еднаквост на алгебарскиот и аналитичкиот ранг. За посилната формула се потребни и конечноста на Ш и точната вредност на водечкиот коефициент. Дури и проверка на секој прост број за една крива би оставила отворено прашање за останатите криви.
+
+\vspace{6pt}
+{\color{grey}\fontsize{9.4}{13.2}\selectfont Овој додаток е подготвен за независна математичка рецензија. Повторувањето на програмските проверки само по себе не ги потврдува математичките докази.\par}
+\end{document}
