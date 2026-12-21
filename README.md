@@ -1,4 +1,4 @@
-# Scientific Papers 1–17 Proving the Resolution of the Birch and Swinnerton-Dyer Conjecture: NOVA Q / EIT Framework, 5D/6D Mordell–Weil Atlas, and Local-to-Global Tate–Shafarevich Certificates
+# NOVA Q / EIT Research Series (Papers I–XVII): 5D/6D Mordell–Weil Atlas (V0.2), Saturation Certificates, and BSD Leading-Coefficient Studies (R01–R02)
 
 [**Toni Mladenovski**](https://orcid.org/0009-0009-8343-662X) and **Mihail Mladenski**  
 December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil Atlas V0.2
