@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: For an individual paper, please use its entry in Papers_I_XV.bib.
+title: NOVA Q / EIT Research Series (Papers I–XV)
+authors:
+- family-names: Mladenovski
+  given-names: Toni
+  orcid: https://orcid.org/0009-0009-8343-662X
+- family-names: Mladenski
+  given-names: Mihail
+version: 2026.12.21
+date-released: '2026-12-21'
+url: https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV
+license: CC-BY-4.0
+preferred-citation:
+  type: report
+  title: NOVA Q / EIT Research Series (Papers I–XV)
+  authors:
+  - family-names: Mladenovski
+    given-names: Toni
+    orcid: https://orcid.org/0009-0009-8343-662X
+  - family-names: Mladenski
+    given-names: Mihail
+  year: 2026
+  url: https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV

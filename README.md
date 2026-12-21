@@ -37,3 +37,4 @@ This collection examines how to check mathematical statements and computations a
 
 The [catalogue](index.csv) includes a summary, keywords and a SHA-256 digest for each manuscript. Use [BibTeX](Papers_I_XV.bib) for individual citations. From the repository root, run `sha256sum -c SHA256SUMS.txt` to check the files listed in this edition. File checks establish that copies agree byte for byte. Each paper gives its own mathematical assumptions and limits.
 
+[License for the manuscripts](https://creativecommons.org/licenses/by/4.0/) · [CC BY 4.0 and attribution details](LICENSE.md)
