@@ -7,10 +7,10 @@ authors:
   orcid: https://orcid.org/0009-0009-8343-662X
 - family-names: Mladenski
   given-names: Mihail
-version: 2026.12.21
+version: 2026.12.21-nc1
 date-released: '2026-12-21'
 url: https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV
-license: CC-BY-4.0
+license: CC-BY-NC-4.0
 preferred-citation:
   type: report
   title: NOVA Q / EIT Research Series (Papers I–XV)

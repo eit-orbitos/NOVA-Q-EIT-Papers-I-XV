@@ -1,0 +1,27 @@
+{
+  "title": "NOVA Q / EIT Research Series (Papers I–XV)",
+  "description": "This collection brings together fifteen English preprints by Toni Mladenovski and Mihail Mladenski, comprising 118 pages. The papers examine formal proof checking, rank and leading-coefficient evidence for the Birch and Swinnerton-Dyer conjecture, isogenies, Mordell–Weil lattices and the 5D atlas of 23,661 elliptic curve models. The final papers discuss spherical forecasts, pair separation and a six-dimensional arithmetic model. The individual papers state their assumptions and distinguish numerical tests from proofs. This edition keeps the manuscripts unchanged and updates the terms offered for reuse. The authors offer their original texts and data in this edition under CC BY-NC 4.0 and any accompanying original software under PolyForm Noncommercial 1.0.0. Earlier license grants and third-party rights remain in effect.",
+  "version": "2026.12.21-nc1",
+  "creators": [
+    {
+      "name": "Mladenovski, Toni",
+      "orcid": "0009-0009-8343-662X"
+    },
+    {
+      "name": "Mladenski, Mihail"
+    }
+  ],
+  "license": "cc-by-nc-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Elliptic curves",
+    "Birch and Swinnerton-Dyer conjecture",
+    "Mordell-Weil lattices",
+    "Isogenies",
+    "NOVA Q / EIT",
+    "Geometric forecasts"
+  ]
+}

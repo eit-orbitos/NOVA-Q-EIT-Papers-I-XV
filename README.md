@@ -1,9 +1,10 @@
 # NOVA Q / EIT · Papers I–XV
 
 [**Toni Mladenovski**](https://orcid.org/0009-0009-8343-662X) and **Mihail Mladenski**  
-English preprints · 21 December 2026 · 15 papers · 118 pages
+English preprints · 21 December 2026 · 15 papers · 118 pages  
+Noncommercial edition 2026.12.21-nc1
 
-This collection examines how to check mathematical statements and computations about elliptic curves. It also reports two tests of geometric forecasts using Hubble observations. The papers distinguish exact arguments under stated hypotheses from numerical evidence. **The general Birch and Swinnerton-Dyer conjecture remains open.**
+This collection examines how to check mathematical statements and computations about elliptic curves. It also reports two tests of geometric forecasts using Hubble observations. The papers distinguish exact arguments under stated hypotheses from numerical evidence. The collection makes no claim to prove the general leading-coefficient formula over the rationals.
 
 ## Where to start
 
@@ -37,10 +38,8 @@ This collection examines how to check mathematical statements and computations a
 
 The [catalogue](index.csv) includes a summary, keywords and a SHA-256 digest for each manuscript. Use [BibTeX](Papers_I_XV.bib) for individual citations. From the repository root, run `sha256sum -c SHA256SUMS.txt` to check the files listed in this edition. File checks establish that copies agree byte for byte. Each paper gives its own mathematical assumptions and limits.
 
-## License by material
+## Terms of use
 
-- Authors’ texts and original data — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- Authors’ verification scripts and source code — [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md).
-- Third-party materials retain their own terms.
+You may share and adapt the authors’ original papers and data for noncommercial research and development under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The authors’ original software is covered separately by [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md).
 
-See [copyright and citation details](LICENSE.md).
+Commercial uses beyond the applicable license and existing rights require separate permission. Third-party terms and earlier grants remain in effect. The 15 PDFs are unchanged from the [earlier CC BY 4.0 edition](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/5c58669b45cc6eecdcd7bc32439c376872f2b9ff). See [rights and citation](LICENSE.md) for details.
