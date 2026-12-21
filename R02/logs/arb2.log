@@ -1,0 +1,14 @@
+Python 3.12.16 python-flint 0.9.0 cypari 2.5.7 PARI [2, 15, 4]
+curve=234446.a1 bits=1024 h=1/88 J=968 m=45000
+infinite_rule [7.58685319314318e-235 +/- 3.06e-250]
+grid_tail [1.23836874239043e-320 +/- 3.93e-335]
+Fourier_tail [5.85351988809681e-230 +/- 3.49e-245]
+Lambda(1) [+/- 5.86e-230]
+Lambda'(1) 0 (evenness)
+Lambda''(1) [+/- 5.86e-230]
+L(1) [+/- 7.60e-232]
+L'(1) [+/- 2.87e-231]
+L''(1) [+/- 1.03e-230]
+absolute upper endpoint [1.0291237559058901966e-230 +/- 1.10e-250]
+PASS |L''(E,1)| < 1e-220 < 6.74181e-59
+No exact second-derivative vanishing is inferred from this interval.

@@ -1,0 +1,54 @@
+NOVA Q / EIT · Authors' notice and permissions policy
+
+Scope and interpretation
+
+The text below records the authors' express position on uses of their
+work. The authors extend this request to the two preprints in Supplement
+R02. The notice is separate from the Creative Commons legal code.
+The authors reserve the rights they control outside the license.
+
+In this notice, the prohibitions apply only to uses that require permission
+and are not already authorized. For other uses they express the authors'
+requests. They do not amend the license, revoke existing grants, or override
+legal exceptions and limitations. The NC condition concerns the purpose
+of the use. ND restricts sharing adaptations and permits the private
+production and reproduction of adaptations for noncommercial purposes.
+The license does not impose a blanket ban on AI training or require a
+citation for private reading. Please cite the DOI of the edition used.
+
+Legal code   https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en
+Papers I–XV   https://doi.org/10.5281/zenodo.25505520
+
+------------------------------------------------------------------------
+AUTHORS' STATEMENT
+------------------------------------------------------------------------
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+WITH EXPLICIT PROHIBITION OF COMMERCIAL USE, MODIFICATION, AND AI TRAINING
+
+Copyright (c) 2026 Toni Mladenovski and Mihail Mladenski. All rights reserved.
+
+Work Title: NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)
+Authors: Toni Mladenovski (ORCID: 0009-0009-8343-662X) and Mihail Mladenski
+Date of Publication: December 21, 2026
+
+------------------------------------------------------------------------
+1. STANDARD LEGAL LICENSE (CC BY-NC-ND 4.0)
+------------------------------------------------------------------------
+This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).
+Full legal code: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+------------------------------------------------------------------------
+2. STRICT PROHIBITIONS & RESERVATION OF RIGHTS
+------------------------------------------------------------------------
+Without prior, explicit, written authorization signed by Toni Mladenovski, ALL of the following are strictly prohibited:
+
+(a) NO COMMERCIAL USE (NC): Any commercial, corporate, proprietary, or revenue-generating use, distribution, integration, or deployment of the manuscripts, mathematical definitions, coordinate mappings, datasets, saturation certificates, or verification scripts is strictly forbidden.
+(b) NO MODIFICATIONS OR DERIVATIVES (ND): You may NOT alter, adapt, remix, translate, or create derivative works, modified proofs, or altered datasets based on this material.
+(c) NO AI / MACHINE LEARNING TRAINING OR INGESTION: No commercial or proprietary artificial intelligence system, large language model (LLM), theorem prover, or automated scraper may ingest, index for training, fine-tune on, or distill any portion of this work or its mathematical definitions.
+(d) MANDATORY ATTRIBUTION (BY): Non-commercial academic reading and verification are permitted ONLY if full credit is given to Toni Mladenovski and Mihail Mladenski, alongside the official Zenodo DOI and a link to this license.
+
+------------------------------------------------------------------------
+3. COMMERCIAL & DERIVATIVE PERMISSIONS
+------------------------------------------------------------------------
+For commercial licensing or formal permissions, contact:
+Toni Mladenovski (ORCID: 0009-0009-8343-662X)

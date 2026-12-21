@@ -1,6 +1,6 @@
 {
-  "title": "NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)",
-  "version": "V0.2-R01-ND1",
+  "title": "NOVA Q / EIT Research Series (Papers I–XVII), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Studies (R01 and R02)",
+  "version": "V0.2-R02-ND1",
   "resource_type": "Dataset",
   "creators": [
     {
@@ -11,7 +11,7 @@
       "name": "Mladenski, Mihail"
     }
   ],
-  "description": "This dataset accompanies fifteen English preprints by Toni Mladenovski and Mihail Mladenski. The 5D Mordell–Weil Energy-Information Atlas contains 23,661 labeled elliptic curve models over the rationals with conductor below one million. The extension adds 14,173 models to a baseline of 9,488. Of the added point tuples, 3,967 required index corrections. Derived rational points provide checkable evidence for rank lower bounds and saturation at two on the additions. The release documents the precision of two numerical comparisons using PARI and distinguishes sensitivity to the height determinant from uncertainty in the analytic inputs.\n\nAcross twelve decision and noise scenarios, the five recorded coordinates give 423 colliding pair occurrences. A three-bit label computed from the Weierstrass invariants separates every pair within each scenario. A group of eight models shows that three fixed bits are necessary for this catalogue. With the conductor supplied separately, one bit suffices. Paper XV develops a separate six-dimensional weighting model and illustrates it on five curves.\n\nLocal Study R01 examines the 5- and 7-primary parts of the Tate–Shafarevich group for the Stewart–Top specialization at t = 2, of conductor 36,018,675, outside the atlas range. It also presents bounds for 234446.a1 at the twelve primes from 5 through 43. These arguments await independent mathematical review. The calculations leave the general Birch and Swinnerton-Dyer conjecture open.\n\nThe authors offer the original manuscripts, documentation, data and verification software in this edition under CC BY-NC-ND 4.0. Earlier license grants remain in effect. Third-party materials retain their own terms.",
+  "description": "This collection contains seventeen preprints by Toni Mladenovski and Mihail Mladenski. Papers XVI and XVII are available in English and Macedonian with LaTeX sources. The 5D atlas covers 23,661 selected elliptic curve models over the rationals with conductor below one million. Across 283,932 scenario records the three-bit tag separates all 423 colliding pair occurrences within each scenario.\n\nThe local studies include the Stewart–Top specialization at t = 2 and curve 234446.a1. Paper XVI reports finite computations at 11, 13, 17 and 19 for the specialization and first-layer checks at eleven primes from 47 through 97 for 234446.a1. The class-group conclusion depends on the strict Selmer and elliptic-unit comparisons. The analytic upper bound uses a rational integral certificate. The exact analytic order uses an external rank equality.\n\nPaper XVII defines the isogeny-invariant arithmetic volume under finiteness and develops conditional criteria for finiteness and the leading coefficient. The work does not establish a general proof of strong BSD. The manuscripts are preprints.\n\nOriginal material is offered under CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/. This license grants no commercial use or sharing of adaptations. The authors also request no modifications or AI training without prior written permission from Toni Mladenovski at https://orcid.org/0009-0009-8343-662X. This request does not change the standard license. Earlier grants, third-party rights and applicable exceptions remain in effect.",
   "keywords": [
     "Elliptic curves",
     "Birch and Swinnerton-Dyer conjecture",
@@ -27,9 +27,9 @@
     "Macedonian"
   ],
   "related_identifier": {
-    "url": "https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV",
-    "relation": "Is supplemented by",
-    "scope": "Individual English preprints"
+    "url": "https://doi.org/10.5281/zenodo.25505520",
+    "relation": "Has part",
+    "scope": "Papers I–XV, Atlas V0.2 and Local Study R01"
   },
   "licenses_by_material": {
     "original_texts_and_original_data": "CC-BY-NC-ND-4.0",

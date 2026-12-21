@@ -1,0 +1,8 @@
+a,b,r,w,delta_exponent,theta,relative_order 1 -3 13 9 1 (7, 10) 120
+a,b,r,w,delta_exponent,theta,relative_order 4 3 13 3 2 (8, 1) 12
+a,b,r,w,delta_exponent,theta,relative_order -5 -3 19 11 0 (6, 8) 12
+a,b,r,w,delta_exponent,theta,relative_order -2 3 19 7 0 (9, 3) 3
+a,b,r,w,delta_exponent,theta,relative_order -5 -6 31 25 1 (10, 5) 2
+a,b,r,w,delta_exponent,theta,relative_order 4 -3 37 26 2 (3, 7) 3
+a,b,r,w,delta_exponent,theta,relative_order -5 -9 61 13 1 (7, 5) 3
+PASS. Ray representatives 933120 and image order 120

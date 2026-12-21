@@ -1,13 +1,26 @@
-# NOVA Q / EIT Research Series (Papers I–XV) & 5D Mordell–Weil Energy-Information Atlas (V0.2-R01)
+# NOVA Q / EIT Research Series · Papers I–XVII
 
 [**Toni Mladenovski**](https://orcid.org/0009-0009-8343-662X) and **Mihail Mladenski**  
-December 21, 2026 · Edition V0.2-R01-ND1 · 15 English preprints · 118 manuscript pages
+December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil Atlas V0.2
 
-[Read the collected papers](EIT_Papers_I_XV.pdf) · [Browse the catalogue](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
+[Papers I–XV, collected volume](EIT_Papers_I_XV.pdf) · [Index of I–XV](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
+
+## Supplement R02 · Papers XVI and XVII
+
+| Paper | PDF | Revision | Pages in English |
+|---|---|---|---:|
+| XVI | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
+| XVII | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
+
+[English and Macedonian sources, computational notes and verification](R02/README.md) · [Original collection on Zenodo](https://doi.org/10.5281/zenodo.25505520)
+
+Paper XVI extends the local study of the specialization at $t=2$ and the curve `234446.a1`. Its result at 11 uses the arithmetic comparisons stated in the paper. The interval for the second derivative contains zero. The exact analytic order uses an external rank equality. Paper XVII follows Paper XV and gives conditional criteria for finiteness and the leading coefficient on isogeny classes. Both are preprints for independent review.
 
 ## Intellectual property and noncommercial use
 
 **[Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0)**
+
+The [authors’ notice on modifications and AI training](AUTHORS_NOTICE.txt) requests prior written permission from Toni Mladenovski. This request leaves the standard license unchanged.
 
 The authors offer their original manuscripts, coordinate mappings and mathematical definitions as expressed in the work, proofs, original data contributions, certificates and verification scripts in this edition under CC BY-NC-ND 4.0, to the extent they hold the relevant rights.
 
@@ -53,7 +66,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | [Certificates](witnesses/README.md) | Tests modulo 2 for the added models |
 | [Manifest](SHA256SUMS.txt) | SHA-256 for every distributed file except the root manifest |
 
-### Individual preprints
+### Individual preprints I–XVII
 
 | Paper | PDF | Revision | Pages |
 |:--|:--|:--|--:|
@@ -72,6 +85,8 @@ The local deductions await independent mathematical review. Reproducing the fini
 | XIII | [Radial rescaling and directional gain in spherical forecasts](papers/13_Paper_XIII_R02.pdf) | R02 | 8 |
 | XIV | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) | R02 | 9 |
 | XV | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) | R01 | 8 |
+| XVI | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
+| XVII | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
 
 ## 3. Reproducibility and verification
 
@@ -95,8 +110,12 @@ python3 -B replay.py
 python3 -B replay.py --cpp
 ```
 
+For the [R02 calculations](R02/README.md), start with `python3 -I -B R02/local/replay.py` and `python3 -I -B R02/check_classes.py`. The full replay has additional dependencies.
+
 ## 4. Citation
+
+Mladenovski, T., & Mladenski, M. (2026). [*NOVA Q / EIT Research Series, Papers XVI and XVII. Supplement R02 to Papers I–XV and the 5D Mordell–Weil Atlas V0.2*](R02/README.md). Preprints, ND1-R02.
 
 Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)*. Edition V0.2-R01-ND1. [GitHub release](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1).
 
-Please cite the individual title and revision from [Papers_I_XV.bib](Papers_I_XV.bib) and include the Zenodo DOI for the published edition once available. The Hubble benchmark cited in Paper XIV has a separate identifier.
+Please cite the individual title and revision from [Papers_I_XV.bib](Papers_I_XV.bib) and cite [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.

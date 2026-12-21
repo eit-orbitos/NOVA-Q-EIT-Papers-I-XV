@@ -1,0 +1,26 @@
+label 1  count 933120  product 2462341267896  weight 1
+label 2  count 933120  product 3234466010403  weight 657
+label 3  count 933120  product 3391646053835  weight 1036
+label 4  count 933120  product 1740658527590  weight 1037
+label 5  count 933120  product 4642410121838  weight 1958
+label 6  count 933120  product 4600176604644  weight 1779
+label 7  count 933120  product 2617992872252  weight 418
+label 8  count 933120  product 3078657116209  weight 239
+label 9  count 933120  product 1698454675672  weight 1160
+label 10  count 933120  product 5408497359422  weight 1161
+label 11  count 933120  product 5791279461131  weight 1540
+label 12  count 933120  product 5399292981313  weight 2196
+index 2  prime 5796998707501  projection 606617991739  residues 1 1 2923639631535
+label 1  count 933120  product 6637098584478  weight 1
+label 2  count 933120  product 3293483230806  weight 657
+label 3  count 933120  product 2285121815677  weight 1036
+label 4  count 933120  product 336422807815  weight 1037
+label 5  count 933120  product 21518155715  weight 1958
+label 6  count 933120  product 2962817603755  weight 1779
+label 7  count 933120  product 4268362463910  weight 418
+label 8  count 933120  product 5575488348336  weight 239
+label 9  count 933120  product 5410779441308  weight 1160
+label 10  count 933120  product 4633024196386  weight 1161
+label 11  count 933120  product 3936718731396  weight 1540
+label 12  count 933120  product 1791797610751  weight 2196
+index 3  prime 6679634581621  projection 2161907020758  residues 1 1 1090345736075

@@ -1,0 +1,264 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,graphicx,xcolor,fancyhdr,tikz}
+\usepackage[letterpaper,top=0.93in,bottom=0.89in,left=0.96in,right=0.96in,headheight=22pt,headsep=19pt,footskip=31pt]{geometry}
+\usepackage[colorlinks=true,urlcolor=tealtext,linkcolor=tealtext]{hyperref}
+\hypersetup{pdftitle={Isogeny-invariant 6D saturation and the BSD leading coefficient},pdfauthor={Toni Mladenovski and Mihail Mladenski}}
+\definecolor{ink}{HTML}{192E43}
+\definecolor{bluegrey}{HTML}{445F75}
+\definecolor{tealtext}{HTML}{006D69}
+\definecolor{linegrey}{HTML}{CBDAE0}
+\definecolor{copper}{HTML}{AE4F2B}
+\definecolor{pale}{HTML}{EDF5F4}
+\definecolor{gold}{HTML}{D69F50}
+\definecolor{loss}{HTML}{596E8A}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\fontsize{8.8}{10}\selectfont\color{tealtext}NOVA Q / EIT\quad\textcolor{bluegrey}{\normalfont\sffamily RESEARCH SERIES}}
+\fancyhead[R]{\sffamily\fontsize{8.8}{10}\selectfont\color{bluegrey}PAPER XVII\quad / \quad ND1-R02}
+\fancyfoot[L]{\sffamily\fontsize{8.5}{10}\selectfont\color{bluegrey}PREPRINT\quad 21 DEC 2026\qquad CC BY-NC-ND 4.0}
+\fancyfoot[R]{\sffamily\fontsize{8.5}{10}\selectfont\color{bluegrey}GLOBAL CRITERIA\qquad \textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegrey}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linegrey}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\newcommand{\major}[1]{\par{\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\minor}[1]{\par\addvspace{9pt}{\sffamily\bfseries\fontsize{12.5}{15.4}\selectfont\color{tealtext}#1\par}\nopagebreak}
+\newcommand{\captext}[1]{\par{\fontsize{9.4}{11.8}\selectfont\color{bluegrey}\itshape #1\par}}
+\linespread{1.115}\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\htc}{\widehat h}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proofend}{\hfill$\square$\par}
+\newcommand{\result}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\small\color{tealtext}#1}}\par\medskip\endgroup}
+\newcommand{\tblstart}{\par\begingroup\small\sffamily\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}}
+\newcommand{\tblend}{\end{tabular*}\par\endgroup}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\shead}[1]{{\sffamily\bfseries\small\color{tealtext}#1\par}}
+\newcommand{\Oe}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Fit}{\operatorname{Fitt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\ideal}{\mathfrak m}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\authorsline}{\shead{Toni Mladenovski \quad\href{https://orcid.org/0009-0009-8343-662X}{\normalfont\sffamily\small ORCID 0009-0009-8343-662X}\qquad Mihail Mladenski}}
+
+\major{Isogeny-invariant 6D saturation and the BSD leading coefficient}
+\authorsline
+\minor{Abstract}
+We formulate the six-dimensional variational problem of Paper XV on a finite collection of rational isogeny classes. An index correction allows the use of a full-rank candidate lattice in place of an integral Mordell--Weil basis. Under finiteness of the Tate--Shafarevich group, the corrected arithmetic volume is constant throughout the class. We give a finite-layer Selmer bound and a conditional criterion for finiteness based on an integral height determinant and an independent arithmetic comparison. Finally, we recover the BSD leading coefficient under two explicit calibration hypotheses and quantify the accuracy required when rational height bounds are available.
+
+\minor{1\quad Periods, heights and the leading term}
+For $E/\Q$ put $M_E=E(\Q)/E(\Q)_{\rm tors}$, $r_E=\rank M_E$ and $t_E=\#E(\Q)_{\rm tors}$. The conductor is $N_E$. Take the minimal differential $\omega_E$ and write
+\[
+ \Omega_E=\int_{E(\R)}|\omega_E|,\qquad
+ C_E=\prod_{\ell\mid N_E}[E(\Q_\ell):E^0(\Q_\ell)].
+\]
+Here $E^0$ denotes the subgroup of points reducing to the nonsingular locus of a minimal model. The real integral includes every connected component. With the logarithmic projective height $h$ and $x(O)=\infty$, use
+\[
+ \widehat h(P)=\lim_{n\to\infty}4^{-n}h(x([2^n]P)),\qquad
+ \langle P,Q\rangle=\tfrac12\big(\widehat h(P+Q)-\widehat h(P)-\widehat h(Q)\big).
+\]
+Write $R_E$ for the determinant of this pairing on an integral basis of $M_E$, using the empty determinant one. We distinguish $r_E$ from the analytic order $r_{{\rm an},E}=\ord_{s=1}L(E,s)$. Write $a_E=L^{(r_{{\rm an},E})}(E,1)/r_{{\rm an},E}!$ and assume $a_E>0$ when taking its logarithm.
+
+\minor{The class as the unit of calculation}
+A rational isogeny preserves the rational rank, conductor and $L$-function. We may therefore test rank equality on a single representative. When $s_E=\#\Sha(E/\Q)$ is finite, define
+\[
+ V_E=\Omega_E C_E R_E s_E/t_E^2 .
+\]
+The first objective is to evaluate this volume consistently from any member of the class. The second is to identify its absolute scale with $a_E$. We keep the hypotheses for these two steps separate.
+
+
+\newpage
+
+\major{From candidate lattices to class volumes}
+\minor{2\quad Theorem 1. Index correction and isogeny transfer}
+Let $D_E\subset M_E$ be a full-rank sublattice of index $d_E$, and let $R(D_E)$ denote its height determinant. For a finite collection of curves suppose the orders $s_E$ are finite. Then
+\[
+ V_E=\frac{\Omega_E C_E R(D_E)s_E}{t_E^2 d_E^2}
+\]
+is independent of the candidate lattice and is constant on each rational isogeny class $\mathcal C$. Denote its common value by $V_{\mathcal C}$. Given $P_{E_0}=R_{E_0}s_{E_0}$ at one member, every other member has
+\[
+ R_Es_E=P_{E_0}\,
+ \frac{\Omega_{E_0}C_{E_0}t_E^2}{\Omega_E C_E t_{E_0}^2}.
+\]
+
+\textit{Proof.} In an integral basis, let $B$ be the coordinate matrix of a basis of $D_E$. Its determinant has absolute value $d_E$. The candidate Gram matrix is $B^{\mathsf t}GB$ for the full Gram matrix $G$. Taking determinants gives $R(D_E)=d_E^2R_E$. The Cassels--Tate isogeny formula under finiteness, in the real-period convention of Section 1, identifies the resulting volumes [2]. Solving that equality for the product on $E$ gives the transfer formula.\proofend
+
+\minor{Saturation and the logarithmic coordinate}
+A candidate is $2$-saturated if $2P\in D_E$ implies $P\in D_E$ for $P\in M_E$. This is equivalent to $d_E$ being odd. To evaluate the sixth coordinate of Paper XV we use the full index, including every odd factor,
+\[
+ H_E=\log\!\left(\Omega_E C_E R(D_E)/t_E^2\right)-2\log d_E,
+ \qquad \log V_{\mathcal C}=H_E+\log s_E .
+\]
+Thus a certified bound $d_-\le d_E\le d_+$ with $d_->0$ contributes an interval of width $2\log(d_+/d_-)$ to the corrected coordinate. The formula also applies to an exact index obtained by successive saturation.
+
+\minor{The finite atlas}
+Grouping the 23,661 models by their recorded isogeny class gives 22,049 groups. The class sizes $1,2,3,4$ occur respectively $20{,}567$, $1{,}416$, $2$ and $64$ times. The recorded ranks are three on 23,640 rows and four on 21 rows. These are catalog counts. For arithmetic evaluation, full-rank and index certificates belong to the input for each representative.
+
+
+\newpage
+\major{Selecting a 2-saturated representative}
+\minor{A finite choice within each class}
+Let $\mathcal A_{\mathcal C}$ be a nonempty finite list of pairs $(E,D_E)$ in one rational isogeny class. Require every candidate to have certified full rank, saturation at two and a known odd index $d_E$. Fix the modeling sample and the common prime of Section 5 before selecting representatives. The candidate is the curve together with its displayed lattice. Give each candidate a distinct permanent identifier for ties.
+
+Write $H_E$ for the corrected coordinate of Section 2. Let $a_{\mathcal C}>0$ be the common leading coefficient and $\rho_E$ the six-dimensional density of Section 5. With a fixed $\tau>0$, set
+\[
+ J_{\rm sel}(E,D_E)=(\log a_{\mathcal C}-H_E)^2+\tau\log\rho_E ,
+ \qquad
+ (E_0,D_0)\in\arg\min_{\mathcal A_{\mathcal C}} J_{\rm sel}.
+\]
+Choose the first minimizer in lexicographic order of identifiers. Optimality here refers only to this finite optimization. The modular optimal quotient has a separate definition.
+
+\minor{Selection lemma}
+This rule chooses a representative of maximal Paper XV weight within the candidate set. For a fixed membership list and exact inputs, the choice is invariant under reordering and under a change of integral basis in each $D_E$. If certified intervals for the scores have the upper endpoint of one candidate strictly below every competing lower endpoint, that candidate is uniquely optimal.
+
+\textit{Proof.} The prior in Section 5 is proportional to $\rho_E^{-1}$. Hence $w_E^*$ is a common positive multiple of $\exp(-J_{\rm sel}/\tau)$. A unimodular basis change has determinant $\pm1$ and preserves the height determinant and index. The density is symmetric in the input rows. The interval assertion follows by strict order.\proofend
+
+\minor{A separate question of normalization}
+Once $E_0$ has been chosen, the arithmetic log volume is $H_{E_0}+\log s_{E_0}$ when $s_{E_0}$ is finite. This sum is independent of the minimizer by Theorem 1. Section 6 uses $F_{\rm EIT}$ for a proposed estimate of the log volume. Using the minimum score itself as that estimate would require its own proof of calibration.
+\result{A choice of representative reduces duplication across a class. Descent supplies the information about $\Sha$. Without an independent analytic input, the displayed selection rule cannot compute $a_{\mathcal C}$ from the coordinates alone.}
+
+\newpage
+
+\major{A Selmer bound at one prime}
+\minor{3\quad Theorem 2. An integral finite-layer criterion}
+Let $E/\Q$ be non-CM and $p$ an odd prime of good reduction. Suppose $\bar\rho_{E,p}$ is surjective and $a_p=0$ or $a_p\not\equiv0,1\bmod p$. For $n\ge1$ let $\Q_n$ be the degree $p^n$ layer of the cyclotomic $\Z_p$-extension. Choose a generator $\gamma$ of $G_n=\Gal(\Q_n/\Q)$ and put
+\[
+ \Lambda_n=\Z_p[G_n]=\Z_p[T]/((1+T)^{p^n}-1),\qquad T=\gamma-1,\quad I=(T).
+\]
+Write $X_j=\Sel_{p^\infty}(E/\Q_j)^\vee$ for the Pontryagin dual of the classical Selmer group, with $\Q_0=\Q$. Let $\theta_n$ be the plus Mazur--Tate element projected from level $p^{n+1}$ as in [3, Section 1.2.2]. Theorem 1.14 of [3] gives $\theta_n\in\Fit^0_{\Lambda_n}(X_n)$. Its proof uses the divisibility supplied by Kato's Euler system through ordinary or signed local maps.
+
+Given $m\ge1$ independent rational points, $\theta_n\in I^m$. If its image in $I^m/I^{m+1}$ is $bT^m$ with $0\ne b\in\Z/p^n$, then
+\[
+ r_E=m,\qquad \Sha(E)[p^\infty]\ \text{is finite},\qquad
+ v_p\big(\#\Sha(E)[p^\infty]\big)\le v_p(b)<n .
+\]
+
+\textit{Proof.} A nonzero $E(\Q_n)[p]$ would have a nonzero fixed vector under the $p$-group $G_n$, contrary to irreducibility. Inflation--restriction and functoriality of Kummer conditions therefore inject the base Selmer group. Duality gives $X_n\twoheadrightarrow X_0$ with trivial action on the target. Finite generation over $\Z_p$ at the base follows from finiteness of the $p$-Selmer group. By the dual Kummer sequence,
+\[
+ X_0\simeq\Z_p^d\oplus\bigoplus_j\Z_p/p^{e_j},\qquad
+ d=r_E+\operatorname{corank}_{\Z_p}\Sha(E)[p^\infty]\ge m .
+\]
+Fitting ideals increase under quotients and multiply under direct sums. Hence
+\[
+ \theta_n\in\Fit^0_{\Lambda_n}(X_0)=I^d\prod_j\big(I+(p^{e_j})\big).
+\]
+The defining polynomial starts with $p^nT$. Comparing lowest terms in its multiples gives $I^m/I^{m+1}\simeq\Z/p^n$ via $T^m$. Thus $b\ne0$ forces $d=m$ and $p^{\sum_j e_j}\mid b$. The finite summand is now dual to the primary group, proving the bound.\proofend
+\captext{At $n=1$ a nonzero coefficient of degree $m<p$ modulo $p$ suffices for primary vanishing. This is the form used in Paper XVI.}
+
+
+\newpage
+
+\major{Finiteness across an isogeny class}
+\minor{4\quad Theorem 3. A conditional height criterion}
+Fix one representative $E_0$ of $\mathcal C$. Put $M=M_{E_0}$ and $S_p=\Sel_p(E_0/\Q)$. Let $\mathcal P$ be a finite set of primes. Assume the following three arithmetic conditions.
+
+\textbf{Integral heights.} For each $p\notin\mathcal P$ fix a normalized $p$-adic height pairing $h_p$ on $M\otimes\Z_p$ with values in $\Z_p$. Specify the local splittings and logarithm used for the pairing. On an integral basis $(P_i)$ assume
+\[
+ D_p=\det(h_p(P_i,P_j))\in\Z_p^\times .
+\]
+Equivalently, the reduced pairing is perfect. The valuation is independent of the integral basis.
+
+\textbf{Arithmetic comparison.} For each such $p$ assume an independently proved inequality
+\[
+ \dim_{\F_p} S_p-\dim_{\F_p}\big(E_0(\Q)/pE_0(\Q)\big)\le v_p(D_p).
+\]
+A sufficient construction is an injection of the Kummer quotient into the cokernel of the reduced height matrix. Indeed the nullity modulo $p$ is at most the determinant valuation by Smith normal form. The comparison is a separate hypothesis on the Selmer group.
+
+\textbf{Exceptional primes.} For every $p\in\mathcal P$ assume an exponent bound $p^{b_p}\Sha(E_0)[p^\infty]=0$ with $b_p\ge0$. A finite bound on the order from Theorem 2 supplies such an exponent when its hypotheses apply.
+
+Then $\Sha(E_0)[p^\infty]=0$ for $p\notin\mathcal P$, and $\Sha(E)$ is finite for every $E\in\mathcal C$.
+
+\textit{Proof.} The Kummer sequence identifies the dimension difference with $\dim_{\F_p}\Sha(E_0)[p]$. It vanishes by the first two hypotheses. Every nonzero primary group contains an element of order $p$. At the exceptional primes the exponent bound realizes the primary group as a quotient of a finite Selmer group, with exponent one giving the trivial group. The Weil--Ch\^atelet group is torsion by restriction and corestriction over splitting fields. Primary decomposition gives finiteness at $E_0$.
+
+For an isogeny $\phi:E\to E_0$ of degree $d$, the kernel on $\Sha$ is killed by $d$ since $\widehat\phi\phi=[d]$. It is contained in the finite group $\Sha(E)[d]$. Its image lies in $\Sha(E_0)$, so
+\[
+ \#\Sha(E)\le\#\Sel_d(E/\Q)\,\#\Sha(E_0).
+\]
+The support on $E$ is contained in $\mathcal P\cup\{p:p\mid d\}$.\proofend
+
+
+\newpage
+
+\major{Six-dimensional weights and calibration}
+\minor{5\quad The objective of Paper XV}
+Fix a nonempty finite list, a common good prime $\ell$ and $\tau>0$. For each model $E_i$ take the corrected coordinate $H_i$ of Section 2. The six coordinates and the separate analytic input are
+\[
+ u_i=(\operatorname{asinh}j_i,r_{{\rm an},i},a_{\ell,i},\log N_i,\log\Omega_i,H_i),
+ \qquad L_{\rm an}(E_i)=a_i>0 .
+\]
+Here $a_{\ell,i}=\ell+1-\#E_i(\F_\ell)$. Scale each nonconstant column to $[0,1]$ by its minimum and maximum, and put constant columns equal to zero. For the resulting rows $z_i$, define
+\[
+ \rho_i=\sum_j e^{-\|z_i-z_j\|^2/2},\qquad
+ \pi_i=\frac{\rho_i^{-1}}{\sum_j\rho_j^{-1}},\qquad A_i=(\log a_i-H_i)^2 .
+\]
+On the probability simplex the functional and its minimizing weights are
+\[
+ \mathcal F_\tau(w)=\sum_i w_i A_i+\tau\sum_iw_i\log(w_i/\pi_i),\qquad
+ w_i^*=\frac{\pi_i e^{-A_i/\tau}}{\sum_j\pi_j e^{-A_j/\tau}} .
+\]
+At zero use continuous extension. Substitution gives $\mathcal F_\tau(w)=\tau\KL(w\|w^*)-\tau\log\sum_i\pi_i e^{-A_i/\tau}$. Nonnegativity of relative entropy, with equality exactly at $w^*$, proves uniqueness. We pass the prior to classes by $\Pi_{\mathcal C}=\sum_{i\in\mathcal C}\pi_i$, counting only listed models.
+
+\minor{6\quad Theorem 4. Two calibrations for the leading term}
+Assume rank equality and finite $\Sha$ in every represented class. Write $V_{\rm BSD}(\mathcal C)=V_{\mathcal C}$. Let $F_{\rm EIT}(E)$ be a specified real scalar assigned to a model by the proposed 6D construction. This scalar and the simplex functional have different domains. We require two independently established calibrations on one representative $E$ per class,
+\[
+ \text{analytic}\quad L_{\rm an}(E)=\exp(F_{\rm EIT}(E)),\qquad
+ \text{arithmetic}\quad F_{\rm EIT}(E)=\log V_{\rm BSD}(\mathcal C).
+\]
+Then for every member of the represented classes,
+\[
+ \lim_{s\to1}\frac{L(E,s)}{(s-1)^{r_E}}=
+ \frac{\Omega_E C_E R_E\,\#\Sha(E)}{t_E^2}.
+\]
+\textit{Proof.} Exponentiating the arithmetic calibration identifies the analytic coefficient with the volume. Theorem 1 and isogeny invariance of the $L$-function transfer this equality. Rank equality identifies the Taylor exponent.\proofend
+
+
+\newpage
+
+\major{A quantitative test on classes}
+\minor{7\quad Relative and absolute normalization}
+Keep rank equality, finiteness and positivity. Suppose the volumes are evaluated independently. Define the class residual, class weights and minimum corrected cost by
+\[
+ D_{\mathcal C}=\log(a_{\mathcal C}/V_{\mathcal C}),\qquad
+ W_{\mathcal C}=\Pi_{\mathcal C} e^{-D_{\mathcal C}^2/\tau}/Z,\qquad
+ Z=\sum_{\mathcal C}\Pi_{\mathcal C}e^{-D_{\mathcal C}^2/\tau},\qquad J=-\tau\log Z .
+\]
+This uses the variational calculation of Section 5 with corrected costs $D_{\mathcal C}^2$. It measures the combined calibration error since $D_{\mathcal C}=(\log a_E-F_{\rm EIT}(E))+(F_{\rm EIT}(E)-\log V_{\mathcal C})$.
+
+\textbf{Proposition.} If $W=\Pi$ and one reference class has $D_{\mathcal C}=0$, the leading formula holds on every represented class. Equivalently, all the leading formulas hold exactly when $J=0$. Suppose further that $a_{\mathcal C}/V_{\mathcal C}$ is rational with reduced numerator and denominator at most $M_{\mathcal C}\ge2$, proved independently for each class. Put $g_{\mathcal C}=\log(M_{\mathcal C}/(M_{\mathcal C}-1))$. Then the following strict bound suffices for every identity,
+\[
+ J<-\tau\log\!\left(1-\min_{\mathcal C}
+ \Pi_{\mathcal C}(1-e^{-g_{\mathcal C}^2/\tau})\right).
+\]
+
+\textit{Proof.} Each prior is positive. Equality of weights and priors makes all squared residuals equal, and the reference value sets them to zero. The average $Z$ equals one precisely when every exponential equals one. For a nonunit ratio, either the ratio or its reciprocal is at least $M_{\mathcal C}/(M_{\mathcal C}-1)$ by the integer numerator gap. Such a class decreases $Z$ by at least $\Pi_{\mathcal C}(1-e^{-g_{\mathcal C}^2/\tau})$, proving the bound.\proofend
+
+With $k$ rows and $m_{\mathcal C}$ listed members, $1\le\rho_i\le k$ gives $\Pi_{\mathcal C}\ge m_{\mathcal C}/k^2$. This yields a conservative threshold using only counts and the rational bounds. A numerical application requires an upper enclosure for $J$ strictly below a lower enclosure for the threshold.
+
+\minor{References}
+{\small
+[1] T. Mladenovski and M. Mladenski, \href{https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/v0.2-r01-nd1}{NOVA Q / EIT, Paper XV and Atlas V0.2}, 2026.
+
+[2] T. Dokchitser and V. Dokchitser, \href{https://arxiv.org/abs/0709.2852}{Regulator constants and the parity conjecture}, p.~7, and \href{https://arxiv.org/abs/1301.4257}{Local invariants of isogenous elliptic curves}, Definition 2.1.
+
+[3] C.-H. Kim and M. Kurihara, \href{https://doi.org/10.1093/imrn/rnz129}{On the refined conjectures on Fitting ideals of Selmer groups of elliptic curves with supersingular reduction}, IMRN 2021, 10559--10599, Theorems 1.14, 2.3 and 3.6.}
+\end{document}

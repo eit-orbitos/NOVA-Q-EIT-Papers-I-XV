@@ -1,0 +1,46 @@
+{
+  "count_13": 21,
+  "count_61": 75,
+  "frobenius_61": [
+    11,
+    2
+  ],
+  "cyclotomic_order_61": 3,
+  "formal_row": [
+    8,
+    7,
+    2
+  ],
+  "localization": [
+    1,
+    9,
+    10
+  ],
+  "independence": {
+    "51869": [
+      [
+        46806,
+        25331
+      ],
+      null,
+      null
+    ],
+    "5147": [
+      null,
+      [
+        1326,
+        1503
+      ],
+      null
+    ],
+    "3119": [
+      null,
+      null,
+      [
+        1879,
+        1283
+      ]
+    ]
+  },
+  "elliptic_unit_index": "NOT_TESTED_BY_THIS_SCRIPT"
+}

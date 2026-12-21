@@ -1,0 +1,8 @@
+M 2 gap ratio 2 bound tau=1 [0.04886162988658869 +/- 2.73e-18]
+M 3 gap ratio 3/2 bound tau=1 [0.01913173314838721 +/- 1.50e-18]
+M 5 gap ratio 5/4 bound tau=1 [0.006090219414937263 +/- 3.34e-19]
+M 10 gap ratio 10/9 bound tau=1 [0.001380884396339306 +/- 3.72e-19]
+M 25 gap ratio 25/24 bound tau=1 [0.0002081526002963568 +/- 2.69e-20]
+M 100 gap ratio 100/99 bound tau=1 [1.262559839072766e-5 +/- 2.39e-21]
+M 500 gap ratio 500/499 bound tau=1 [5.010009581637058e-7 +/- 2.30e-23]
+PASS: rational gap, interval consistency at equality, strict larger case

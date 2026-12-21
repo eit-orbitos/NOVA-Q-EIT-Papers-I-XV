@@ -1,0 +1,43 @@
+{
+  "curve": "234446.a1",
+  "conductor": 234446,
+  "bad_ap": {
+    "2": -1,
+    "117223": 1
+  },
+  "root_number": 1,
+  "mod2_matrix": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "mordell_weil_rank_at_least": 4,
+  "lower_sum_numerator": 5851850456083294174332336125085023108396781387579,
+  "truncated_integral_strictly_above": 3008,
+  "total_tail_strictly_below": 779,
+  "completed_fourth_derivative_strictly_above": 4458,
+  "analytic_order_at_most": 4,
+  "rank_equality_used": false,
+  "second_derivative_vanishing_proved_here": false
+}

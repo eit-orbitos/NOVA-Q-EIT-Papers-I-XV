@@ -1,0 +1,5 @@
+noise 0 tasks A, B, C, pairs per task 35
+noise 1/10 tasks A, B, C, pairs per task 35
+noise 1/4 tasks A, B, C, pairs per task 35
+noise 1/2 tasks A, B, C, pairs per task 36
+PASS. 283,932 scenario records, 423 pair occurrences, zero after tagging.

@@ -1,0 +1,22 @@
+PASS. 34 files match SHA256SUMS.txt.
+PASS. eleven_strict/check11.py
+PASS. eleven_strict/check13.py
+PASS. strict1719/check1719.py
+PASS. Residue projection 11 24216746401 12705700927
+PASS. Residue projection 11 28971211501 4248643083
+PASS. Residue projection 13 5796998707501 2923639631535
+PASS. Residue projection 13 6679634581621 1090345736075
+PASS. Residue projection 17 10579418228611 7227148093365
+PASS. Residue projection 19 2422845449641 1597303333216
+PASS. Residue projection 19 9808407724501 5021820520424
+PASS. Residue projection 17 25756317161191 12186638811314
+PASS. Eight projections checked from archived label products covering 595330560 terms.
+PASS. Eleven archived first-layer rows checked for order four.
+PASS. eleven_ray/ray11.py
+PASS. eleven_cm/check_character.py
+PASS. units/project.py
+PASS. thirteen_cm/check13.py
+PASS. check13audit/ward.py
+PASS. check13audit/verify13.cpp
+PASS. ordinary2/extra.py
+PASS. Requested finite checks reproduced. The mathematical deductions require separate review.

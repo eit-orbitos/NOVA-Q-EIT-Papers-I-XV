@@ -1,0 +1,435 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,graphicx,xcolor,fancyhdr,tikz}
+\usepackage[letterpaper,top=0.93in,bottom=0.89in,left=0.96in,right=0.96in,headheight=22pt,headsep=19pt,footskip=31pt]{geometry}
+\usepackage[colorlinks=true,urlcolor=tealtext,linkcolor=tealtext]{hyperref}
+\hypersetup{pdftitle={Elliptic units, Selmer bounds and a rank-four test},pdfauthor={Toni Mladenovski and Mihail Mladenski}}
+\definecolor{ink}{HTML}{192E43}
+\definecolor{bluegrey}{HTML}{445F75}
+\definecolor{tealtext}{HTML}{006D69}
+\definecolor{linegrey}{HTML}{CBDAE0}
+\definecolor{copper}{HTML}{AE4F2B}
+\definecolor{pale}{HTML}{EDF5F4}
+\definecolor{gold}{HTML}{D69F50}
+\definecolor{loss}{HTML}{596E8A}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\fontsize{8.8}{10}\selectfont\color{tealtext}NOVA Q / EIT\quad\textcolor{bluegrey}{\normalfont\sffamily RESEARCH SERIES}}
+\fancyhead[R]{\sffamily\fontsize{8.8}{10}\selectfont\color{bluegrey}PAPER XVI\quad / \quad ND1-R02}
+\fancyfoot[L]{\sffamily\fontsize{8.5}{10}\selectfont\color{bluegrey}PREPRINT\quad 21 DEC 2026\qquad CC BY-NC-ND 4.0}
+\fancyfoot[R]{\sffamily\fontsize{8.5}{10}\selectfont\color{bluegrey}LOCAL CERTIFICATES\qquad \textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegrey}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linegrey}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\newcommand{\major}[1]{\par{\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\minor}[1]{\par\addvspace{9pt}{\sffamily\bfseries\fontsize{12.5}{15.4}\selectfont\color{tealtext}#1\par}\nopagebreak}
+\newcommand{\captext}[1]{\par{\fontsize{9.4}{11.8}\selectfont\color{bluegrey}\itshape #1\par}}
+\linespread{1.115}\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\htc}{\widehat h}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proofend}{\hfill$\square$\par}
+\newcommand{\result}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\small\color{tealtext}#1}}\par\medskip\endgroup}
+\newcommand{\tblstart}{\par\begingroup\small\sffamily\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}}
+\newcommand{\tblend}{\end{tabular*}\par\endgroup}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\shead}[1]{{\sffamily\bfseries\small\color{tealtext}#1\par}}
+\newcommand{\Oe}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Fit}{\operatorname{Fitt}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\ideal}{\mathfrak m}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\authorsline}{\shead{Toni Mladenovski \quad\href{https://orcid.org/0009-0009-8343-662X}{\normalfont\sffamily\small ORCID 0009-0009-8343-662X}\qquad Mihail Mladenski}}
+
+\major{Elliptic units, Selmer bounds and\\a rank-four test}
+\authorsline
+\captext{Supplement to Papers II, VII and IX. The local conclusions use the arithmetic comparisons in Sections 2--7. Section 12 isolates the external rank theorem.}
+\minor{1\quad Two curves and two methods}
+Let $\Sha(D)$ be the Tate--Shafarevich group of an elliptic curve $D/\Q$. Write $\Sel_p(D)$ for its classical $p$-Selmer group over $\Q$. The finite Kummer sequence
+\[
+ 0\longrightarrow D(\Q)/pD(\Q)\longrightarrow\Sel_p(D)
+ \longrightarrow\Sha(D)[p]\longrightarrow 0
+\]
+turns a sharp upper bound on the middle dimension into a vanishing result. If $\Sha(D)[p]=0$, every point of $p$-power order is zero. This implication requires no assumption that $\Sha(D)$ is finite.
+ 
+At $t=2$ put $m=13860$, $f=m/4=3465$. Consider the isogenous pair
+\[
+ F:\ Y^2=X^3+m^2,\qquad E:\ y^2=x^3-27m^2.
+\]
+Its common conductor is $36\,018\,675$. On the separate curve $B=234446.\mathrm{a}1$ we use
+\[
+ B:\ y^2+xy=x^3-x^2-79x+289.
+\]
+\result{\textbf{Local conclusions under the comparisons below}\\[4pt]
+For $p=11,13,17,19$, the specialization has $\dim_{\F_p}\Sel_p(F)=3$ and
+$\Sha(F)[p^\infty]=\Sha(E)[p^\infty]=0$.\\[4pt]
+For each of the eleven primes $47\le p\le97$, the second curve has
+$\dim_{\F_p}\Sel_p(B)=4$ and $\Sha(B)[p^\infty]=0$.}
+\minor{The evidence used in each argument}
+For $F$ we isolate a character component of an ideal class group. At each prime two reductions of an elliptic unit give an upper bound on its length. A local calculation identifies the required dimension. For $B$ we measure a fourth coefficient in the first cyclotomic layer. A Fitting ideal inclusion then bounds the Selmer group over $\Q$.
+ 
+Independently we bound the completed fourth derivative from below. An external rank equality then gives $L''(B,1)=0$ without postulating a spacing for second derivatives.
+\captext{Sections 8--9 give sources and a separate enumeration at 11. Sections 10--12 treat the analytic order. Section 13 tests the atlas. Arithmetic review remains open.}
+
+
+\newpage
+
+\major{Local conditions and the strict kernel}
+\minor{2\quad A two-dimensional target for the class group}
+Fix $p\in\{11,13,17,19\}$. Set $V=F[p]$, $L=\Q(V)$ and $G=\Gal(L/\Q)$. The CM field $M=\Q(\omega)$, $\omega^2+\omega+1=0$, lies in $L$ by the coordinate action $[\omega](X,Y)=(\omega X,Y)$. Over $M$ the image lies in $(\Z[\omega]/p)^\times$ and $p\nmid |G|$. Let $S^0$ be the kernel of localization at $p$ on $\Sel_p(F)$.
+ 
+For $p>11$, point counts in the table give $n=\#F(\F_p)$ prime to $p$. The formal logarithm identifies the kernel of reduction with $p\Z_p$, so $F(\Q_p)[p]=0$. At 11 use $\pi^3=11$ and $X=\pi^2 u$, $Y=\pi^3 v$. The resulting good model has 12 residue points. The formal kernel has no 11-torsion since the ramification index is $3<10$. Thus the same torsion conclusion holds over $\Q_{11}$. An open subgroup isomorphic to $\Z_p$ now gives $\dim F(\Q_p)/p=1$ at all four primes.
+
+Use the three rational points
+\[
+ P_1=(-495,8415),\quad P_2=(-440,10340),\quad P_3=(-360,12060).
+\]
+For good reduction use $z(nP_i)/(pn)\bmod p$, where $z=-X/Y$ is the formal parameter. At 11 use $3^{-1}X(3P_i)/Y(3P_i)$ on the additive smooth locus. These are additive local coordinates. The last column lists three good auxiliary primes, in point order.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrll@{}}
+\toprule
+$p$ & $n$ & Local row & Auxiliary primes $q$\\\midrule
+11 & \textit{additive} & $(1,4,9)$ & $16631,\ 51941,\ 7457$\\
+13 & 21 & $(1,9,10)$ & $51869,\ 5147,\ 3119$\\
+17 & 18 & $(3,6,1)$ & $15809,\ 78233,\ 42737$\\
+19 & 27 & $(9,3,2)$ & $42407,\ 6269,\ 98837$\\
+\bottomrule\tblend
+Each $q\equiv2\bmod3$ gives $q+1$ points. Multiplication by $(q+1)/p$ after reduction kills $pF(\Q)$ and leaves just the indicated point nonzero. This gives three independent global classes, and the nonzero local row gives surjectivity. Thus $\dim S^0=\dim\Sel_p(F)-1\ge2$.
+ 
+The integral model $v^2+fv=u^3$ shows that only $q=3,5,7,11$ are bad. The short model is minimal there and $T=(0,m)$ has order three with singular reduction. For a point reducing to the singularity with $X\ne0$, $v_q(X)\ge v_q(m)$ by parity and $Y/m\equiv s\bmod q$ for $s=\pm1$. The slope $(Y+sm)/X$ has nonpositive valuation, so subtracting $sT$ gives smooth reduction. The component index is three and the smooth quotient is additive of order $q$. Away from $p$ both local conditions at these bad primes vanish.
+
+ At good places away from $p$, the Kummer image equals the unramified subgroup by \'etale division and finite reduction. At $p$, unramified cohomology has dimension $\dim V^{G_p}=0$ by the Frobenius coinvariant formula. This uses the full decomposition group. Real places contribute nothing. Inflation--restriction for $G$ and for the local inertia quotients, followed by unramified class field theory, therefore gives
+\[
+ S^0\simeq\Hom_G(\Cl(L)/p,V).
+\]
+
+
+\newpage
+
+\major{The character seen by the torsion}
+\minor{3\quad From the cubic twist to a ray class group}
+Write $\Oe=\Z[\omega]$. The auxiliary model $A:Y^2=X^3+16$ is isomorphic to $y^2+y=x^3$ by $X=4x$, $Y=8y+4$. Its full 3-torsion is defined over $M$ by the polynomial $3x(x^3+1)$. At a good prime of $M$ away from three, arithmetic Frobenius commutes with CM. Its endomorphism belongs to the centralizer $M$ and is integral, hence belongs to $\Oe$. Its norm and vanishing differential select the prime ideal. Its action on $A[3]$ selects the unique generator $\alpha=a+b\omega\equiv1\bmod3\Oe$. The six units reduce bijectively onto $(\Oe/3)^\times$.
+ 
+The map from $A$ to $F$ is $(X,Y)\mapsto(\lambda^2X,fY)$ with $\lambda^3=f$. Frobenius on $F$ therefore has the additional factor $(f/(\alpha))_3^2$. The cubic character factors through $f\Oe$. It is tame away from three and unramified outside $f$. Locally at three, $1+9\Oe_3$ consists of cubes by the logarithm and exponential, so lies in the norm group.
+ 
+For a primary residue prime to $f$, define $d_r$ for $r=5,11$ by
+$\alpha^{(r^2-1)/3}\equiv\omega^{d_r}\bmod r$. Set $d_7=d_{7,2}+d_{7,4}$, where $(a+bt)^2\equiv t^{d_{7,t}}\bmod7$ for $t=2,4$. Then
+\[
+ (f/(\alpha))_3^2=\omega^h,\qquad
+ h=b/3-d_5-d_7-d_{11}\pmod3 .
+\]
+Both expressions are characters since $b/3\bmod3$ is additive on primary residues. The seven generators in \textsf{eleven\_cm/check\_character.log} have relative orders $120,12,12,3,2,3,3$. These multiply to $933120$, the full ray degree modulo $f\Oe$. Direct cubic powering at their primes verifies the identity. This check of the twist is independent of the later choice of $p$.
+
+Let $K=L$ at inert $p$, and $K=M(F[\pp])$ at split $p$, using the prime $\pp=(p,\omega-s)$ indicated below. Write $C=\Gal(K/M)$ and $k$ for the residue field. For the ray modulus $\ideal$, the torsion character $t$ takes values in $k^\times$. The extra CRT coordinate $v$ ranges independently over $k^\times$ when $p\nmid f$.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllrr@{}}
+\toprule
+$p$ & $\ideal$ & $k$ & $t$ & $|C|$ & Ray degree\\\midrule
+11 & $f\Oe$ & $\F_{121}$ & $(\alpha\bmod11)\omega^h$ & 120 & 933120\\
+13 & $f\pp$, $s=3$ & $\F_{13}$ & $v3^h$ & 12 & 11197440\\
+17 & $17f\Oe$ & $\F_{289}$ & $v\omega^h$ & 288 & 268738560\\
+19 & $f\pp$, $s=7$ & $\F_{19}$ & $v7^h$ & 18 & 16796160\\
+\bottomrule\tblend
+Surjectivity at 11 follows from the order-120 value at $1-3\omega$. In the other rows it follows by varying $v$. In the split cases the two CRT residues above $p$ vary independently on the full field.
+
+
+\newpage
+
+\major{Bounding a single class component}
+\minor{4\quad From the strict kernel to elliptic units}
+Set $D=\Gal(L/M)$. Over $k$, $V\otimes_{\F_p} k$ is induced from the torsion character $t$ inflated to $D$. In the split cases its conjugate lies on the other CM line. In the inert cases the two characters are $t$ and $t^p$. Frobenius reciprocity applied to Section 2 selects the multiplicity of $t$. Extension and norm identify invariants under $\Gal(L/K)$ with the corresponding group over $K$, as the degree is prime to $p$. Thus
+\[
+ \dim_{\F_p}S^0=\dim_k e_t\big(k\otimes_{\Z}\Cl(K)\big),\qquad
+ e_t=\frac1{|C|}\sum_{g\in C}t(g)^{-1}g .
+\]
+Let $\D=W(k)$ be the unramified integer ring and $\eta$ the Teichm\"uller lift of $t$. On the natural left action put
+\[
+ e=\frac1{|C|}\sum_{g\in C}\tr_{\D/\Z_p}\!\left(\eta(g)^{-1}\right)g,
+ \qquad U=e(\Z_p\otimes_{\Z}\Oe_K^\times).
+\]
+The orbit idempotent gives $e\Z_p[C]\simeq\D$. At inert $p$ the roots of unity at $p$ carry the determinant $t^{p+1}$, distinct from both constituents. At split $p$ the cyclotomic character on $L$ is the product of both CM characters and is nontrivial on $\Gal(L/K)$. Thus $\mu_p$ is absent from $K$ in that case. The degree rules out $\mu_{p^2}$ throughout. Dirichlet's unit theorem gives regular minus trivial over characteristic zero, since the complex places above the fixed embedding of $M$ form a free transitive set. Hence $U$ is free of rank one over $\D$.
+ 
+Let $B_K$ be the projection of Rubin's elliptic units after tensoring with $\Z_p$. Rubin's finite Gras theorem gives
+\[
+ [U:B_K]=\#e(\Z_p\otimes_{\Z}\Cl(K)).
+\]
+Indeed $K/M$ is abelian, the Hilbert class field of $M$ is $M$, and $p\nmid 6|C|$. The condition on roots of unity uses the Hilbert class field. We use Rubin's Theorem 3.3 in the range described by Oukhaba and Vigui\'e.
+ 
+Let $R$ be the ray class field modulo $\ideal$. Choose $T$ generating $A[\ideal]$ over $\Oe/\ideal$. Use the auxiliary ideal $(d)$ with $d=17$ at $p=13$ and $d=13$ elsewhere. This ideal is prime to $6\ideal$. Robert's value $\Psi(T)$ belongs to $R$ and is a unit since the modulus has several prime divisors. For $u=N_{R/K}\Psi(T)$ the ratios $u^{\tau-1}$ belong to the elliptic units. Choosing $\tau$ with $t(\tau)\ne1$ makes $\tau-1$ invertible on $U$, so $e(u\otimes1)\in B_K$.
+\result{It suffices to detect $e(u\otimes1)$ outside $p^3U$. This gives $\len_\D(U/B_K)\le2$, bounding the class multiplicity by two even at inert primes, where $\D$ has rank two over $\Z_p$. Each nonzero cyclic summand $\D/(p^a)$ contributes one dimension to the $t$-space after reduction and scalar extension.}
+
+
+\newpage
+
+\major{Eight residue witnesses}
+\minor{5\quad The reduction test}
+Let $\Lambda$ uniformize $A$ with $X=\wp_\Lambda$, and let $D_d$ be its division polynomial with leading coefficient $d$. Robert's product over nonzero $d$-torsion modulo sign, the discriminant scaling law and arithmetic reciprocity give
+\[
+ \Psi(T)^{12}=\Delta(\Lambda)^{d^2-1}/D_d(X(T))^{12},
+ \qquad \Psi(T)^{\sigma_{(\alpha)}}=\Psi([\alpha]T).
+\]
+The inverse character belongs in the weight. For ray classes $a$ take
+\[
+ w_a\equiv\tr_{\D/\Z_p}(\eta(a)^{-1})\pmod{p^3},
+ \qquad Z_q=\prod_a D_d(X([a]T))^{w_a}\pmod q .
+\]
+The character is inflated to the ray group. Its weights sum to zero modulo $p^3$. Summing over each fiber gives the norm to $K$. At a split prime $q$ as below, reduction and raising to $(q-1)/p^3$ define a map into $\mu_{p^3}(\F_q)$. The image of $|C|e(u\otimes1)$ equals $Z_q^{-(q-1)/p^3}$ by cancellation of the constant and invertibility of 12. For the Teichm\"uller lift modulo $p^3$ we use the power $p^2$ in split cases and $p^4$ in inert cases before inversion. The quadratic trace of $a+b\omega$ is $2a-b$.
+ 
+The tests verify that $P,[\omega]P$ generate $A[f]$. At 11 take $T=P$. Otherwise take $T=P+S$ with $S$ of order $p$. The split rows check $[\omega]S=[s]S$. The inert row at 17 checks independence of $S,[\omega]S$. These torsion witnesses lift by good reduction away from their orders. The table gives a generator $\pi=a_0+b_0\omega$ with norm $q$ and $\pi\equiv1\bmod\ideal$, proving complete splitting. The last column is $Z_q^{(q-1)/p^3}\bmod q$.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+$p$ & $q$ & $a_0$ & $b_0$ & Final residue\\\midrule
+11 & 24216746401 & 24256 & $-142065$ & 12705700927\\
+11 & 28971211501 & 13861 & $-162855$ & 4248643083\\
+13 & 5796998707501 & $-2567564$ & $-2207205$ & 2923639631535\\
+13 & 6679634581621 & $-2972969$ & $-1261260$ & 1090345736075\\
+17 & 10579418228611 & $-1354814$ & $-3711015$ & 7227148093365\\
+17 & 25756317161191 & $-3416489$ & $-5831595$ & 12186638811314\\
+19 & 2422845449641 & $-197504$ & $-1645875$ & 1597303333216\\
+19 & 9808407724501 & 3028411 & $-197505$ & 5021820520424\\
+\bottomrule\tblend
+Each residue differs from 1. Either row per prime suffices to bound the character length by two. Sections 2 and 4 force $\dim S^0=2$ and $\dim\Sel_p(F)=3$. The three independent point classes exhaust the Selmer group. The Kummer sequence gives $\Sha(F)[p]=0$ and the degree-three isogeny and its dual transfer the conclusion to $E$.
+
+
+\newpage
+
+\major{Computing the first cyclotomic layer}
+\minor{6\quad Integral modular symbols for 234446.a1}
+For $B$ the discriminant is $4\cdot117223$ and $c_4=3801$ is coprime to it. Thus the model is minimal and semistable of squarefree conductor $N=234446$. Its nonintegral $j$ excludes CM. The bad traces $-1,1$ give global root number $+1$. For every prime in Mazur's list of rational prime-degree isogenies a Frobenius at one of $3,5,11$ distinct from that prime has irreducible characteristic polynomial. This excludes rational torsion and all such isogenies. Any minimal-degree isogeny to another curve in the class would have cyclic kernel, as a noncyclic kernel contains the full torsion of some prime order. A cyclic kernel would yield a stable subgroup of prime order. Thus $B$ is optimal.
+ 
+Use the four points $(6,-1),(4,3),(5,-2),(8,7)$. In coordinates $X=4x$, $Y=8y+4x$ the cubic is $Y^2=g(X)=X^3-3X^2-1264X+18496$. For each pair $(\ell,b)=(13,2),(17,0),(17,8),(19,6)$ lift $b$ to a simple root $\beta$ over $\Q_\ell$. The local descent map evaluates the squareclass of $X-\beta$, with values $1,g'(\beta)$ at infinity and $(\beta,0)$. Its homomorphism property follows by substituting $\beta$ into the cubic minus a squared line. Taking 1 for a nonsquare gives rows $0010,1010,0011,1110$ of binary rank four. Hence $r(B)\ge4$.
+
+Let $g_B$ be the normalized newform, $H(z)=2\pi i\int_{i\infty}^zg_B(w)\,dw$, and $\Omega$ the period of the N\'eron differential over all real components. Set $[a/q]^+=\Re H(a/q)/\Omega$. The Manin constant is $\pm1$ by \v Cesnavi\v cius. Each cusp used below is equivalent to 0 and has rational torsion image by Manin--Drinfeld, hence maps to the identity. Thus $H(a/q)$ belongs to the period lattice. Adding its conjugate gives a multiple of $\Omega/2$, so $4[a/q]^+\in\Z$.
+
+For $q=p,p^2$ and $a$ a unit modulo $q$, put $b=-(Na)^{-1}\bmod q$ and $z=\exp(-2\pi/(q\sqrt N))$. The Fricke eigenvalue is $-1$. Composing Fricke with the matrix whose rows are $((1+Nab)/q,a)$ and $(Nb,q)$ pairs the cusps at height $1/(q\sqrt N)$. Thus
+\[
+ \Re H(a/q)=\sum_{n\ge1}\frac{a_n z^n}{n}
+   \big(\cos(2\pi na/q)+\cos(2\pi nb/q)\big).
+\]
+For the roots $\alpha<\beta<\gamma$ of $g$, integration of $dX/Y$ over the two components gives $\Omega=4\pi/\operatorname{AGM}(\sqrt{\gamma-\alpha},\sqrt{\gamma-\beta})$. With $M_0=1600$, $|a_n|\le2n$ bounds the tail after $M_0q$ terms by $4z^{M_0q+1}/(1-z)<0.01$.
+
+
+\newpage
+
+\major{A Fitting ideal bound for eleven primes}
+\minor{7\quad From rounded symbols to a dimension}
+The coefficient list runs through $1600\cdot97^2=15054400$. In each residue bin the Horner step approximates $z^q$ downwards at scale $Q=2^{80}$. At step $j$ the previous exact magnitude is bounded by $2(j-1)$. The multiplier error plus two roundings cost at most $2j/Q$. The total widening is therefore $1600\cdot1601/Q$ per bin. Arb and Acb enclose the remaining products, Fourier transforms and period. Each resulting interval for $4[a/q]^+$ contains a unique integer. The checker also tests reflection symmetry and the Hecke distribution.
+ 
+For each tested prime $p$ a good Frobenius with nonsquare discriminant modulo $p$ proves irreducibility. The Tate parameter at the split multiplicative prime $117223$ has valuation one, giving an inertia transvection since the $p$th root has nonintegral valuation while $\mu_p$ is unramified. A conjugate with another fixed line gives the other elementary subgroup. Their powers generate $\mathrm{SL}_2(\F_p)$, and the cyclotomic determinant is surjective. All primes in the table are good. At 59 the trace is zero, and elsewhere it is neither 0 nor 1 modulo $p$.
+ 
+Let $\Q_1$ be the degree-$p$ cyclotomic layer. Put $R=\F_p[\Gal(\Q_1/\Q)]\simeq\F_p[T]/(T^p)$ with $1+T$ corresponding to $1+p$. The reduced Mazur--Tate element, up to a $p$-unit and a generator convention, is
+\[
+ \Theta=\sum_{a\in(\Z/p^2)^\times}[a/p^2]^+(1+T)^{j_a},\qquad
+ j_a\equiv-\frac{a^{p-1}-1}{p}\pmod p .
+\]
+Raising to $p-1$ gives the exponent formula. Both signs and the full real period affect only powers of two. Inverting the generator preserves the $T$-order. All coefficients below degree four vanish in this computation.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+$p$&47&53&59&61&67&71&73&79&83&89&97\\\midrule
+$a_p$&$-8$&$-10$&0&$-7$&$-7$&$-13$&$-8$&10&$-3$&$-6$&7\\
+$[T^4]\Theta$&10&9&22&15&43&26&20&53&36&70&85\\
+\bottomrule\tblend
+Kim--Kurihara, Theorem 1.14, places the first-layer element in the zeroth Fitting ideal of the dual classical $p^\infty$-Selmer group over $\Q_1$. There is no $p$-torsion over $\Q_1$, since a nonzero space would have nonzero $p$-group invariants. Restriction therefore injects the base Selmer group. Duality and reduction give a quotient $\F_p^d$ with trivial action, $d=\dim\Sel_{p^\infty}(B/\Q)[p]$. Base change and monotonicity of Fitting ideals give $\Theta\in\Fit_R(\F_p^d)=(T^d)$, forcing $d\le4$. Since the rational tensor term is divisible, Kummer gives $d=r(B)+\dim\Sha(B)[p]$. The rank lower bound forces equality at four and vanishing of this primary part.
+
+
+\newpage
+
+\major{Audit guide and limits}
+\minor{8\quad What the checks establish}
+The computations use different arithmetic inputs. They give proposed statements about the indicated primary subgroups. They leave open both the untested primes and the exact leading-coefficient identities. In particular, the $T^4$ coefficient of the finite group ring on page 7 has no demonstrated implication for the vanishing of $L''(B,1)$ in the complex plane.
+ 
+For the specialization the upper bound is on the multiplicity of a character. It requires no value for the full order of the class group. The R01 record treats earlier primes separately. Every such extension needs a new bound. A finite collection of individual primes does not give a theorem for all primes or all elliptic curves.
+
+\minor{Reading the evidence archive}
+\textbf{CM calculations.} Paths are relative to \textsf{R02/local/}. The files \textsf{units/project.py} and \textsf{units/product.cpp} generate \textsf{units/products.json}. The eight runs cover $595330560$ factors in total. The folders \textsf{eleven\_ray}, \textsf{eleven\_cm}, \textsf{eleven\_theory} and \textsf{thirteen\_cm} document the arithmetic and unit conventions. The local notes in \textsf{eleven\_strict} and \textsf{strict1719} describe the strict comparison before the projected unit bounds are applied. The \textsf{check13audit} folder supplies another calculation at 13.
+ 
+\textbf{Cyclotomic calculation.} The files \textsf{ordinary2/extra.py}, \textsf{ordinary2/extra.json} and \textsf{ordinary2/proof.md} give the input checks, modular-symbol grid digests, witnesses for irreducibility and the finite-layer argument. The calculation is independent of claimed wider ranges for this curve in a \href{https://zenodo.org/records/23933270}{separate preprint record}. We make no claim of priority.
+
+\minor{Sources for the local arguments}
+{\small
+J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Chapters III, IV, VII and X. J.~S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory}, unramified reciprocity.
+ 
+K. Rubin, \href{https://doi.org/10.1007/BF01239508}{The main conjectures of Iwasawa theory for imaginary quadratic fields}, Invent. Math. 103 (1991), Theorem 3.3. H. Oukhaba and S. Vigui\'e, \href{https://arxiv.org/abs/1102.0903}{On the Gras conjecture for imaginary quadratic fields}, introduction and Remark 4.3, and \href{https://arxiv.org/abs/1311.3565}{On the $\mu$-invariant of Katz $p$-adic $L$ functions}, Section 3, formulas (1), (3), (5). S. Vigui\'e, \href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.808.pdf}{Invariants and coinvariants of semilocal units modulo elliptic units}, Section 3.
+ 
+B. Mazur, \href{https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf}{Rational isogenies of prime degree}, Theorem 1. K. \v Cesnavi\v cius, \href{https://arxiv.org/abs/1703.02951}{The Manin constant in the semistable case}, Theorem 1.2. C.-H. Kim and M. Kurihara, \href{https://arxiv.org/abs/1804.00418}{On the refined conjectures on Fitting ideals of Selmer groups of elliptic curves with supersingular reduction}, Section 1.2.2 and Theorem 1.14.}
+
+
+\newpage
+
+\major{The exact target at eleven}
+\minor{9\quad Degrees, localization and the character length}
+For this section $p=11$ and $L=\Q(F[11])$. The irreducible polynomials of degrees 60 and 120 in R01 track an abscissa and a point. Their degrees alone do not identify the splitting field. The character in Section 3 acts over $M$ through all of $\F_{121}^\times$. It acts freely and transitively on the 120 nonzero points. Complex conjugation acts on $M$, so
+\[
+ [L:M]=120,\quad [L:\Q]=240,\quad
+ [\Q(P):\Q]=120,\quad [\Q(X(P)):\Q]=60
+\]
+for $0\ne P\in F[11]$. Indeed the point orbit cannot grow beyond 120, and taking the abscissa identifies exactly the pair $\{P,-P\}$.
+
+\minor{Proposition 9.1\quad The missing local dimension}
+Assume the strict comparison in Section 2. If $h$ is the dimension of
+$\Hom_G(\Cl(L)/11,F[11])$ over $\F_{11}$, then
+\[
+ h=r(F)+\dim_{\F_{11}} F(\Q)[11]+\dim_{\F_{11}}\Sha(F)[11]-1 .
+\]
+\textit{Proof.} Kummer gives the first three terms for the full Selmer dimension. The local row $(1,4,9)$ has rank one in a one-dimensional target. Its kernel on the three independent rational classes has basis $(-4,1,0),(-9,0,1)$. This proves the formula and $h\ge2$. Since $F(\Q_{11})[11]=0$, the global torsion term is zero. In particular the proposed equality $h=r(F)$ would give $\dim\Sha(F)[11]=1$ under this comparison.\proofend
+
+\minor{Independent enumeration of the two witnesses}
+The program \textsf{check11\_alt.py} enumerates the 933120 ray classes using the seven prime generators. For each $q$ all 120 products grouped by the torsion character agree with the archived calculation. Successive powers below refer to the same $Z_q$.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$q$ & $Z_q$ & $(q-1)/11$ & $(q-1)/121$ & $(q-1)/1331$\\\midrule
+24216746401&11468235609&1&1&12705700927\\
+28971211501&24846373319&1&1&4248643083\\
+\bottomrule\tblend
+\textbf{Theorem 1.} Subject to Sections 2--5, the projected class module $A=e(\Z_{11}\otimes\Cl(L))$ has $\D$-length at most two, while $\dim_{\F_{121}} A/11A=h\ge2$. Each elementary divisor has positive length. Thus $A\simeq(\D/11\D)^2$, of order $11^4$, and $h=2$. It follows that $r(F)=3$ and $\Sha(F)[11^\infty]=0$. No value of the full class number is used.
+\captext{The arithmetic checks reproduce the residue products. The strict comparison, reciprocity convention and inclusion in Rubin's elliptic units require mathematical review.}
+
+
+\newpage
+
+\major{Two independent bounds for 234446.a1}
+\minor{10\quad A second calculation of the rank lower bound}
+Set $Y=y+x/2$ and $f_B(x)=x^3-3x^2/4-79x+289$. A rational root of $4f_B$ has denominator dividing four. Reduction modulo three gives $x^3-x+1$, with no root, so there is no rational 2-torsion. For a good odd prime $q$ and a simple root $a$ of $f_B$ modulo $q$, evaluate the square class of $x-a$ after reduction. Use $f_B'(a)$ at $(a,0)$ in the $Y$-model and 1 at infinity.
+
+\textit{Homomorphism check.} For a line $Y=mx+b$, evaluation of $f_B(x)-(mx+b)^2$ at $a$ gives $\prod_i(x_i-a)=(ma+b)^2$ with multiplicity. If the line contains $(a,0)$, the other two factors multiply to $f_B'(a)$ by differentiation. The adjusted product is still a square. Opposite points have equal class, giving the vertical-line case. The chord and tangent law now gives a homomorphism on $B(\Q)/2B(\Q)$.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+$(q,a)$ & $(6,-1)$ & $(4,3)$ & $(5,-2)$ & $(8,7)$\\\midrule
+$(23,19)$&1&0&0&0\\
+$(29,1)$&0&1&0&0\\
+$(13,7)$&0&0&1&0\\
+$(59,36)$&0&0&0&1\\
+\bottomrule\tblend
+\captext{One denotes a nonsquare. These four characters use the original abscissa and differ from the local tests in Section 6.}
+The identity matrix and the absence of rational 2-torsion give $r(B)\ge4$. Saturation at all odd primes is unnecessary for this inequality.
+
+\minor{The completed function}
+At $2$ and $117223$ the singular points in the original coordinates are $(0,1)$ and $(7592,113427)$. The tangent equation is $v^2+v+1-3x_0=0$. It has no root in the first field and roots $16587,100635$ in the second. The multiplicative local signs are $+1,-1$ respectively. Including infinity gives sign $+1$.
+ 
+Put $\lambda=2\pi/\sqrt{234446}$, $\Lambda(s)=\lambda^{-s}\Gamma(s)L(B,s)$ and $g(t)=\sum_{n\ge1} a_n e^{-\lambda nt}$. Modularity gives $g(1/t)=t^2g(t)$. Splitting the Mellin integral and differentiating by exponential decay gives
+\[
+ \Lambda(s)=\int_1^\infty g(t)(t^{s-1}+t^{1-s})\,dt,\qquad
+ I=\tfrac12\Lambda^{(4)}(1)=\int_1^\infty g(t)\log^4(t)\,dt .
+\]
+The next estimate isolates the fourth derivative of the completed function. It will supply an upper bound on the order without a hypothesis on any lower derivative.
+
+
+\newpage
+
+\major{A rational certificate for the integral}
+\minor{11\quad Proposition 11.1}
+For the normalization of Section 10 one has $\Lambda^{(4)}(1)>4458$. In particular $\ord_{s=1}L(B,s)\le4$.
+
+\textit{Proof.} For $n\le400$ compute the good prime traces by the negative sum of the Legendre symbols of $4f_B(x)$ over all residues. Use $a_1=1$, multiplicativity, the good-prime recursion $a_{p^{k+1}}=a_pa_{p^k}-p a_{p^{k-1}}$ and $a_{p^k}=a_p^k$ at bad primes. The Hasse bound on the Euler roots implies $|a_n|\le d(n)\sqrt n\le2n$ by pairing divisors.
+
+\minor{A finite sum with outward rounding}
+Take $r=21/20$, $T=r^{166}$ and use the 166 intervals $[r^j,r^{j+1}]$ starting at $j=0$. On each of them $\log t/\log r$ lies between $j$ and $j+1$. Since $3.14<\pi<22/7$, we have $0.0129<\lambda<0.013$. With $M=2^{16}$, the inequality $1+u\le e^u$ gives
+\[
+ \left(1-\frac{0.013r^{j+1}}{M}\right)^M
+ \le e^{-\lambda t}\le
+ \left(1+\frac{0.0129r^j}{M}\right)^{-M}.
+\]
+All bases are positive. The script \textsf{rank4.py} rounds the two bases outwards at scale $Q=10^{20}$, taking a reciprocal first on the right. It squares 16 times with outward rounding and multiplies repeatedly to enclose each $n$th power. For a positive coefficient use the lower endpoints for the width, scaled fourth log power and exponential. For a negative coefficient use the upper endpoints. The integer sum, with one scale factor each from the width and exponential, is
+\[
+ S=5851850456083294174332336125085023108396781387579 .
+\]
+Thus the part with $n\le400$ and $1\le t\le T$ is at least $S\log^4(r)/Q^2\ge S/(21^4Q^2)>3008$.
+
+\minor{Two absolute tails}
+As $\log^4(t)/t\le(4/e)^4<5$ and $\lambda>1/80$, integrate $10nt e^{-nt/80}$. The terms with $n\ge401$ over the whole range contribute in absolute value at most
+\[
+ 10\sum_{n\ge401} e^{-n/80}(80+6400/n)<778,
+\]
+using $e^5>100$ and $(1-e^{-1/80})^{-1}\le81$. For the remaining terms beyond $T>3200$, extend the majorant to all positive $n$. The resulting bound is $10(3200\cdot80+6400)e^{-40}/(1-e^{-40})<1$. Therefore $I>3008-778-1=2229$. The completion factor is holomorphic and nonzero at 1, giving the assertion.\proofend
+\captext{All finite steps use integers and fractions. The script records the numerator and both bounds in the companion file R02/logs/rank4.json.}
+
+
+\newpage
+\major{A certified interval at the center}
+\minor{11A\quad A second Mellin calculation}
+With $g$ and $\lambda$ from Section 10 put $f(z)=e^z g(e^z)$. It is even and holomorphic for $|\Im z|<\pi/2$. For $k=0,2$ we have
+\[
+ \Lambda^{(k)}(1)=\int_{\R}u^k f(u)\,du .
+\]
+The program \textsf{arb2.py} uses 1024-bit Arb balls, the first $m=45000$ PARI coefficients, nodes $jh$ for $|j|\le968$, $h=1/88$, and endpoint $U=11$. We bound three errors separately.
+
+\textbf{Infinite trapezoidal rule.} For $u=\Re z\ge0$, $|\Im z|\le1$, set $x=\lambda e^u\cos(\Im z)>e^u/160$. Then $|f(z)|\le 2e^u e^{-x}/(1-e^{-x})^2\le 2\cdot160^2e^{-u}$ by $2\sinh(x/2)\ge x$. Evenness treats $u<0$. The horizontal integrals of $|z^kf(z)|$ are bounded by $20\cdot160^2$ since $\int_0^\infty(1+u)^2e^{-u}du=5$. Shift the nonzero Fourier modes in Poisson summation to the lines $\Im z=\pm1$. The two geometric sums give an error at most $40\cdot160^2/(e^{2\pi/h}-1)<7.59\cdot10^{-235}$.
+
+\textbf{Omitted nodes.} For $u\ge U$ the bound $8e^{2u-e^u/80}$ follows by summing $2ne^{-\lambda n e^u}$ and using $u^2\le e^u$. With $A=e^U/80$ and $e^u/80\ge A(1+u-U)$, the two tails total at most $16h e^{2U-A}/(e^{(A-2)h}-1)<1.24\cdot10^{-320}$.
+
+\textbf{Omitted coefficients.} Reflect the negative nodes by evenness. For $q=e^{-1/80}$ the error on the retained grid is bounded by
+\[
+ (2U+h)e^U U^2\,2q^{m+1}\left(\frac{m+1}{1-q}+\frac{q}{(1-q)^2}\right)<5.86\cdot10^{-230}.
+\]
+Compute twice the quadratic coefficient of $\lambda^{1+w}(\Lambda(1)+w^2\Lambda''(1)/2)/\Gamma(1+w)$, retaining the central ball. Here $\Lambda'(1)=0$ by symmetry.
+\result{The interval test gives $|L(B,1)|<8\cdot10^{-232}$ and $|L''(B,1)|<1.03\cdot10^{-230}$. The second enclosure contains zero.}
+
+\textbf{Exact central value.} Section 6 at the cusp zero gives $4L(B,1)/\Omega\in\Z$. By the Cauchy root bound the roots of its cubic have absolute value at most 18497. The AGM expression gives $\Omega\ge4\pi/\sqrt{36994}>0.06$. Hence $L(B,1)=0$ exactly. Symmetry then gives $L'(B,1)=0$. Together with Section 11 this leaves only orders two and four before any external rank input.
+
+\newpage
+
+\major{What implies exact vanishing}
+\minor{12\quad Theorem 2 with an external rank equality}
+Assume the rank equality over $\Q$ stated in \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md}{Family 386} for $B$. Sections 10--11 then give
+\[
+ 4\le r(B)=\ord_{s=1} L(B,s)\le4 .
+\]
+In particular $L''(B,1)=0$ and $L^{(4)}(B,1)=\lambda\Lambda^{(4)}(1)>4458\lambda$. The last equality uses the vanishing of all lower derivatives.
+ 
+\textit{Compatibility of conventions.} The good factors use the same point counts. In the \href{https://math.mit.edu/~drew/openai-bsd/record/statement/Mathlib-AlgebraicGeometry-EllipticCurve-LFunction.lean}{exported definition}, the two bad factors are determined by split reduction. The splitting polynomial here is $3801v^2+3801v-57201$. Its roots at the bad primes agree with Section 10. Thus the bad factors are $(1+2^{-s})^{-1}$ and $(1-117223^{-s})^{-1}$. The products agree for $\Re s>3/2$. Uniqueness of continuation identifies the punctured germs at 1 and their orders.
+
+\minor{Why a modular-symbol denominator does not suffice}
+An independently proved containment $L''(B,1)\in(\Omega_B/D)\Z$ with $\Omega_B/D>6.74181\cdot10^{-59}$ would suffice given the reported interval bound. No such containment is established here. Ordinary modular symbols integrate a weight-two differential between cusps. When $L(B,1)=L'(B,1)=0$ the integral for $L''(B,1)$ instead has the weight $\log^2t$,
+\[
+ L''(B,1)=2\lambda\int_1^\infty g(t)\log^2t\,dt .
+\]
+This extra weight does not descend as the ordinary modular differential under translations. The Manin constant alone supplies no denominator for it. Evenness and a nonzero fourth derivative also allow $z^2(z^2+\epsilon)$ for arbitrarily small $\epsilon>0$. The second derivative in that example is $2\epsilon$.
+\result{The rational integral test proves the upper bound. The exact order uses an external rank equality. The calculation supplies no independent spacing of $10^{-30}$ and no exact value of the full leading coefficient.}
+
+\minor{Sources and provenance}
+{\small
+\href{https://www.lmfdb.org/EllipticCurve/Q/234446/a/1}{LMFDB, 234446.a1}, model and points. A.~V. Sutherland, \href{https://math.mit.edu/classes/18.783/2025/LectureNotes24.pdf}{Modular forms and $L$-functions}. T. and V. Dokchitser, \href{https://arxiv.org/abs/0906.1815}{Root numbers and parity of ranks}. C. Wuthrich, \href{https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-19/12.pdf}{modular symbols and periods}. Earlier community submissions \href{https://github.com/lefttosolve2/open-math-agents/pull/141658}{141658} and \href{https://github.com/lefttosolve2/open-math-agents/pull/142238}{142238} discuss this curve. The \href{https://math.mit.edu/~drew/openai-bsd/}{MIT export checks} are external evidence. We did not rerun the Lean kernels. The evidence archive separates source inputs from additional checks.}
+
+
+\newpage
+
+\major{What the V0.2 atlas certifies}
+\minor{13\quad A finite test of identification and saturation}
+The V0.2 index has 23661 distinct identifiers, consisting of 9488 baseline rows and 14173 additions, with 20568 conductors and 22049 recorded classes. The conductor cutoff $N<10^6$ applies to this selected sample. The specialization in Section 2 is outside it. We reproduce the checks on the original V0.2--R01 input using the scripts in the evidence archive.
+ 
+Fix a noise level $\epsilon$ and one of three binary decision tasks. Write $q$ for the minority frequency of the signal within a conductor group and $\Omega_C$ for the reduction in optimal decision error for that task. The five entries are $j$, the recorded rank, the trace at the selected good prime, the mutual information and $\Omega_C$. The binary entropy $h_2$ gives the information as
+\[
+ h_2(\epsilon+(1-2\epsilon)q)-h_2(\epsilon).
+\]
+For $\epsilon<1/2$ this is strictly increasing on $0\le q\le1/2$. At $\epsilon=1/2$ it is identically zero. The equality test can therefore use exact frequencies and exact error gains, without comparing rounded logarithms.
+\tblstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Noise & Tasks & Distinct vectors per task & Pairs per task & After $T_3$\\\midrule
+$0$       & 3 & 23647 & 35 & 0\\
+$1/10$    & 3 & 23647 & 35 & 0\\
+$1/4$     & 3 & 23647 & 35 & 0\\
+$1/2$     & 3 & 23646 & 36 & 0\\
+\bottomrule\tblend
+Each fiber of size $d$ contributes $\binom d2$ pairs. The checks count $23661\cdot12=283932$ rows and $3(35+35+35+36)=423$ pair occurrences before appending $T_3=\lfloor |c_4+c_6|/17\rfloor\bmod 8$. A largest fiber has size eight, proving the minimal fixed width of three bits here. With $N$ available a sign bit suffices. Paper XVII tests a different question about recovery of the arithmetic product.
+\minor{Scope of the subgroup witnesses}
+The 14173 additions have 42539 free columns and 1902 even-order torsion columns. The checker verifies the binary characters and rejects eleven altered witnesses. Their full column rank gives independence modulo two and saturation at two modulo torsion. The displayed free points are triples of corrected points. Tripling preserves every mod-two column but introduces index $3^r$ within the original rank-$r$ subgroup. Thus computing the regulator from these triples would require an index correction.
+\captext{The five six-dimensional examples in Paper XV use a real period $\Omega$, distinct from the decision statistic $\Omega_C$. The finite index check establishes no general rank upper bound.}
+\end{document}

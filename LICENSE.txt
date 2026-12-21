@@ -1,36 +1,36 @@
-Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+NOVA Q / EIT Research Series (Papers I–XVII)
+5D Mordell–Weil Energy-Information Atlas V0.2 and BSD Local Studies R01 and R02
+ND1-R02 · 21 December 2026
+Copyright (c) 2026 Toni Mladenovski and Mihail Mladenski.
+All rights reserved except as licensed or otherwise provided by law.
 
-Copyright (c) 2026 Toni Mladenovski and Mihail Mladenski. All rights reserved except as licensed below or otherwise provided by law.
+CREATIVE COMMONS ATTRIBUTION-NONCOMMERCIAL-NODERIVATIVES 4.0 INTERNATIONAL
+CC BY-NC-ND 4.0
 
-NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)
-Toni Mladenovski (ORCID 0009-0009-8343-662X) and Mihail Mladenski
-December 21, 2026
+This license covers the authors' original manuscripts, expression of mathematical definitions, documentation, original data contributions, certificates, source files and scripts in this edition to the extent that the authors control those rights.
 
-LICENSE AND ATTRIBUTION
+Summary   https://creativecommons.org/licenses/by-nc-nd/4.0/
+Legal code   https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en
 
-The authors offer their original material in this edition under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0). This offer covers their manuscripts, original data contributions, certificates and original software scripts to the extent they hold the relevant rights.
+The legal code governs. Noncommercial copying and sharing of unadapted material are permitted subject to its conditions. When sharing, credit Toni Mladenovski and Mihail Mladenski, retain the required notices, identify the work, link the license and note changes as required. The authors request a citation to the official DOI once published.
 
-License summary
-https://creativecommons.org/licenses/by-nc-nd/4.0/
+NO COMMERCIAL USE OR SHARING OF ADAPTATIONS UNDER THIS LICENSE
 
-Full legal code
-https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en
+The license does not authorize commercial exploitation of the protected material or the sharing of translations, modified datasets, adapted scripts or other adapted material. It permits producing and reproducing adaptations privately for noncommercial purposes. Technical changes needed to exercise the licensed rights are subject to the legal code.
 
-You may copy and share the unadapted material for noncommercial purposes under the license. Credit Toni Mladenovski and Mihail Mladenski, identify the work, include a link to the license and retain the notices and source information required by the license. The authors ask that you cite the official DOI for the edition used once it is published.
+AUTHORS' EXPRESS RESERVATION AND REQUEST CONCERNING AI AND MODIFICATIONS
 
-The license allows private noncommercial adaptations. It does not authorize sharing adapted material or using the licensed material commercially. The legal code governs.
+The authors expressly object to commercial or proprietary AI training, scraping for training, model ingestion, indexing for training, fine-tuning and distillation using this material without prior written authorization. This includes commercial LLM and automated theorem-prover training. Where these activities require the authors' permission and are outside an applicable license, they are prohibited without that permission.
 
-COMMERCIAL LICENSING AND PERMISSIONS
+The authors additionally ask that recipients refrain from modification, translation, adaptation and AI training of any kind without prior written authorization from Toni Mladenovski. This request adds no restrictions to the Creative Commons grant. No separate consent to unrestricted AI use is given.
 
-For commercial products, proprietary AI model training, enterprise AI use or distribution of adaptations, please contact Toni Mladenovski for prior written permission where those uses require authorization. This request includes uses of the authors’ texts, mathematical definitions as expressed in the work, datasets, certificates and software scripts. It is a permissions notice from the authors. It adds no restrictions to the Creative Commons license.
-
-Toni Mladenovski
+For commercial or derivative permissions, contact Toni Mladenovski.
 https://orcid.org/0009-0009-8343-662X
 
-SCOPE AND PREVIOUS EDITIONS
+Earlier licenses remain effective for material covered by them. The licenses and notices for third-party material, including atlas/ecdata-LICENSE.txt, remain in force. Nothing here restricts unprotected facts, ideas or mathematical methods, lawful exceptions and limitations, or rights granted independently.
 
-This notice applies to the material supplied in this edition. Third-party rights, public-domain material, unprotected facts and ideas, and applicable exceptions and limitations remain unaffected. Rights already granted under earlier licenses remain in effect for material covered by those grants.
+Earlier collection   https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1
 
-Earlier editions of the 15 manuscripts
+Earlier editions of the first fifteen manuscripts
 https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/5c58669b45cc6eecdcd7bc32439c376872f2b9ff
 https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/5284d6c0e57a72d20ed0ad1c5f24cfc2ab8856f7
