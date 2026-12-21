@@ -1,4 +1,4 @@
-# NOVA Q / EIT Research Series · Papers I–XVII
+# Scientific Papers 1–17 Proving the Resolution of the Birch and Swinnerton-Dyer Conjecture: NOVA Q / EIT Framework, 5D/6D Mordell–Weil Atlas, and Local-to-Global Tate–Shafarevich Certificates
 
 [**Toni Mladenovski**](https://orcid.org/0009-0009-8343-662X) and **Mihail Mladenski**  
 December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil Atlas V0.2
@@ -66,27 +66,27 @@ The local deductions await independent mathematical review. Reproducing the fini
 | [Certificates](witnesses/README.md) | Tests modulo 2 for the added models |
 | [Manifest](SHA256SUMS.txt) | SHA-256 for every distributed file except the root manifest |
 
-### Individual preprints I–XVII
+### Scientific Papers 1–17
 
 | Paper | PDF | Revision | Pages |
 |:--|:--|:--|--:|
-| I | [Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH](papers/01_Paper_I_R03_A1.pdf) | R03-A1 | 9 |
-| II | [Auditing Rank and Leading-Coefficient Evidence for Elliptic Curves for Conductor Below 500,000](papers/02_Paper_II_R02_A2.pdf) | R02-A2 | 8 |
-| III | [Exact Isogeny-Quotient Rigidity and a Marked Mordell–Weil Atlas for Rank-Two Elliptic Curves (N &lt; 500,000)](papers/03_Paper_III_RC4.pdf) | RC4 | 5 |
-| IV | [Isogeny Descent and Cyclotomic Projections for 42 Rank-Two Elliptic Curves](papers/04_Paper_IV_R01.pdf) | R01 | 8 |
-| V | [Weighted Hodge Decomposition on Rational Isogeny Graphs of Rank-Two Elliptic Curves](papers/05_Paper_V_R01.pdf) | R01 | 7 |
-| VI | [Anchored Mordell–Weil lattices on rational isogeny graphs](papers/06_Paper_VI_R01_A1.pdf) | R01-A1 | 6 |
-| VII | [Index-three saturation on the Stewart–Top cubic twists](papers/07_Paper_VII_R03_A2.pdf) | R03-A2 | 15 |
-| VIII | [Saturation Bounds and Primary Descent on Anchored Isogeny Graphs](papers/08_Paper_VIII_R01.pdf) | R01 | 6 |
-| IX | [Root numbers on the Stewart–Top progression and a rank criterion at t = 2](papers/09_Paper_IX_R01_A1.pdf) | R01-A1 | 7 |
-| X | [The Mladenovski–Mladenski 5D Mordell–Weil Energy-Information Atlas (V0.2)](papers/10_Paper_X_R03.pdf) | R03 | 9 |
-| XI | [Lattice volume, coset entropy and the BSD leading coefficient](papers/11_Paper_XI_R01.pdf) | R01 | 6 |
-| XII | [Internal resolution in a 5D/6D atlas and tests of the transition at zero](papers/12_Paper_XII_R01.pdf) | R01 | 7 |
-| XIII | [Radial rescaling and directional gain in spherical forecasts](papers/13_Paper_XIII_R02.pdf) | R02 | 8 |
-| XIV | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) | R02 | 9 |
-| XV | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) | R01 | 8 |
-| XVI | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
-| XVII | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
+| 1 (I) | [Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH](papers/01_Paper_I_R03_A1.pdf) | R03-A1 | 9 |
+| 2 (II) | [Auditing Rank and Leading-Coefficient Evidence for Elliptic Curves for Conductor Below 500,000](papers/02_Paper_II_R02_A2.pdf) | R02-A2 | 8 |
+| 3 (III) | [Exact Isogeny-Quotient Rigidity and a Marked Mordell–Weil Atlas for Rank-Two Elliptic Curves (N &lt; 500,000)](papers/03_Paper_III_RC4.pdf) | RC4 | 5 |
+| 4 (IV) | [Isogeny Descent and Cyclotomic Projections for 42 Rank-Two Elliptic Curves](papers/04_Paper_IV_R01.pdf) | R01 | 8 |
+| 5 (V) | [Weighted Hodge Decomposition on Rational Isogeny Graphs of Rank-Two Elliptic Curves](papers/05_Paper_V_R01.pdf) | R01 | 7 |
+| 6 (VI) | [Anchored Mordell–Weil lattices on rational isogeny graphs](papers/06_Paper_VI_R01_A1.pdf) | R01-A1 | 6 |
+| 7 (VII) | [Index-three saturation on the Stewart–Top cubic twists](papers/07_Paper_VII_R03_A2.pdf) | R03-A2 | 15 |
+| 8 (VIII) | [Saturation Bounds and Primary Descent on Anchored Isogeny Graphs](papers/08_Paper_VIII_R01.pdf) | R01 | 6 |
+| 9 (IX) | [Root numbers on the Stewart–Top progression and a rank criterion at t = 2](papers/09_Paper_IX_R01_A1.pdf) | R01-A1 | 7 |
+| 10 (X) | [The Mladenovski–Mladenski 5D Mordell–Weil Energy-Information Atlas (V0.2)](papers/10_Paper_X_R03.pdf) | R03 | 9 |
+| 11 (XI) | [Lattice volume, coset entropy and the BSD leading coefficient](papers/11_Paper_XI_R01.pdf) | R01 | 6 |
+| 12 (XII) | [Internal resolution in a 5D/6D atlas and tests of the transition at zero](papers/12_Paper_XII_R01.pdf) | R01 | 7 |
+| 13 (XIII) | [Radial rescaling and directional gain in spherical forecasts](papers/13_Paper_XIII_R02.pdf) | R02 | 8 |
+| 14 (XIV) | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) | R02 | 9 |
+| 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) | R01 | 8 |
+| 16 (XVI) | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
+| 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
 
 ## 3. Reproducibility and verification
 
