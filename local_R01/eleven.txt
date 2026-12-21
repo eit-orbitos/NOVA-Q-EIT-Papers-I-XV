@@ -1,5 +1,0 @@
-a_13 = -7. Frobenius discriminant mod 11 = 8, a nonsquare.
-Good reduction over the cubic extension has 12 points.
-Degrees 60 and 120. Both polynomials are irreducible.
-SHA256 of the primitive resultant, coefficients in ascending order 281f9e0a37dafb09ccac62614ef5ec7dacd77cf800585ab97efa7bc8529c89ef
-Upper bound on class multiplicity still required. No vanishing claim.
