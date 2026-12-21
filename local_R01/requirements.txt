@@ -1,2 +1,0 @@
-cypari==2.5.7
-python-flint==0.9.0

@@ -1,4 +1,0 @@
-SHA256, direct split-prime trace file: 1e2363130bad29ef0f179499780d7b46ec84259817085bdebd5798b4028bff3d
-Direct traces: 10585
-All direct traces agree with PARI.
-All 240000 coefficient multisets agree, including 23814 nonempty terms.

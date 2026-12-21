@@ -1,102 +1,12 @@
-# NOVA Q / EIT Research Series (Papers I–XV) & 5D Mordell–Weil Energy-Information Atlas (V0.2-R01)
+# NOVA Q / EIT · Papers XVI and XVII
 
-[**Toni Mladenovski**](https://orcid.org/0009-0009-8343-662X) and **Mihail Mladenski**  
-December 21, 2026 · Edition V0.2-R01-ND1 · 15 English preprints · 118 manuscript pages
+Toni Mladenovski ([ORCID 0009-0009-8343-662X](https://orcid.org/0009-0009-8343-662X)) and Mihail Mladenski · 21 December 2026 · [CC BY-NC-ND 4.0](LICENSE.txt)
 
-[Read the collected papers](EIT_Papers_I_XV.pdf) · [Browse the catalogue](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
+[Download both bilingual preprints and the English sources](https://raw.githubusercontent.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/review-nd1-r02/EIT_Papers_XVI_XVII_REVIEW_PACK.zip) · [Checksums](SHA256SUMS.txt)
 
-## Intellectual property and noncommercial use
+| Preprint | English | Македонски |
+|---|---|---|
+| XVI · Elliptic units, Selmer bounds and a rank-four test | [PDF](EIT_Paper_XVI_EN.pdf) · [LaTeX](EIT_Paper_XVI_EN.tex) | [PDF](EIT_Paper_XVI_MK.pdf) |
+| XVII · Isogeny-invariant 6D saturation and the BSD leading coefficient | [PDF](EIT_Paper_XVII_EN.pdf) · [LaTeX](EIT_Paper_XVII_EN.tex) | [PDF](EIT_Paper_XVII_MK.pdf) |
 
-**[Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0)**
-
-The authors offer their original manuscripts, coordinate mappings and mathematical definitions as expressed in the work, proofs, original data contributions, certificates and verification scripts in this edition under CC BY-NC-ND 4.0, to the extent they hold the relevant rights.
-
-- **Attribution.** Credit Toni Mladenovski and Mihail Mladenski, link to the license and retain the required notices. Please include the official Zenodo DOI when available.
-- **Noncommercial use.** The license allows noncommercial copying, verification and sharing of the unadapted work. For commercial products, proprietary AI training or enterprise AI use requiring permission, contact [Toni Mladenovski](https://orcid.org/0009-0009-8343-662X) for prior written authorization.
-- **Adaptations.** You may make private noncommercial adaptations. This license does not authorize sharing adaptations. Contact the authors for permission to distribute modified material.
-
-[LICENSE.txt](LICENSE.txt) explains the scope of this edition and links to the [full legal code](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en). Prior grants remain effective for material covered by them. Third-party rights, unprotected facts and ideas, and legal exceptions remain unaffected.
-
-## 1. Scope and evidence
-
-The collection connects computations on elliptic curves over $\mathbb Q$ with questions about the Birch and Swinnerton-Dyer leading coefficient. The atlas contains **23,661 selected models** of conductor $N < 1{,}000{,}000$. The local study also treats a specialization outside that conductor range. Numerical agreement with a BSD quotient does not establish its exact value.
-
-### Five-dimensional atlas and six-dimensional example
-
-Paper X records $j(E)$, rank, a local trace $a_p$, mutual information in bits and the reduction in classification error $\Omega_C$. Four noise levels and three tasks produce **283,932 records**. Paper XV illustrates a distinct six-dimensional construction on **five curves**. Its scaled coordinates start from $\operatorname{asinh}(j)$, rank, $a_5$, $\log N$, $\log \Omega$ and $H$. Here $\Omega$ is the real period. See [coordinate definitions and inputs](coordinates/README.md).
-
-### Independence and saturation at 2
-
-The atlas adds 14,173 models to the 9,488-model baseline. Of the added tuples, 3,967 required index corrections. The [public witnesses](witnesses/README.md) test independence and saturation at 2 for the additions modulo torsion. Tripling the points preserves that test and introduces an odd index. These witnesses do not establish saturation at all odd primes or a full basis for regulator calculations.
-
-### Three-bit collision separation
-
-Within each fixed scenario, adding $T_3(E)=\lfloor |c_4+c_6|/17\rfloor\bmod 8$ to the five fields resolves all **423 pair occurrences** across the twelve scenarios. A group of eight models requires at least three supplementary fixed bits. With the conductor available, one sign bit suffices. These statements concern identification in this catalogue. The tag alone does not determine the BSD product.
-
-### BSD Local Study R01
-
-- At $t=2$, $m=13{,}860$ and $N=36{,}018{,}675$. The report gives arguments for $v_5(h_{K_5})=v_7(h_{K_7})=2$ and vanishing of the 5-primary and 7-primary parts of the Tate–Shafarevich group in this example. R01 leaves the class-group bound at 11 open.
-- For the rank-four curve `234446.a1`, given by $y^2+xy=x^3-x^2-79x+289$, R01 examines the twelve primes from 5 through 43. Paper II gives $|L''(E,1)|\le 6.74181\times10^{-59}$. This numerical bound alone cannot prove exact vanishing.
-
-The local deductions await independent mathematical review. Reproducing the finite calculations leaves the hypotheses and the application of the cited theorems to be checked separately.
-
-## 2. Archive contents
-
-| Location | Contents |
-|---|---|
-| [Papers I–XV](papers/) | Individual preprints with revision numbers |
-| [Combined volume](EIT_Papers_I_XV.pdf) | Complete text of the fifteen papers |
-| [Local study](local_R01/README.md) | English report, Macedonian summary, TeX sources, programs and reference outputs |
-| [All models](atlas/Atlas_V02_23661.csv) and [additions](atlas/Atlas_V02_14173.csv) | Numerical comparisons, index corrections and determinant sensitivity |
-| [Atlas index](atlas/Atlas_V02_index.csv) | Invariants, traces, identifiers and tags |
-| [5D records, gzip](coordinates/coordinates_5d.csv.gz) and [6D examples](coordinates/coordinates_6d.csv) | Scenario table and separate worked examples |
-| [Certificates](witnesses/README.md) | Tests modulo 2 for the added models |
-| [Manifest](SHA256SUMS.txt) | SHA-256 for every distributed file except the root manifest |
-
-### Individual preprints
-
-| Paper | PDF | Revision | Pages |
-|:--|:--|:--|--:|
-| I | [Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH](papers/01_Paper_I_R03_A1.pdf) | R03-A1 | 9 |
-| II | [Auditing Rank and Leading-Coefficient Evidence for Elliptic Curves for Conductor Below 500,000](papers/02_Paper_II_R02_A2.pdf) | R02-A2 | 8 |
-| III | [Exact Isogeny-Quotient Rigidity and a Marked Mordell–Weil Atlas for Rank-Two Elliptic Curves (N &lt; 500,000)](papers/03_Paper_III_RC4.pdf) | RC4 | 5 |
-| IV | [Isogeny Descent and Cyclotomic Projections for 42 Rank-Two Elliptic Curves](papers/04_Paper_IV_R01.pdf) | R01 | 8 |
-| V | [Weighted Hodge Decomposition on Rational Isogeny Graphs of Rank-Two Elliptic Curves](papers/05_Paper_V_R01.pdf) | R01 | 7 |
-| VI | [Anchored Mordell–Weil lattices on rational isogeny graphs](papers/06_Paper_VI_R01_A1.pdf) | R01-A1 | 6 |
-| VII | [Index-three saturation on the Stewart–Top cubic twists](papers/07_Paper_VII_R03_A2.pdf) | R03-A2 | 15 |
-| VIII | [Saturation Bounds and Primary Descent on Anchored Isogeny Graphs](papers/08_Paper_VIII_R01.pdf) | R01 | 6 |
-| IX | [Root numbers on the Stewart–Top progression and a rank criterion at t = 2](papers/09_Paper_IX_R01_A1.pdf) | R01-A1 | 7 |
-| X | [The Mladenovski–Mladenski 5D Mordell–Weil Energy-Information Atlas (V0.2)](papers/10_Paper_X_R03.pdf) | R03 | 9 |
-| XI | [Lattice volume, coset entropy and the BSD leading coefficient](papers/11_Paper_XI_R01.pdf) | R01 | 6 |
-| XII | [Internal resolution in a 5D/6D atlas and tests of the transition at zero](papers/12_Paper_XII_R01.pdf) | R01 | 7 |
-| XIII | [Radial rescaling and directional gain in spherical forecasts](papers/13_Paper_XIII_R02.pdf) | R02 | 8 |
-| XIV | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) | R02 | 9 |
-| XV | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) | R01 | 8 |
-
-## 3. Reproducibility and verification
-
-Extract the archive and work from the directory containing this README. The following checks use **Python 3.11 or later** and the standard library. The first command uses GNU coreutils.
-
-```bash
-sha256sum -c SHA256SUMS.txt
-python3 -I -B verify.py --integrity
-python3 -I -B verify_index.py
-python3 -I -B verify.py
-```
-
-The GitHub edition stores the 5D CSV with gzip compression. Verification decompresses it in memory and compares the uncompressed bytes. To write both CSV tables outside the extracted folder, run `python3 -I -B coordinates/generate.py --out ../recreated`.
-
-The checks compare files, reconstruct the index and coordinates, test the supplied witnesses at 2 and check the recorded numerical summaries. They do not recompute all ranks, L-functions or odd-prime saturation. The determinant sensitivity intervals vary only the height determinant. See [methods and limitations](atlas/README.md).
-
-For the local arithmetic replay, use Python 3.12 with [the pinned dependencies](local_R01/requirements.txt) installed in a separate environment outside this folder. The extended check also needs a C++17 compiler.
-
-```bash
-python3 -B replay.py
-python3 -B replay.py --cpp
-```
-
-## 4. Citation
-
-Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)*. Edition V0.2-R01-ND1. [GitHub release](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1).
-
-Please cite the individual title and revision from [Papers_I_XV.bib](Papers_I_XV.bib) and include the Zenodo DOI for the published edition once available. The Hubble benchmark cited in Paper XIV has a separate identifier.
+These preprints supplement the [original collection](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1). Paper XVI separates finite computation from the arithmetic comparisons and external rank equality. The central derivative interval contains zero. Paper XVII gives conditional criteria for finiteness and the leading coefficient. The general strong BSD conjecture is not claimed as a result.
