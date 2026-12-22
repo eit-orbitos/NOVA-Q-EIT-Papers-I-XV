@@ -4,7 +4,7 @@ Toni Mladenovski ([ORCID 0009-0009-8343-662X](https://orcid.org/0009-0009-8343-6
 
 | Preprint | English | Македонски |
 |---|---|---|
-| XVI · Local calculations | [PDF](papers/BSD_XVI_R02_EN.pdf) · [LaTeX](papers/BSD_XVI_R02_EN.tex) | [PDF](papers/BSD_XVI_R02_MK.pdf) · [LaTeX](papers/BSD_XVI_R02_MK.tex) |
+| XVI · Local calculations | [PDF](papers/BSD_XVI_R02_EN.pdf) · [LaTeX](papers/BSD_XVI_R02_EN.tex) · [DOI 10.5281/zenodo.25534598](https://doi.org/10.5281/zenodo.25534598) · [BibTeX](Paper_XVI.bib) | [PDF](papers/BSD_XVI_R02_MK.pdf) · [LaTeX](papers/BSD_XVI_R02_MK.tex) |
 | XVII · Isogeny classes and the leading coefficient | [PDF](papers/BSD_XVII_R02_EN.pdf) · [LaTeX](papers/BSD_XVII_R02_EN.tex) | [PDF](papers/BSD_XVII_R02_MK.pdf) · [LaTeX](papers/BSD_XVII_R02_MK.tex) |
 
 These two preprints continue [Papers I–XV, Atlas V0.2 and R01](https://doi.org/10.5281/zenodo.25505520). For the manuscript-only copy, the [original review package](EIT_Papers_XVI_XVII_REVIEW_PACK.zip) contains four PDFs, two English LaTeX sources and the [license](LICENSE.txt). The full repository also provides the Macedonian sources, logs and replay programs.
