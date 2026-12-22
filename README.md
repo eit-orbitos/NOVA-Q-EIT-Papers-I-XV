@@ -84,7 +84,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 2 (II) | [Auditing Rank and Leading-Coefficient Evidence for Elliptic Curves of Conductor Below 1,000,000](Paper_II_R03/Paper_II_R03_N1M.pdf) · [Evidence](Paper_II_R03/README.md) · [DOI 10.5281/zenodo.25303922](https://doi.org/10.5281/zenodo.25303922) · [Earlier R02-A2](papers/02_Paper_II_R02_A2.pdf) | R03 | 5 |
 | 3 (III) | [Exact Isogeny-Quotient Rigidity and a Marked Mordell–Weil Atlas for Rank-Two Elliptic Curves (N &lt; 500,000)](papers/03_Paper_III_RC4.pdf) · [DOI 10.5281/zenodo.25303977](https://doi.org/10.5281/zenodo.25303977) | RC4 | 5 |
 | 4 (IV) | [Isogeny Descent and Cyclotomic Projections for 42 Rank-Two Elliptic Curves](papers/04_Paper_IV_R01.pdf) · [DOI 10.5281/zenodo.25304019](https://doi.org/10.5281/zenodo.25304019) | R01 | 8 |
-| 5 (V) | [Weighted Hodge Decomposition on Rational Isogeny Graphs of Rank-Two Elliptic Curves](papers/05_Paper_V_R01.pdf) | R01 | 7 |
+| 5 (V) | [Weighted Hodge Decomposition on Rational Isogeny Graphs of Rank-Two Elliptic Curves](papers/05_Paper_V_R01.pdf) · [DOI 10.5281/zenodo.25304319](https://doi.org/10.5281/zenodo.25304319) | R01 | 7 |
 | 6 (VI) | [Anchored Mordell–Weil lattices on rational isogeny graphs](papers/06_Paper_VI_R01_A1.pdf) | R01-A1 | 6 |
 | 7 (VII) | [Index-three saturation on the Stewart–Top cubic twists](papers/07_Paper_VII_R03_A2.pdf) | R03-A2 | 15 |
 | 8 (VIII) | [Saturation Bounds and Primary Descent on Anchored Isogeny Graphs](papers/08_Paper_VIII_R01.pdf) | R01 | 6 |
