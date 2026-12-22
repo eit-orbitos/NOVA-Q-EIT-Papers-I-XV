@@ -83,7 +83,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 7 (VII) | [Index-three saturation on the Stewart–Top cubic twists](papers/07_Paper_VII_R03_A2.pdf) | R03-A2 | 15 |
 | 8 (VIII) | [Saturation Bounds and Primary Descent on Anchored Isogeny Graphs](papers/08_Paper_VIII_R01.pdf) | R01 | 6 |
 | 9 (IX) | [Root numbers on the Stewart–Top progression and a rank criterion at t = 2](papers/09_Paper_IX_R01_A1.pdf) | R01-A1 | 7 |
-| 10 (X) | [The Mladenovski–Mladenski 5D Mordell–Weil Energy-Information Atlas (V0.2)](papers/10_Paper_X_R03.pdf) | R03 | 9 |
+| 10 (X) | [The Mladenovski–Mladenski 5D Mordell–Weil Energy-Information Atlas (V0.2)](papers/10_Paper_X_R03.pdf) · [ZIP](downloads/10_Paper_X_R03_ND1.zip) | R03 | 9 |
 | 11 (XI) | [Lattice volume, coset entropy and the BSD leading coefficient](papers/11_Paper_XI_R01.pdf) | R01 | 6 |
 | 12 (XII) | [Internal resolution in a 5D/6D atlas and tests of the transition at zero](papers/12_Paper_XII_R01.pdf) | R01 | 7 |
 | 13 (XIII) | [Radial rescaling and directional gain in spherical forecasts](papers/13_Paper_XIII_R02.pdf) | R02 | 8 |
