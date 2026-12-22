@@ -91,7 +91,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 11 (XI) | [Lattice volume, coset entropy and the BSD leading coefficient](papers/11_Paper_XI_R01.pdf) · [DOI 10.5281/zenodo.25526364](https://doi.org/10.5281/zenodo.25526364) | R01 | 6 |
 | 12 (XII) | [Internal resolution in a 5D/6D atlas and tests of the transition at zero](papers/12_Paper_XII_R01.pdf) · [DOI 10.5281/zenodo.25526738](https://doi.org/10.5281/zenodo.25526738) | R01 | 7 |
 | 13 (XIII) | [Radial rescaling and directional gain in spherical forecasts](papers/13_Paper_XIII_R02.pdf) · [DOI 10.5281/zenodo.25527465](https://doi.org/10.5281/zenodo.25527465) | R02 | 8 |
-| 14 (XIV) | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) | R02 | 9 |
+| 14 (XIV) | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) · [DOI 10.5281/zenodo.25528573](https://doi.org/10.5281/zenodo.25528573) | R02 | 9 |
 | 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) | R01 | 8 |
 | 16 (XVI) | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
 | 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
