@@ -14,7 +14,7 @@ December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil A
 | Paper | PDF | Revision | Pages in English |
 |---|---|---|---:|
 | XVI | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [DOI 10.5281/zenodo.25534598](https://doi.org/10.5281/zenodo.25534598) · [BibTeX](R02/Paper_XVI.bib) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
-| XVII | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
+| XVII | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [DOI 10.5281/zenodo.25536015](https://doi.org/10.5281/zenodo.25536015) · [BibTeX](R02/Paper_XVII.bib) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
 
 [English and Macedonian sources, computational notes and verification](R02/README.md) · [English collection I–XVII on Zenodo](https://doi.org/10.5281/zenodo.25507859) · [Original collection I–XV on Zenodo](https://doi.org/10.5281/zenodo.25505520)
 
@@ -94,7 +94,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 14 (XIV) | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) · [DOI 10.5281/zenodo.25528573](https://doi.org/10.5281/zenodo.25528573) | R02 | 9 |
 | 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) · [ZIP](downloads/Paper15.zip) · [DOI 10.5281/zenodo.25532555](https://doi.org/10.5281/zenodo.25532555) | R01 | 8 |
 | 16 (XVI) | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [DOI 10.5281/zenodo.25534598](https://doi.org/10.5281/zenodo.25534598) · [BibTeX](R02/Paper_XVI.bib) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
-| 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
+| 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [DOI 10.5281/zenodo.25536015](https://doi.org/10.5281/zenodo.25536015) · [BibTeX](R02/Paper_XVII.bib) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
 
 ## 3. Reproducibility and verification
 
@@ -126,6 +126,6 @@ Mladenovski, T., & Mladenski, M. (2026). [*NOVA Q / EIT Research Series, Papers 
 
 Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)*. Edition V0.2-R01-ND1. [GitHub release](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1).
 
-For Papers X–XVI, cite each preprint using the DOI in its row above. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. For Paper XVI, use the [separate BibTeX entry](R02/Paper_XVI.bib). For Paper XVII, cite the title and revision shown in the table.
+For Papers X–XVII, cite each preprint using the DOI in its row above. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. Separate BibTeX entries are available for [Paper XVI](R02/Paper_XVI.bib) and [Paper XVII](R02/Paper_XVII.bib).
 
 The English collection I–XVII has its own [dataset DOI 10.5281/zenodo.25507859](https://doi.org/10.5281/zenodo.25507859). Use [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.
