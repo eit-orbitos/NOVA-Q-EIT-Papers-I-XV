@@ -16,7 +16,7 @@ December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil A
 | XVI | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
 | XVII | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
 
-[English and Macedonian sources, computational notes and verification](R02/README.md) · [Original collection on Zenodo](https://doi.org/10.5281/zenodo.25505520)
+[English and Macedonian sources, computational notes and verification](R02/README.md) · [English collection I–XVII on Zenodo](https://doi.org/10.5281/zenodo.25507859) · [Original collection I–XV on Zenodo](https://doi.org/10.5281/zenodo.25505520)
 
 Paper XVI extends the local study of the specialization at $t=2$ and the curve `234446.a1`. Its result at 11 uses the arithmetic comparisons stated in the paper. The interval for the second derivative contains zero. The exact analytic order uses an external rank equality. Paper XVII follows Paper XV and gives conditional criteria for finiteness and the leading coefficient on isogeny classes. Both are preprints for independent review.
 
@@ -126,4 +126,6 @@ Mladenovski, T., & Mladenski, M. (2026). [*NOVA Q / EIT Research Series, Papers 
 
 Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)*. Edition V0.2-R01-ND1. [GitHub release](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1).
 
-Please cite the individual title and revision from [Papers_I_XV.bib](Papers_I_XV.bib) and cite [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.
+For Papers X–XIV, cite each preprint using the DOI in its row above. The [BibTeX file](Papers_I_XV.bib) includes these identifiers and covers Papers I–XV. For Papers XV–XVII, cite the title and revision shown in the table.
+
+The English collection I–XVII has its own [dataset DOI 10.5281/zenodo.25507859](https://doi.org/10.5281/zenodo.25507859). Use [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.
