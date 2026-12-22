@@ -92,7 +92,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 12 (XII) | [Internal resolution in a 5D/6D atlas and tests of the transition at zero](papers/12_Paper_XII_R01.pdf) · [DOI 10.5281/zenodo.25526738](https://doi.org/10.5281/zenodo.25526738) | R01 | 7 |
 | 13 (XIII) | [Radial rescaling and directional gain in spherical forecasts](papers/13_Paper_XIII_R02.pdf) · [DOI 10.5281/zenodo.25527465](https://doi.org/10.5281/zenodo.25527465) | R02 | 8 |
 | 14 (XIV) | [Pair separation, canonical heights and variational weights](papers/14_Paper_XIV_R02.pdf) · [DOI 10.5281/zenodo.25528573](https://doi.org/10.5281/zenodo.25528573) | R02 | 9 |
-| 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) · [ZIP](downloads/Paper15.zip) | R01 | 8 |
+| 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) · [ZIP](downloads/Paper15.zip) · [DOI 10.5281/zenodo.25532555](https://doi.org/10.5281/zenodo.25532555) | R01 | 8 |
 | 16 (XVI) | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
 | 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
 
@@ -126,6 +126,6 @@ Mladenovski, T., & Mladenski, M. (2026). [*NOVA Q / EIT Research Series, Papers 
 
 Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)*. Edition V0.2-R01-ND1. [GitHub release](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1).
 
-For Papers X–XIV, cite each preprint using the DOI in its row above. The [BibTeX file](Papers_I_XV.bib) includes these identifiers and covers Papers I–XV. For Papers XV–XVII, cite the title and revision shown in the table.
+For Papers X–XV, cite each preprint using the DOI in its row above. The [BibTeX file](Papers_I_XV.bib) includes these identifiers and covers Papers I–XV. For Papers XVI and XVII, cite the title and revision shown in the table.
 
 The English collection I–XVII has its own [dataset DOI 10.5281/zenodo.25507859](https://doi.org/10.5281/zenodo.25507859). Use [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.
