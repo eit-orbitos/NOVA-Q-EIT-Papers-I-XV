@@ -5,7 +5,7 @@ December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil A
 
 [Papers I–XV, collected volume](EIT_Papers_I_XV.pdf) · [Index of I–XV](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
 
-[**Offline BSD calculator (ZIP)**](downloads/03_BSD_Atlas_Calculator.zip) · [Instructions and examples](calculator/README.md) · All 23,661 selected models in Atlas V0.2
+[**Offline BSD calculator (ZIP)**](downloads/03_BSD_Atlas_Calculator.zip) · [Instructions and examples](calculator/README.md) · All 23,661 selected models in Atlas V0.2 · [Software DOI 10.5281/zenodo.25511563](https://doi.org/10.5281/zenodo.25511563)
 
 ## Supplement R02 · Papers XVI and XVII
 

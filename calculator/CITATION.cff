@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the offline calculator."
+type: software
+title: "Mordell–Weil Atlas V0.2 — Offline BSD Calculator for 23,661 Elliptic Curve Models"
+authors:
+  - family-names: "Mladenovski"
+    given-names: "Toni"
+    orcid: "https://orcid.org/0009-0009-8343-662X"
+  - family-names: "Mladenski"
+    given-names: "Mihail"
+version: "V0.2"
+date-released: 2026-12-21
+doi: "10.5281/zenodo.25511563"
+url: "https://doi.org/10.5281/zenodo.25511563"
+repository-code: "https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/calculator"
+license: CC-BY-NC-ND-4.0

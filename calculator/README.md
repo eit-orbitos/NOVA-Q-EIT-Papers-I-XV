@@ -4,6 +4,12 @@ Toni Mladenovski and Mihail Mladenski · NOVA Q / EIT Research Series
 
 [Download the offline calculator](../downloads/03_BSD_Atlas_Calculator.zip) · [Paper X](https://doi.org/10.5281/zenodo.25510928) · [Atlas tables](../atlas/README.md)
 
+[Software DOI 10.5281/zenodo.25511563](https://doi.org/10.5281/zenodo.25511563)
+
+## Cite the software
+
+Toni Mladenovski and Mihail Mladenski (2026). *Mordell–Weil Atlas V0.2 — Offline BSD Calculator for 23,661 Elliptic Curve Models* (V0.2) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25511563
+
 ## Look up a curve
 
 Extract the ZIP and open `calculator/Atlas_Calculator.html` in a modern browser. The data are embedded in the file, so it works offline. No installation is required for the browser calculator.
