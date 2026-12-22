@@ -1,4 +1,4 @@
-"""Check a complete extracted V0.2-R01 release with Python 3.11+."""
+"""Check the extracted NOVA Q / EIT research series with Python 3.11+."""
 from pathlib import Path
 import argparse, csv, hashlib, re, subprocess, sys
 root=Path(__file__).resolve().parent
@@ -32,13 +32,15 @@ def run():
         return
     with (root/'index.csv').open(encoding='utf-8',newline='') as f:
         rows=list(csv.DictReader(f))
-    require([r['paper'] for r in rows]=='I II III IV V VI VII VIII IX X XI XII XIII XIV XV'.split(),'series order')
-    require(sum(int(r['pages']) for r in rows)==118,'indexed pages')
+    # The separate R02 supplement holds XVI and XVII outside papers/.
+    require([r['paper'] for r in rows]=='I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVIII'.split(),'series order')
+    require(sum(int(r['pages']) for r in rows[:15])==118,'pages in I–XV')
+    require(rows[15]['number']=='18' and rows[15]['pages']=='9' and rows[15]['file']=='papers/18_Paper_XVIII_R03.pdf','Paper XVIII')
     require({r['file'] for r in rows}=={'papers/'+f.name for f in (root/'papers').glob('*.pdf')},'paper list')
     for row in rows:
         require(row['authors']=='Toni Mladenovski and Mihail Mladenski','authors')
         require(digest(root/row['file'])==row['sha256'],'index hash '+row['paper'])
-    print('PASS. Fifteen paper files match the index.',flush=True)
+    print(f'PASS. {len(rows)} paper files match the index.',flush=True)
     for script in ('atlas/verify.py','coordinates/generate.py','witnesses/verify.py','local_R01/replay.py'):
         flags=['--integrity'] if script.startswith('local_') else []
         subprocess.run([sys.executable,'-I','-B',str(root/script),*flags],check=True,cwd=root)

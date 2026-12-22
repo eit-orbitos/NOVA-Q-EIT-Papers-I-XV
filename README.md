@@ -1,13 +1,19 @@
-# NOVA Q / EIT Research Series (Papers I–XVII): 5D/6D Mordell–Weil Atlas (V0.2), Saturation Certificates, and BSD Leading-Coefficient Studies (R01–R02)
+# NOVA Q / EIT Research Series (Papers I–XVIII) · 5D/6D Mordell–Weil Atlas, Saturation Certificates and BSD Studies
 
 [**Toni Mladenovski**](https://orcid.org/0009-0009-8343-662X) and **Mihail Mladenski**  
-December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil Atlas V0.2
+December 22, 2026 · 18 preprints · 5D Mordell–Weil Atlas V0.2
 
-[Papers I–XV, collected volume](EIT_Papers_I_XV.pdf) · [Index of I–XV](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
+[Papers I–XV, collected volume](EIT_Papers_I_XV.pdf) · [Index of I–XV and XVIII](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
 
 [**Offline BSD calculator (ZIP)**](downloads/03_BSD_Atlas_Calculator.zip) · [Instructions and examples](calculator/README.md) · All 23,661 selected models in Atlas V0.2 · [Software DOI 10.5281/zenodo.25511563](https://doi.org/10.5281/zenodo.25511563)
 
 [**Paper II R03 · Conductor below 1,000,000**](Paper_II_R03/Paper_II_R03_N1M.pdf) · [Audit results and code](Paper_II_R03/README.md) · [DOI 10.5281/zenodo.25303922](https://doi.org/10.5281/zenodo.25303922)
+
+## Paper XVIII · Preprint R03
+
+[Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [Download the paper, code and data](downloads/Paper_XVIII_R03.zip)
+
+Toni Mladenovski and Mihail Mladenski report certificates for 12,628 of 12,676 eligible curve–prime pairs. The remaining 48 fall outside the method’s reach. The preprint awaits independent review.
 
 ## Supplement R02 · Papers XVI and XVII
 
@@ -67,7 +73,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 
 | Location | Contents |
 |---|---|
-| [Papers I–XV](papers/) | Individual preprints with revision numbers |
+| [Papers I–XV and XVIII](papers/) | Individual preprints with revision numbers |
 | [Combined volume](EIT_Papers_I_XV.pdf) | Complete text of the fifteen papers |
 | [Local study](local_R01/README.md) | English report, Macedonian summary, TeX sources, programs and reference outputs |
 | [All models](atlas/Atlas_V02_23661.csv) and [additions](atlas/Atlas_V02_14173.csv) | Numerical comparisons, index corrections and determinant sensitivity |
@@ -76,7 +82,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | [Certificates](witnesses/README.md) | Tests modulo 2 for the added models |
 | [Manifest](SHA256SUMS.txt) | SHA-256 for every distributed file except the root manifest |
 
-### Scientific Papers 1–17
+### Scientific Papers 1–18
 
 | Paper | PDF | Revision | Pages |
 |:--|:--|:--|--:|
@@ -97,6 +103,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) · [ZIP](downloads/Paper15.zip) · [DOI 10.5281/zenodo.25532555](https://doi.org/10.5281/zenodo.25532555) | R01 | 8 |
 | 16 (XVI) | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [DOI 10.5281/zenodo.25534598](https://doi.org/10.5281/zenodo.25534598) · [BibTeX](R02/Paper_XVI.bib) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
 | 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [DOI 10.5281/zenodo.25536015](https://doi.org/10.5281/zenodo.25536015) · [BibTeX](R02/Paper_XVII.bib) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
+| 18 (XVIII) | [Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [ZIP with code and data](downloads/Paper_XVIII_R03.zip) | R03 | 9 |
 
 ## 3. Reproducibility and verification
 
