@@ -1,0 +1,5 @@
+PASS. All labels, coefficients c4 and c6, and column counts match the atlas.
+PASS. 14,173 models, 42,539 free columns, 1,902 even-order columns, 44,441 binary rows.
+Largest prime 107 infinity inputs 10785 exceptional inputs 24008
+PASS. Altered witnesses rejected 11
+Scope. Rank lower bounds and saturation at two for the displayed tuples modulo torsion.

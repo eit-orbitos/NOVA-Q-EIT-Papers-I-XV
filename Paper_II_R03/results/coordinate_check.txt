@@ -1,0 +1,3 @@
+1d8ef81bc358aac32f8b7f7674e8ae3fc13c58dc5df8c5567a75551d5158a651 coordinates_6d.csv
+3efb89fef92ccb25ba85ed2e91b6d8d9a0078b7e6a7bf8ea8717cac19a464000 coordinates_5d.csv
+PASS. 283,932 5D records across twelve scenarios, 423 pair occurrences before tagging, zero after tagging, five Paper XV examples.

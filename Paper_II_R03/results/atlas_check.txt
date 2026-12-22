@@ -1,0 +1,10 @@
+original ratio_analyticrank 256666d1 1.9462102892379504510487687535034603E-16
+original ratio_lfun 256666d1 1.9458072080321289689740500880715425E-16
+additions ratio_analyticrank EI-627936-01 1.0968359559738235288588859E-34
+additions ratio_lfun EI-748340-01 8.614897976594793755480710392047485712220E-20
+PASS. 23,661 rows, 14,173 sensitivity intervals, 3,967 index corrections.
+noise 0 tasks A, B, C, pairs per task 35
+noise 1/10 tasks A, B, C, pairs per task 35
+noise 1/4 tasks A, B, C, pairs per task 35
+noise 1/2 tasks A, B, C, pairs per task 36
+PASS. 283,932 scenario records, 423 pair occurrences, zero after tagging.

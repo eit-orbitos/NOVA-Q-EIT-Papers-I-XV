@@ -7,6 +7,8 @@ December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil A
 
 [**Offline BSD calculator (ZIP)**](downloads/03_BSD_Atlas_Calculator.zip) · [Instructions and examples](calculator/README.md) · All 23,661 selected models in Atlas V0.2 · [Software DOI 10.5281/zenodo.25511563](https://doi.org/10.5281/zenodo.25511563)
 
+[**Paper II R03 · Conductor below 1,000,000**](Paper_II_R03/Paper_II_R03_N1M.pdf) · [Audit results and code](Paper_II_R03/README.md) · [DOI 10.5281/zenodo.25303922](https://doi.org/10.5281/zenodo.25303922)
+
 ## Supplement R02 · Papers XVI and XVII
 
 | Paper | PDF | Revision | Pages in English |
@@ -77,7 +79,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | Paper | PDF | Revision | Pages |
 |:--|:--|:--|--:|
 | 1 (I) | [Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH](papers/01_Paper_I_R03_A1.pdf) | R03-A1 | 9 |
-| 2 (II) | [Auditing Rank and Leading-Coefficient Evidence for Elliptic Curves for Conductor Below 500,000](papers/02_Paper_II_R02_A2.pdf) | R02-A2 | 8 |
+| 2 (II) | [Auditing Rank and Leading-Coefficient Evidence for Elliptic Curves of Conductor Below 1,000,000](Paper_II_R03/Paper_II_R03_N1M.pdf) · [Evidence](Paper_II_R03/README.md) · [DOI 10.5281/zenodo.25303922](https://doi.org/10.5281/zenodo.25303922) · [Earlier R02-A2](papers/02_Paper_II_R02_A2.pdf) | R03 | 5 |
 | 3 (III) | [Exact Isogeny-Quotient Rigidity and a Marked Mordell–Weil Atlas for Rank-Two Elliptic Curves (N &lt; 500,000)](papers/03_Paper_III_RC4.pdf) | RC4 | 5 |
 | 4 (IV) | [Isogeny Descent and Cyclotomic Projections for 42 Rank-Two Elliptic Curves](papers/04_Paper_IV_R01.pdf) | R01 | 8 |
 | 5 (V) | [Weighted Hodge Decomposition on Rational Isogeny Graphs of Rank-Two Elliptic Curves](papers/05_Paper_V_R01.pdf) | R01 | 7 |
