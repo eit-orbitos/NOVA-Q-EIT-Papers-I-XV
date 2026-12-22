@@ -80,7 +80,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 
 | Paper | PDF | Revision | Pages |
 |:--|:--|:--|--:|
-| 1 (I) | [Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH](papers/01_Paper_I_R03_A1.pdf) | R03-A1 | 9 |
+| 1 (I) | [Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH](papers/01_Paper_I_R03_A1.pdf) · [DOI 10.5281/zenodo.25303885](https://doi.org/10.5281/zenodo.25303885) | R03-A1 | 9 |
 | 2 (II) | [Auditing Rank and Leading-Coefficient Evidence for Elliptic Curves of Conductor Below 1,000,000](Paper_II_R03/Paper_II_R03_N1M.pdf) · [Evidence](Paper_II_R03/README.md) · [DOI 10.5281/zenodo.25303922](https://doi.org/10.5281/zenodo.25303922) · [Earlier R02-A2](papers/02_Paper_II_R02_A2.pdf) | R03 | 5 |
 | 3 (III) | [Exact Isogeny-Quotient Rigidity and a Marked Mordell–Weil Atlas for Rank-Two Elliptic Curves (N &lt; 500,000)](papers/03_Paper_III_RC4.pdf) | RC4 | 5 |
 | 4 (IV) | [Isogeny Descent and Cyclotomic Projections for 42 Rank-Two Elliptic Curves](papers/04_Paper_IV_R01.pdf) | R01 | 8 |
@@ -128,6 +128,6 @@ Mladenovski, T., & Mladenski, M. (2026). [*NOVA Q / EIT Research Series, Papers 
 
 Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)*. Edition V0.2-R01-ND1. [GitHub release](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1).
 
-For Paper II R03 and Papers X–XVII, use the DOI in the corresponding table row. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. Separate BibTeX entries are available for [Paper XVI](R02/Paper_XVI.bib) and [Paper XVII](R02/Paper_XVII.bib).
+Use the DOI in each paper’s table row when one is listed. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. Separate BibTeX entries are available for [Paper XVI](R02/Paper_XVI.bib) and [Paper XVII](R02/Paper_XVII.bib).
 
 The English collection I–XVII has its own [dataset DOI 10.5281/zenodo.25507859](https://doi.org/10.5281/zenodo.25507859). Use [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.
