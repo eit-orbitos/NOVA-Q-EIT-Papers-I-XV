@@ -44,6 +44,8 @@ The collection connects computations on elliptic curves over $\mathbb Q$ with qu
 
 ### Five-dimensional atlas and six-dimensional example
 
+Toni Mladenovski and Mihail Mladenski published the [5D atlas](https://doi.org/10.5281/zenodo.25510928) on 21 December 2026. It represents each selected model by a point in five-dimensional space for each scenario. See the [geometric representation and publication history](Paper_II_R03/README.md#geometric-representation-and-publication-history) for the data sources and scope of the prior-work search.
+
 Paper X records $j(E)$, rank, a local trace $a_p$, mutual information in bits and the reduction in classification error $\Omega_C$. Four noise levels and three tasks produce **283,932 records**. Paper XV illustrates a distinct six-dimensional construction on **five curves**. Its scaled coordinates start from $\operatorname{asinh}(j)$, rank, $a_5$, $\log N$, $\log \Omega$ and $H$. Here $\Omega$ is the real period. See [coordinate definitions and inputs](coordinates/README.md).
 
 ### Independence and saturation at 2
@@ -126,6 +128,6 @@ Mladenovski, T., & Mladenski, M. (2026). [*NOVA Q / EIT Research Series, Papers 
 
 Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I–XV), 5D Mordell–Weil Energy-Information Atlas (V0.2), and BSD Local Study (R01)*. Edition V0.2-R01-ND1. [GitHub release](https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/releases/tag/v0.2-r01-nd1).
 
-For Papers X–XVII, cite each preprint using the DOI in its row above. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. Separate BibTeX entries are available for [Paper XVI](R02/Paper_XVI.bib) and [Paper XVII](R02/Paper_XVII.bib).
+For Paper II R03 and Papers X–XVII, use the DOI in the corresponding table row. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. Separate BibTeX entries are available for [Paper XVI](R02/Paper_XVI.bib) and [Paper XVII](R02/Paper_XVII.bib).
 
 The English collection I–XVII has its own [dataset DOI 10.5281/zenodo.25507859](https://doi.org/10.5281/zenodo.25507859). Use [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.
