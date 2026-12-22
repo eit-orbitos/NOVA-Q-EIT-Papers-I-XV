@@ -16,6 +16,10 @@ December 21, 2026 · Edition V0.2-R02-ND1 · 17 preprints · 5D Mordell–Weil A
 
 Paper XVI extends the local study of the specialization at $t=2$ and the curve `234446.a1`. Its result at 11 uses the arithmetic comparisons stated in the paper. The interval for the second derivative contains zero. The exact analytic order uses an external rank equality. Paper XVII follows Paper XV and gives conditional criteria for finiteness and the leading coefficient on isogeny classes. Both are preprints for independent review.
 
+### Related work (added 21 December 2026)
+
+On 19 December 2026 OpenAI posted two preprints with Lean formalizations: [the rank conjecture for elliptic curves over ℚ](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf) and [finiteness of Tate–Shafarevich groups](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf) ([scope, Family 386](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md)). If confirmed, these results give the rank-equality and finiteness hypotheses of Paper XVII for every curve in the atlas. They do not determine the leading coefficient for rank two and higher. The atlas, the index corrections and the Selmer bounds of Papers XVI and XVII concern that remaining question for curves of rank three and four. The papers in this collection do not prove the Birch and Swinnerton-Dyer conjecture.
+
 ## Intellectual property and noncommercial use
 
 **[Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0)**
