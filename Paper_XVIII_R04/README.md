@@ -9,9 +9,9 @@ For an elliptic curve over the rationals and a prime p ≥ 5 satisfying standard
 
 ## What changed in R04
 
-R04 corrects Proposition 2.5(ii) and its proof. If b₁ = 0 and b₂ = 0, every applicable layer of Theorem 2.1 has exponent at least 2, so the method never proves that the p-primary part vanishes. R03 also concluded that the order is at most p². That does not follow from an exponent of at least 2. The set {1, p²} follows only from a layer with bₙ ≠ 0 and v_p(bₙ) = 2. The status paragraph and the version line are updated. No computed result, table or count changed. The 48 out-of-reach pairs are the same.
+R04 corrects Proposition 2.5(ii) and its proof. If b₁ = 0 and b₂ = 0, every applicable layer of Theorem 2.1 has exponent at least 2, so the method never proves that the p-primary part vanishes. R03 also stated that the order is then 1 or p². That needs a layer with bₙ ≠ 0 and v_p(bₙ) equal to 2 or 3: Theorem 2.1 gives s ≤ 3 for the valuation s of the order, and the Cassels–Tate pairing makes s even, so s is 0 or 2. A zero coefficient does not meet the hypothesis of Theorem 2.1, and an exponent of 4 or more also allows p⁴. The status paragraph and the version line are updated. No computed result, table or count changed. The 48 out-of-reach pairs are the same.
 
-`lean/Correction_2_5.lean` checks the corrected valuation logic in Lean 4.20.0 without Mathlib. It shows that the R03 wording does not follow (a bound of 4 allows the even value 4) and that the corrected statement does. The arithmetic inputs remain those of the paper. Run `bash lean/check.sh` with Lean 4.20.0 installed. In GitHub Codespaces, `bash lean/codespace.sh` fetches a digest-pinned Lean 4.20.0 into a temporary folder and runs the same check.
+`lean/Correction_2_5.lean` checks the corrected valuation logic in Lean 4.20.0 without Mathlib. It shows that the R03 wording does not follow (an exponent of 4 allows the even value 4), that no layer gives a valuation of at most 1, and that an exponent v gives the bound p² exactly when v ≤ 3. Under Lemma 2.4 this means v = 2 or v = 3. The arithmetic inputs remain those of the paper. Run `bash lean/check.sh` with Lean 4.20.0 installed. In GitHub Codespaces, `bash lean/codespace.sh` fetches a digest-pinned Lean 4.20.0 into a temporary folder and runs the same check.
 
 ## What changed in R03
 

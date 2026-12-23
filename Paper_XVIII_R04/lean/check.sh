@@ -17,7 +17,7 @@ lean Correction_2_5.lean 2>&1 | tee "$log"
 if grep -qE 'sorryAx|ofReduceBool|ofReduceNat|declaration uses .sorry.|error:' "$log"; then
     echo 'Unexpected axiom or error' >&2; exit 1
 fi
-for name in old_claim_fails never_certifies exact_two two_not_excluded; do
+for name in old_claim_fails never_certifies p_squared_iff case_ii two_not_excluded; do
     grep -q "PaperXVIIIFix.$name' depends on axioms" "$log"
 done
-echo 'PASS LEAN R04 | Proposition 2.5(ii) | 4 theorems | no sorry'
+echo 'PASS LEAN R04 | Proposition 2.5(ii) | 5 theorems | exponent 2 or 3 gives p^2 | no sorry'
