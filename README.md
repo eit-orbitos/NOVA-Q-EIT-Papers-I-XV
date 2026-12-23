@@ -13,7 +13,7 @@ December 22, 2026 · 18 preprints · Collection V0.2-R02-ND1 with Paper XVIII R0
 
 [Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [Download the paper, code and data](downloads/Paper_XVIII_R03.zip) · [DOI 10.5281/zenodo.25545723](https://doi.org/10.5281/zenodo.25545723) · [BibTeX](Paper_XVIII_R03.bib)
 
-**Revision R04 (Zenodo DOI pending).** [Preprint R04](Paper_XVIII_R04/Paper_XVIII_R04.pdf) corrects Proposition 2.5(ii) and its proof. No computed result changed. [What changed](Paper_XVIII_R04/README.md#what-changed-in-r04) · [Lean check of the correction](Paper_XVIII_R04/lean/Correction_2_5.lean) · [Download R04](downloads/Paper_XVIII_R04.zip) · [Checksums](downloads/Paper_XVIII_R04.sha256)
+**Revision R04** · [DOI 10.5281/zenodo.25550150](https://doi.org/10.5281/zenodo.25550150) · [Preprint R04](Paper_XVIII_R04/Paper_XVIII_R04.pdf) corrects Proposition 2.5(ii) and its proof. No computed result changed. [What changed](Paper_XVIII_R04/README.md#what-changed-in-r04) · [Lean check of the correction](Paper_XVIII_R04/lean/Correction_2_5.lean) · [Download R04](downloads/Paper_XVIII_R04.zip) · [Checksums](downloads/Paper_XVIII_R04.sha256)
 
 Toni Mladenovski and Mihail Mladenski report certificates for 12,628 of 12,676 eligible curve–prime pairs. The remaining 48 fall outside the method’s reach. The preprint awaits independent review.
 
