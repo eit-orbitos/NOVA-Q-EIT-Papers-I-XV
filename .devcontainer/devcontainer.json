@@ -1,0 +1,17 @@
+{
+  "name": "Paper XVIII R03 – Lean verification",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": [
+    "bash",
+    "-c",
+    "set -o noclobber; { bash Paper_XVIII_Lean/codespace.sh; rc=$?; echo LEAN_EXIT=$rc; } > LEAN-RESULT.txt 2>&1; tail -n 30 LEAN-RESULT.txt"
+  ],
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "LEAN-RESULT.txt"
+      ]
+    }
+  },
+  "waitFor": "postCreateCommand"
+}
