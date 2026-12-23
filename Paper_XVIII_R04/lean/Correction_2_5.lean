@@ -1,12 +1,12 @@
 /-
-Paper XVIII R03, Proposition 2.5(ii): corrected statement, valuation layer only.
+Paper XVIII R04, Proposition 2.5(ii) as corrected in R04, valuation layer only.
 Notation: s = v_p(#Sha(E)[p^∞]); w n = v_p(b_n) when b_n ≠ 0.
 Inputs taken from the paper, not proved here: Theorem 2.1 (s ≤ w n when b_n ≠ 0),
 the Cassels–Tate pairing (s even) and Lemma 2.4 (w n ≥ 2 for n ≥ 2 when b_1 = b_2 = 0).
 -/
 namespace PaperXVIIIFix
 
--- The old wording "bound ≥ p², hence #Sha ∈ {1, p²}" does not follow:
+-- The R03 wording "bound ≥ p², hence #Sha ∈ {1, p²}" does not follow:
 -- an exponent bound u = 4 is compatible with the even value s = 4.
 theorem old_claim_fails :
     ¬ (∀ s u : Nat, 2 ≤ u → s ≤ u → s % 2 = 0 → s = 0 ∨ s = 2) := by

@@ -11,7 +11,7 @@ For an elliptic curve over the rationals and a prime p ≥ 5 satisfying standard
 
 R04 corrects Proposition 2.5(ii) and its proof. If b₁ = 0 and b₂ = 0, every applicable layer of Theorem 2.1 has exponent at least 2, so the method never proves that the p-primary part vanishes. R03 also concluded that the order is at most p². That does not follow from an exponent of at least 2. The set {1, p²} follows only from a layer with bₙ ≠ 0 and v_p(bₙ) = 2. The status paragraph and the version line are updated. No computed result, table or count changed. The 48 out-of-reach pairs are the same.
 
-`lean/Correction_2_5.lean` checks the corrected valuation logic in Lean 4.20.0 without Mathlib. It shows that the R03 wording does not follow (a bound of 4 allows the even value 4) and that the corrected statement does. The arithmetic inputs remain those of the paper.
+`lean/Correction_2_5.lean` checks the corrected valuation logic in Lean 4.20.0 without Mathlib. It shows that the R03 wording does not follow (a bound of 4 allows the even value 4) and that the corrected statement does. The arithmetic inputs remain those of the paper. Run `bash lean/check.sh` with Lean 4.20.0 installed. In GitHub Codespaces, `bash lean/codespace.sh` fetches a digest-pinned Lean 4.20.0 into a temporary folder and runs the same check.
 
 ## What changed in R03
 
@@ -24,7 +24,7 @@ R01 left 184 census pairs at primes from 23 to 97 waiting for the second layer. 
 ## Files
 
 - `Paper_XVIII_R04.pdf` and `Paper_XVIII_R04.tex`: the preprint (pdfLaTeX; `latexmk -pdf Paper_XVIII_R04.tex`).
-- `lean/Correction_2_5.lean`: Lean 4.20.0 check of the corrected Proposition 2.5(ii) (`lean lean/Correction_2_5.lean`).
+- `lean/`: Lean 4.20.0 check of the corrected Proposition 2.5(ii): `Correction_2_5.lean`, `check.sh`, `codespace.sh` and `lean-toolchain`.
 - `data/census_cells_N_le_102126.csv`: one row per eligible pair of the 566 census classes, with the method used at the second layer.
 - `data/pilot_cells.csv`: all 506 pairs of the 22 pilot models.
 - `data/second_layer_exact_p_ge_23.csv`: the 184 exact second-layer records, with residues and SHA-256 digests of the level-p³ grids.
