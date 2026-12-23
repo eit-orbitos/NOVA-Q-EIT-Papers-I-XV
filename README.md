@@ -15,7 +15,7 @@ December 22, 2026 · 18 preprints · Collection V0.2-R02-ND1 with Paper XVIII R0
 
 Toni Mladenovski and Mihail Mladenski report certificates for 12,628 of 12,676 eligible curve–prime pairs. The remaining 48 fall outside the method’s reach. The preprint awaits independent review.
 
-[Lean verification](Paper_XVIII_Lean/) · [Programs](Paper_XVIII_R03/code/) · [Input and result tables](Paper_XVIII_R03/data/) · [Reproduction instructions](Paper_XVIII_R03/README.md) · [Source checksums](Paper_XVIII_R03/SHA256SUMS.txt) · [ZIP and PDF checksums](downloads/Paper_XVIII_R03.sha256)
+[Lean verification](Paper_XVIII_Lean/) · [Codespaces result](Paper_XVIII_Lean/Verification.md) · [Lean ZIP](downloads/Paper_XVIII_Lean_R01.zip) · [Programs](Paper_XVIII_R03/code/) · [Input and result tables](Paper_XVIII_R03/data/) · [Reproduction instructions](Paper_XVIII_R03/README.md) · [Source checksums](Paper_XVIII_R03/SHA256SUMS.txt) · [Upload checksums](downloads/Paper_XVIII_R03.sha256)
 
 The paper gives a [proof sketch for Theorem 2.1](Paper_XVIII_R03/Paper_XVIII_R03.tex#L89-L98) on page 2. Page 3 contains the proofs of [Corollary 2.3, Lemma 2.4 and Proposition 2.5](Paper_XVIII_R03/Paper_XVIII_R03.tex#L104-L142). The [proof of Proposition 5.1](Paper_XVIII_R03/Paper_XVIII_R03.tex#L248-L258) is on page 6.
 
