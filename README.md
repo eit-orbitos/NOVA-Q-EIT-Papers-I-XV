@@ -15,6 +15,10 @@ December 22, 2026 · 18 preprints · Collection V0.2-R02-ND1 with Paper XVIII R0
 
 Toni Mladenovski and Mihail Mladenski report certificates for 12,628 of 12,676 eligible curve–prime pairs. The remaining 48 fall outside the method’s reach. The preprint awaits independent review.
 
+[Programs](Paper_XVIII_R03/code/) · [Input and result tables](Paper_XVIII_R03/data/) · [Reproduction instructions](Paper_XVIII_R03/README.md) · [Source checksums](Paper_XVIII_R03/SHA256SUMS.txt) · [ZIP and PDF checksums](downloads/Paper_XVIII_R03.sha256)
+
+The paper gives a [proof sketch for Theorem 2.1](Paper_XVIII_R03/Paper_XVIII_R03.tex#L89-L98) on page 2. Page 3 contains the proofs of [Corollary 2.3, Lemma 2.4 and Proposition 2.5](Paper_XVIII_R03/Paper_XVIII_R03.tex#L104-L142). The [proof of Proposition 5.1](Paper_XVIII_R03/Paper_XVIII_R03.tex#L248-L258) is on page 6.
+
 ## Supplement R02 · Papers XVI and XVII
 
 | Paper | PDF | Revision | Pages in English |
@@ -103,7 +107,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) · [ZIP](downloads/Paper15.zip) · [DOI 10.5281/zenodo.25532555](https://doi.org/10.5281/zenodo.25532555) | R01 | 8 |
 | 16 (XVI) | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [DOI 10.5281/zenodo.25534598](https://doi.org/10.5281/zenodo.25534598) · [BibTeX](R02/Paper_XVI.bib) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
 | 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [DOI 10.5281/zenodo.25536015](https://doi.org/10.5281/zenodo.25536015) · [BibTeX](R02/Paper_XVII.bib) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
-| 18 (XVIII) | [Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [ZIP with code and data](downloads/Paper_XVIII_R03.zip) · [DOI 10.5281/zenodo.25545723](https://doi.org/10.5281/zenodo.25545723) (active after Zenodo publication) | R03 | 9 |
+| 18 (XVIII) | [Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [ZIP](downloads/Paper_XVIII_R03.zip) · [Code](Paper_XVIII_R03/code/) · [Proofs](Paper_XVIII_R03/Paper_XVIII_R03.tex#L89-L142) · [SHA-256](downloads/Paper_XVIII_R03.sha256) · [DOI 10.5281/zenodo.25545723](https://doi.org/10.5281/zenodo.25545723) (active after Zenodo publication) | R03 | 9 |
 
 ## 3. Reproducibility and verification
 

@@ -1,0 +1,52 @@
+{
+ "census": {
+  "classes": 566,
+  "eligible": 12195,
+  "outcomes": {
+   "certified_n1": 11727,
+   "certified_n2": 421,
+   "obstructed": 47
+  },
+  "certified": 12148,
+  "second_layer": {
+   "analytic": 284,
+   "exact_eclib": 184
+  },
+  "classes_certified_at_every_eligible_prime": 521,
+  "integrality": {
+   "semistable": 7230,
+   "CLN": 4965
+  },
+  "supersingular": 623,
+  "N_range": [
+   11197,
+   102126
+  ]
+ },
+ "pilot": {
+  "models": 22,
+  "pairs": 506,
+  "outcomes": {
+   "excluded_anomalous": 17,
+   "certified_n1": 468,
+   "certified_n2": 12,
+   "excluded_bad": 8,
+   "obstructed": 1
+  },
+  "eligible": 481,
+  "certified": 480
+ },
+ "exact_second_layer": {
+  "pairs": 184,
+  "certified": 181,
+  "obstructed": 3,
+  "crosscheck_pairs": 12,
+  "crosscheck_agree": 12
+ },
+ "total": {
+  "eligible": 12676,
+  "certified": 12628,
+  "obstructed": 48,
+  "open": 0
+ }
+}
