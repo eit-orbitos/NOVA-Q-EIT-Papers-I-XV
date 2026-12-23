@@ -11,7 +11,7 @@ December 22, 2026 · 18 preprints · Collection V0.2-R02-ND1 with Paper XVIII R0
 
 ## Paper XVIII · Preprint R03
 
-[Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [Download the paper, code and data](downloads/Paper_XVIII_R03.zip)
+[Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [Download the paper, code and data](downloads/Paper_XVIII_R03.zip) · [DOI 10.5281/zenodo.25545723](https://doi.org/10.5281/zenodo.25545723) · [BibTeX](Paper_XVIII_R03.bib)
 
 Toni Mladenovski and Mihail Mladenski report certificates for 12,628 of 12,676 eligible curve–prime pairs. The remaining 48 fall outside the method’s reach. The preprint awaits independent review.
 
@@ -107,7 +107,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | 15 (XV) | [A six-dimensional arithmetic model for elliptic curves](papers/15_Paper_XV_R01.pdf) · [ZIP](downloads/Paper15.zip) · [DOI 10.5281/zenodo.25532555](https://doi.org/10.5281/zenodo.25532555) | R01 | 8 |
 | 16 (XVI) | [Elliptic units, Selmer bounds and a rank-four test](R02/papers/BSD_XVI_R02_EN.pdf) · [DOI 10.5281/zenodo.25534598](https://doi.org/10.5281/zenodo.25534598) · [BibTeX](R02/Paper_XVI.bib) · [Македонски](R02/papers/BSD_XVI_R02_MK.pdf) | R02 | 14 |
 | 17 (XVII) | [Isogeny-invariant 6D saturation and the BSD leading coefficient](R02/papers/BSD_XVII_R02_EN.pdf) · [DOI 10.5281/zenodo.25536015](https://doi.org/10.5281/zenodo.25536015) · [BibTeX](R02/Paper_XVII.bib) · [Македонски](R02/papers/BSD_XVII_R02_MK.pdf) | R02 | 7 |
-| 18 (XVIII) | [Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [ZIP](downloads/Paper_XVIII_R03.zip) · [Code](Paper_XVIII_R03/code/) · [Proofs](Paper_XVIII_R03/Paper_XVIII_R03.tex#L89-L142) · [SHA-256](downloads/Paper_XVIII_R03.sha256) · [DOI 10.5281/zenodo.25545723](https://doi.org/10.5281/zenodo.25545723) (active after Zenodo publication) | R03 | 9 |
+| 18 (XVIII) | [Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves](papers/18_Paper_XVIII_R03.pdf) · [ZIP](downloads/Paper_XVIII_R03.zip) · [Code](Paper_XVIII_R03/code/) · [Proofs](Paper_XVIII_R03/Paper_XVIII_R03.tex#L89-L142) · [SHA-256](downloads/Paper_XVIII_R03.sha256) · [DOI 10.5281/zenodo.25545723](https://doi.org/10.5281/zenodo.25545723) · [BibTeX](Paper_XVIII_R03.bib) | R03 | 9 |
 
 ## 3. Reproducibility and verification
 
@@ -141,6 +141,6 @@ Mladenovski, T., & Mladenski, M. (2026). *NOVA Q / EIT Research Series (Papers I
 
 Paper II has two manuscripts. The [500,000 edition (R02-A2)](papers/02_Paper_II_R02_A2.pdf) is the historical baseline archived with [R03 on Zenodo](https://zenodo.org/records/25303922). The DOI [10.5281/zenodo.25303922](https://doi.org/10.5281/zenodo.25303922) identifies the [1,000,000 working paper (R03)](Paper_II_R03/Paper_II_R03_N1M.pdf). Cite the earlier edition by its revision and PDF link.
 
-Use the DOI in each paper’s table row when one is listed. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. Separate BibTeX entries are available for [Paper XVI](R02/Paper_XVI.bib) and [Paper XVII](R02/Paper_XVII.bib).
+Use the DOI in each paper’s table row when one is listed. The [series BibTeX file](Papers_I_XV.bib) covers Papers I–XV. Separate BibTeX entries are available for [Paper XVI](R02/Paper_XVI.bib), [Paper XVII](R02/Paper_XVII.bib) and [Paper XVIII](Paper_XVIII_R03.bib).
 
 The English collection I–XVII has its own [dataset DOI 10.5281/zenodo.25507859](https://doi.org/10.5281/zenodo.25507859). Use [10.5281/zenodo.25505520](https://doi.org/10.5281/zenodo.25505520) for the original I–XV edition. The Hubble benchmark cited in Paper XIV has a separate identifier.
