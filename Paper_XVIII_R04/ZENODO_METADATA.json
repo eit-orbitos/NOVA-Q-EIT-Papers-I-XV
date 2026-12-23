@@ -1,0 +1,46 @@
+{
+ "title": "Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "version": "R04",
+ "language": "eng",
+ "access_right": "open",
+ "license": "cc-by-nc-nd-4.0",
+ "creators": [
+  {
+   "name": "Mladenovski, Toni",
+   "orcid": "0009-0009-8343-662X"
+  },
+  {
+   "name": "Mladenski, Mihail"
+  }
+ ],
+ "description": "For an elliptic curve over the rationals and a prime p ≥ 5 satisfying standard hypotheses, a Fitting-ideal theorem of Kim and Kurihara turns one exactly computed coefficient of a Mazur–Tate element into a bound for the p-primary part of the Tate–Shafarevich group. With the Cassels–Tate pairing, a first-layer coefficient prime to p, or a second-layer coefficient of valuation one, proves that this part is trivial. A norm relation shows that a pair failing at the first layer is decided at the second. Across all 567 atlas classes with conductor at most 102,126 and the 21 rank-four models, at every eligible prime from 5 to 97, all 12,676 eligible curve–prime pairs are decided: 12,628 are certified and 48 are provably out of reach of the method. The paper also states what finite computation cannot give, including the Birch and Swinnerton-Dyer formula in rank two and higher. R04 corrects the statement and proof of Proposition 2.5(ii). No computed result changed. This is Paper XVIII of the NOVA Q / EIT Research Series. It is not yet independently reviewed. The authors offer their original contributions under CC BY-NC-ND 4.0. Earlier grants and third-party rights remain in effect.",
+ "keywords": [
+  "elliptic curves",
+  "Tate-Shafarevich group",
+  "Mazur-Tate elements",
+  "Fitting ideals",
+  "modular symbols",
+  "Birch and Swinnerton-Dyer conjecture",
+  "rank three",
+  "rank four"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "10.5281/zenodo.25545723",
+   "relation": "isNewVersionOf",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25505520",
+   "relation": "continues",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25510928",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ]
+}

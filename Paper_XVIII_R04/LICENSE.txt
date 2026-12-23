@@ -1,0 +1,33 @@
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+
+Copyright (c) 2026 Toni Mladenovski and Mihail Mladenski. All rights reserved except as licensed below or otherwise provided by law.
+
+NOVA Q / EIT Research Series, Paper XVIII, Preprint R04
+Finite certificates and their limits for p-primary Tate–Shafarevich groups of rank three and four elliptic curves
+Toni Mladenovski (ORCID 0009-0009-8343-662X) and Mihail Mladenski
+22 December 2026
+
+LICENSE AND ATTRIBUTION
+
+The authors offer their original material in this package under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0). This offer covers the manuscript, the original data tables and the programs in code/, to the extent the authors hold the relevant rights.
+
+License summary
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Full legal code
+https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en
+
+You may copy and share the unadapted material for noncommercial purposes under the license. Credit Toni Mladenovski and Mihail Mladenski, identify the work, include a link to the license and retain the notices and source information required by the license. The authors ask that you cite the official DOI of this preprint once it is published.
+
+The license allows private noncommercial adaptations. It does not authorize sharing adapted material or using the licensed material commercially. The legal code governs.
+
+COMMERCIAL LICENSING AND PERMISSIONS
+
+For commercial use or distribution of adaptations, please contact Toni Mladenovski for prior written permission where those uses require authorization. This is a permissions notice from the authors. It adds no restrictions to the Creative Commons license.
+
+Toni Mladenovski
+https://orcid.org/0009-0009-8343-662X
+
+THIRD-PARTY MATERIAL
+
+The programs use eclib (J. E. Cremona), PARI/GP, Arb and python-flint, which remain under their own licenses. Elliptic-curve data from Cremona's tables remain under their own terms; see code/first_layer/data/ecdata-LICENSE.txt. Unprotected facts and ideas, and applicable exceptions and limitations, remain unaffected.

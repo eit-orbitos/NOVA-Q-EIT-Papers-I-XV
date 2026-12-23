@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,citecolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{needspace}
+
+% Tate--Shafarevich symbol from the AMS Cyrillic fonts
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{mcy}{"58}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Fitt}{Fitt}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ordd}{ord}
+\DeclareMathOperator{\corank}{corank}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\hypersetup{pdftitle={Finite certificates and their limits for p-primary Tate-Shafarevich groups of rank three and four elliptic curves},pdfauthor={Toni Mladenovski and Mihail Mladenski}}
+
+\begin{document}
+
+\begin{center}
+{\small\textsc{NOVA Q / EIT Research Series} \textperiodcentered\ Paper XVIII \textperiodcentered\ Preprint R04 \textperiodcentered\ 22 December 2026}\\[1.4em]
+{\LARGE\bfseries Finite certificates and their limits for\\[0.25em] $p$-primary Tate--Shafarevich groups\\[0.25em] of rank three and four elliptic curves\par}
+\vspace{1.1em}
+{\large Toni Mladenovski \qquad Mihail Mladenski}\\[0.4em]
+{\small Independent researchers, New Jersey, USA \textperiodcentered\ ORCID (T.\,M.)
+\href{https://orcid.org/0009-0009-8343-662X}{0009-0009-8343-662X}}\\[0.3em]
+{\small Preprint, not yet independently reviewed \textperiodcentered\ CC BY-NC-ND 4.0}
+\end{center}
+
+\begin{abstract}
+\noindent
+For an elliptic curve $E/\Q$ and a prime $p\ge5$ satisfying standard hypotheses, a Fitting-ideal theorem of Kim and Kurihara turns the first non-vanishing augmentation coefficient $b_n$ of a Mazur--Tate element into an upper bound for the order of $\Sha(E)[p^\infty]$. The coefficient is an exact residue modulo $p^n$ computed from finitely many modular symbols. Together with the Cassels--Tate pairing, a unit coefficient at the first layer, or a coefficient of valuation one at the second, proves $\Sha(E)[p^\infty]=0$. A norm relation between layers shows that a pair failing at the first layer is decided at the second: it is either certified there or out of reach of the method at every layer. We apply the criterion to all 567 classes of the Mladenovski--Mladenski atlas with conductor at most $102{,}126$, all of rank three, and to its 21 rank-four models, at every eligible prime $5\le p\le97$. All $12{,}676$ eligible curve--prime pairs are decided: $12{,}628$ are certified and $48$ are provably out of reach of the method. At primes from 23 to 97 the second layer uses exact modular symbols, which reproduce the analytic first-layer grids exactly. The integrality of the symbols rests on the semistable Manin-constant theorem and, for non-semistable conductors, on a recent preprint. We then separate what finite computation can and cannot add: it certifies the analytic order three in rank three once one derivative is enclosed, leaves orders two and four open in rank four, and never covers all primes at once. None of these results proves the Birch and Swinnerton-Dyer formula for a curve of rank at least two.
+\end{abstract}
+
+\section{Introduction}
+
+Let $E$ be an elliptic curve over $\Q$. The Birch and Swinnerton-Dyer (BSD) conjecture relates the order of vanishing and the leading Taylor coefficient of $L(E,s)$ at $s=1$ to the Mordell--Weil rank, the regulator, the Tamagawa numbers, the torsion subgroup and the order of the Tate--Shafarevich group. Infinitely many primes enter twice: in the Euler product that defines $L(E,s)$, and in the decomposition $\Sha(E)=\bigoplus_p\Sha(E)[p^\infty]$.
+
+For one curve and one prime, part of this information is decided by a finite computation. This paper makes that statement precise in one setting and records where it stops. The tools are Mazur--Tate elements~\cite{MT87}, a theorem of Kim and Kurihara~\cite{KK21} in the form used in Paper~XVII~\cite{XVII}, and the Cassels--Tate pairing~\cite{Cas62}. The contributions are as follows.
+
+\begin{enumerate}[label=(\arabic*)]
+\item A criterion (Theorem~\ref{thm:layer} and Corollary~\ref{cor:cert}) that turns one exactly computed coefficient into a proof that $\Sha(E)[p^\infty]=0$ and fixes the Mordell--Weil rank. A norm relation between layers (Lemma~\ref{lem:norm}) gives a dichotomy at the second layer (Proposition~\ref{prop:dich}).
+\item A complete run over an initial segment of the atlas of Paper~X~\cite{X}: every class with conductor at most $102{,}126$ and every rank-four model, at all eligible primes from 5 to 97, with every eligible pair decided (Section~\ref{sec:results}).
+\item An account of the limits: what interval enclosures can and cannot say about the analytic rank (Section~\ref{sec:analytic}), and why prime-by-prime certificates do not add up to the BSD formula in rank two and higher (Section~\ref{sec:limits}).
+\end{enumerate}
+
+Vanishing of a $p$-primary part for an individual curve is often accessible by other methods, in particular the Iwasawa-theoretic algorithms of Stein and Wuthrich~\cite{SW13}. We claim no priority for any individual curve and prime. On 19 December 2026 OpenAI posted preprints announcing the rank equality for elliptic curves over $\Q$ and the finiteness of Tate--Shafarevich groups of abelian varieties over number fields~\cite{OA1,OA2}. If confirmed, they settle some questions of Sections~\ref{sec:analytic} and~\ref{sec:limits} by other means. They do not determine the leading coefficient in rank two and higher, and they do not decide whether $\Sha(E)[p^\infty]$ vanishes for a given $p$.
+
+\section{The finite-layer criterion}\label{sec:criterion}
+
+\paragraph{Hypotheses.} Throughout, $E/\Q$ has no complex multiplication and $p\ge5$ is a prime of good reduction such that the residual representation $\bar\rho_{E,p}\colon\Gal(\overline\Q/\Q)\to\mathrm{GL}_2(\F_p)$ is surjective. Put $a_p=p+1-\#E(\F_p)$ and require $a_p\not\equiv1\pmod p$. By the Hasse bound, $p\mid a_p$ only if $a_p=0$, so supersingular primes are allowed. These are the hypotheses of~\cite[Theorem~2]{XVII}.
+
+\paragraph{Group rings.} Let $\Q_n$ be the subfield of degree $p^n$ of $\Q(\mu_{p^{n+1}})$, let $\gamma$ generate $\Gamma_n=\Gal(\Q_n/\Q)$, and put
+\[
+\Lambda_n=\Z_p[\Gamma_n]=\Z_p[T]/\bigl((1+T)^{p^n}-1\bigr),\qquad T=\gamma-1,\qquad I=(T).
+\]
+Then $I^m/I^{m+1}\simeq\Z/p^n$, generated by the class of $T^m$~\cite[\S3]{XVII}. For $b\in\Z/p^n$ we write $v_p(b)$ for its valuation, with $v_p(0)=n$.
+
+\paragraph{Mazur--Tate elements.} Let $f$ be the newform attached to $E$, let $F(z)=2\pi i\int_{i\infty}^{z}f(w)\,dw$, and let $\Omega_E$ be the real period of $E$ taken over all components of $E(\mathbb{R})$. For $r\in\Q$ put $[r]^+=4\,\mathrm{Re}\,F(r)/\Omega_E$. Section~\ref{sec:computation} explains why these values are integers for the curves used here. For $a\in(\Z/p^{n+1})^\times$ let $h(a)\in\Z/p^n$ be defined by $a^{p-1}\equiv(1+p)^{-h(a)}\pmod{p^{n+1}}$. The Mazur--Tate element of level $p^{n+1}$, projected to $\Lambda_n$, is
+\[
+\theta_n=\sum_{a\in(\Z/p^{n+1})^\times}[a/p^{n+1}]^+\,(1+T)^{h(a)}\in\Lambda_n .
+\]
+Kim and Kurihara normalize by the plus N\'eron period and sum over $(\Z/p^{n+1})^\times/\{\pm1\}$~\cite[\S1.2.2]{KK21}; their element differs from $\theta_n$ by a power of 2. Such a $p$-adic unit, or another choice of generator, multiplies the coefficients below by a unit and changes no valuation.
+
+\begin{theorem}[{\cite[Theorem~2]{XVII}, based on~\cite[Theorem~1.14]{KK21}}]\label{thm:layer}
+Assume the hypotheses above and suppose that $E(\Q)$ contains $m\ge1$ independent points. Then $\theta_n\in I^m$. If the class of $\theta_n$ in $I^m/I^{m+1}$ is $b_nT^m$ with $b_n\ne0$ in $\Z/p^n$, then
+\[
+\rk E(\Q)=m,\qquad \Sha(E)[p^\infty]\ \text{is finite},\qquad v_p\bigl(\#\Sha(E)[p^\infty]\bigr)\le v_p(b_n)<n.
+\]
+\end{theorem}
+
+\begin{proof}[Sketch, following~\cite{XVII}]
+Kim and Kurihara show $\theta_n\in\Fitt^0_{\Lambda_n}(X_n)$ for the Pontryagin dual $X_n$ of $\Sel_{p^\infty}(E/\Q_n)$. Since $\Gamma_n$ is a $p$-group and $E(\Q)[p]=0$ by irreducibility, $E(\Q_n)[p]=0$, so restriction is injective on Selmer groups and $X_n$ surjects onto $X_0$, on which $T$ acts as zero. Write $X_0\simeq\Z_p^d\oplus\bigoplus_j\Z_p/p^{e_j}$ with $d=\rk E(\Q)+\corank\Sha(E)[p^\infty]\ge m$. Fitting ideals grow under quotients and multiply over direct sums, so $\theta_n\in I^d\prod_j\bigl(I+(p^{e_j})\bigr)\subset I^m$. A non-zero class in $I^m/I^{m+1}$ forces $d=m$, hence the rank statement and finiteness, and places $b_n$ in $p^{\sum_je_j}(\Z/p^n)$, where $p^{\sum_je_j}=\#\Sha(E)[p^\infty]$.
+\end{proof}
+
+\begin{remark}[Computing $b_n$]\label{rem:compute}
+Expand $\theta_n=\sum_kc_kT^k$ with $c_k=\sum_a[a/p^{n+1}]^+\binom{h(a)}{k}$. The constant term $c_0$ is a sum of symbols that the Hecke relations reduce to multiples of $[0]^+$, and $[0]^+=4L(E,1)/\Omega_E=0$ because $L(E,1)=0$ in positive rank~\cite{GZ86,Kol90}. The relation $(1+T)^{p^n}=1$ gives $p^nT\in p^nI^2+I^p$, hence $p^nT^k\in I^{m+1}$ for $1\le k<m$ whenever $m<p$. So if $c_1,\dots,c_{m-1}$ vanish modulo $p^n$, then $\theta_n\in I^m$ and $b_n\equiv c_m\pmod{p^n}$. In this paper $m\in\{3,4\}$ and $p\ge5$.
+\end{remark}
+
+\begin{corollary}[Certificates]\label{cor:cert}
+Under the hypotheses of Theorem~\ref{thm:layer}:
+\begin{enumerate}[label=(\alph*)]
+\item if $b_1\ne0$ in $\Z/p$, then $\Sha(E)[p^\infty]=0$;
+\item if $v_p(b_2)=1$, then $\Sha(E)[p^\infty]=0$.
+\end{enumerate}
+In both cases $\rk E(\Q)=m$.
+\end{corollary}
+
+\begin{proof}
+Case (a) is Theorem~\ref{thm:layer} with $v_p(b_1)=0$. In case (b), Theorem~\ref{thm:layer} gives finiteness and $v_p(\#\Sha(E)[p^\infty])\le1$. On the finite group $\Sha(E)[p^\infty]$ the Cassels--Tate pairing is alternating and non-degenerate~\cite{Cas62}, so its order is a square and the valuation is even, hence zero.
+\end{proof}
+
+\begin{lemma}[Norm relation]\label{lem:norm}
+Under the hypotheses of Theorem~\ref{thm:layer}, suppose that $E(\Q)$ contains $m\ge1$ independent points, so that each $\theta_j$ lies in $I^m$ with class $b_jT^m$. Then $b_2\equiv a_pb_1\pmod p$, and for $n\ge2$,
+\[
+b_{n+1}\equiv a_p\,b_n-p\,b_{n-1}\pmod{p^n}.
+\]
+\end{lemma}
+
+\begin{proof}
+For integers $c$ and $k\ge1$ the Hecke operator $T_p$ gives the distribution relation
+\[
+\sum_{t=0}^{p-1}\Bigl[\frac{c+tp^{k}}{p^{k+1}}\Bigr]^+=a_p\Bigl[\frac{c}{p^{k}}\Bigr]^+-\Bigl[\frac{c}{p^{k-1}}\Bigr]^+ ,
+\]
+with $[c/1]^+=[0]^+=0$ when $k=1$. Summing over residue classes, $\pi(\theta_{n+1})=a_p\theta_n-\nu(\theta_{n-1})$, where $\pi\colon\Lambda_{n+1}\to\Lambda_n$ is the projection and $\nu\colon\Lambda_{n-1}\to\Lambda_n$ is the norm map; the $\mu_{p-1}$-projection commutes with both. The map $\pi$ sends $T^m$ to $T^m$ and reduces coefficients modulo $p^n$. The map $\nu$ multiplies by $\sum_{t=0}^{p-1}(1+T)^{tp^{n-1}}\equiv p\pmod I$, so it multiplies classes in $I^m/I^{m+1}$ by $p$. For $n=1$ the level-$p$ element vanishes, since $\sum_{a}[a/p]^+=(a_p-2)[0]^+=0$.
+\end{proof}
+
+\begin{proposition}[Second-layer dichotomy]\label{prop:dich}
+Under the hypotheses of Theorem~\ref{thm:layer}, suppose $b_1=0$. Then $v_p(b_2)\ge1$, and exactly one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item $b_2\ne0$. Then $v_p(b_2)=1$ and $\Sha(E)[p^\infty]=0$.
+\item $b_2=0$ in $\Z/p^2$. Then $v_p(b_n)\ge2$ for every $n\ge2$. Hence no layer of Theorem~\ref{thm:layer} gives $v_p(\#\Sha(E)[p^\infty])\le1$, and the method never proves $\Sha(E)[p^\infty]=0$. If, in addition, $b_n\ne0$ and $v_p(b_n)=2$ for some $n\ge3$, then $\Sha(E)[p^\infty]$ is finite and $\#\Sha(E)[p^\infty]\in\{1,p^2\}$. Without such a layer the method gives no bound $p^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:norm} gives $b_2\equiv a_pb_1=0\pmod p$, so a non-zero $b_2$ has valuation one and Corollary~\ref{cor:cert}(b) applies. If $b_2=0$, then $b_3\equiv a_pb_2-pb_1\equiv0\pmod{p^2}$. For $n\ge3$, if $v_p(b_n)\ge2$ and $v_p(b_{n-1})\ge2$, then $v_p(pb_{n-1})\ge3$ and Lemma~\ref{lem:norm} gives $v_p(b_{n+1})\ge2$. Whenever Theorem~\ref{thm:layer} applies at a layer $n\ge2$, its exponent $v_p(b_n)$ is therefore at least $2$, so it never gives $v_p(\#\Sha(E)[p^\infty])\le1$. If $b_n\ne0$ and $v_p(b_n)=2$, the theorem gives $v_p(\#\Sha(E)[p^\infty])\le2$, and the Cassels--Tate pairing makes this valuation even, so it is $0$ or $2$. If $b_n=0$ or $v_p(b_n)\ge3$, that layer gives no bound $p^2$.
+\end{proof}
+
+Case (ii) is a statement about the method, not about $\Sha$: it does not show that $\Sha(E)[p^\infty]$ is non-zero.
+
+\section{Computation}\label{sec:computation}
+
+\paragraph{Symbols.} The values $[a/p^{n+1}]^+$ are computed by Cremona's period-sum method~\cite{Cre97} with the Fricke involution, as in~\cite[Appendix~B]{XVII}. With $z=\exp(-2\pi/(q\sqrt N))$ for level $q$ and $M=\lceil3.82\sqrt N\rceil$, the sums are truncated after $Mq$ terms; the coefficient bound $|a_k|\le d(k)\sqrt k\le2k$ bounds the remainder by $4z^{Mq+1}/(1-z)$, and the remainder enters every interval. Discrete Fourier transforms, powers and periods are enclosed in Arb balls~\cite{Joh17}. Each value is replaced by the unique integer in its ball; a ball containing no integer, or more than one, stops the run, and no run stopped.
+
+\paragraph{Checks in every run.} The grids satisfy $[a]^+=[-a]^+$. The distribution relations of Lemma~\ref{lem:norm} between levels $p$, $p^2$ and, at the second layer, $p^3$ hold as exact integer identities. The coefficients below degree $m$ vanish modulo $p^n$, and $b_2\equiv a_pb_1\pmod p$. Every pilot run at the second layer recomputes the levels $p$ and $p^2$ and reproduces the published first-layer grid byte for byte~\cite{XVII}; for the six pairs with $p\ge41$ this used a separate streaming program. The value $b_2=1640$ for EI-501029-01 at $p=41$ was also obtained by an independent implementation.
+
+\paragraph{Exact symbols for the second layer at $p\ge23$.} At these primes the level $p^3$ exceeds the range of the fixed-point summation, so the 184 census pairs with $b_1=0$ and $p\ge23$ were finished with exact modular symbols. For each class, Cremona's eclib~\cite{ecl} constructs the newform from the curve (sign $+1$) and returns the exact rational values of the symbol $\{\infty,a/q\}$ for $q=p$, $p^2$ and $p^3$. In all 184 pairs, twice these values reproduce the census first-layer grids at $p$ and $p^2$ byte for byte. The doubled values at level $p^3$ are integers and satisfy both distribution relations of Lemma~\ref{lem:norm} exactly, and the remaining checks are those listed above. On 12 pairs with $p\le19$ that the analytic method had already decided, 7 certified and 5 out of reach, the exact method returns the same $b_2$ in every case.
+
+\paragraph{Eligibility.} Each class--prime pair is screened as in~\cite[\S6]{XVII}: pairs of bad reduction (code B) and anomalous pairs with $a_p\equiv1\pmod p$ (code A) are excluded. Surjectivity is proved by an irreducibility witness, a good auxiliary prime $\ell$ with $a_\ell^2-4\ell$ a non-square modulo $p$, together with either a multiplicative prime $q$ with $v_q(\Delta_{\min})=1$, which gives a transvection in inertia (code G), or a Frobenius element whose discriminant is divisible by $p$ exactly once (code F). Within the range of this paper no class--prime pair was excluded for a rational $p$-isogeny or for complex multiplication.
+
+\paragraph{Integrality.} The integrality of $[r]^+$ needs the Manin constant of the optimal curve to be one. For semistable conductors this is a theorem of \v{C}esnavi\v{c}ius~\cite{Ces18}. For the other conductors we use Theorem~1.1 of the preprint of Chi, Liu and Nie~\cite{CLN26}, which we have not independently checked. In 558 of the 566 census classes the computed model is the first curve of its Cremona class, which is the optimal curve. In the other eight (48734b, 59450i, 68890d, 69966t, 81328c, 84534a, 88502f and 100912t) the computed model is the second curve of a two-curve class, linked to the first by an isogeny of degree 2 or 3. Its full real period equals that of the first curve or half of it, so its symbols are those of the optimal curve multiplied by 1 or 2 and remain integers.
+
+\paragraph{Points.} Theorem~\ref{thm:layer} uses $m$ independent points. For the census classes these are the generators recorded in Cremona's tables~\cite{ecdata}, from which the atlas takes its models below conductor $500{,}000$. For the pilot they are the 87 points verified in~\cite{XVII}.
+
+\paragraph{Software and scale.} PARI/GP 2.15.4 through cypari 2.5.7 supplies $a_k$, root numbers and local data; python-flint 0.9.0 supplies Arb; eclib 20231212 supplies the exact symbols. At the first layer the level is $p^2\le9409$. At the second layer the level $p^3$ needs up to $2.1\cdot10^9$ coefficients for $p=83$; a streaming C program computes them from $a_p$ tables, with checkpointing, and agrees with PARI's \texttt{ellan} for $k\le200{,}000$. At $p=83$ the rigorous truncation bound is $0.0132$ and the largest ball radius $0.0241$.
+
+\section{Results}\label{sec:results}
+
+\paragraph{Scope.} The \emph{pilot} consists of 5077a1, of rank three, and the 21 rank-four models of the atlas, with conductors from $234{,}446$ to $961{,}433$~\cite{XVII}. The \emph{census} consists of the 566 further classes of the atlas with conductor at most $102{,}126$; their conductors run from $11{,}197$ to $102{,}126$. Together these are all 567 atlas classes with conductor at most $102{,}126$, every one of rank three, and all 21 rank-four models. The atlas is a selection of curves of recorded rank three and four, not a list of all curves~\cite{X}. Each class is tested at the 23 primes $5\le p\le97$. The second layer was run for every first-layer failure: analytically in the pilot and for census pairs with $p\le19$, and with exact symbols for the 184 census pairs with $p\ge23$.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Pilot & Census & Total\\
+\midrule
+Classes or models & 22 & 566 & 588\\
+Class--prime pairs & 506 & 13{,}018 & 13{,}524\\
+\quad excluded, bad reduction (B) & 8 & 448 & 456\\
+\quad excluded, anomalous (A) & 17 & 375 & 392\\
+Eligible pairs & 481 & 12{,}195 & 12{,}676\\
+\midrule
+Certified at the first layer, $b_1\ne0$ & 468 & 11{,}727 & 12{,}195\\
+Certified at the second layer, $v_p(b_2)=1$ & 12 & 421 & 433\\
+\textbf{Certified, $\Sha(E)[p^\infty]=0$} & \textbf{480} & \textbf{12{,}148} & \textbf{12{,}628}\\
+Out of reach, $b_1=0$ and $b_2=0$ & 1 & 47 & 48\\
+Open & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Outcomes over all eligible pairs. Every eligible pair is decided, and certified pairs are $99.62\%$ of them. Of the eligible pairs, 640 are supersingular ($a_p=0$).}
+\label{tab:overview}
+\end{table}
+
+Among the eligible census pairs, 7{,}230 have semistable conductor and 4{,}965 rely on~\cite{CLN26} for integrality; in the pilot, the 67 eligible pairs of EI-842596-01, EI-926584-01 and EI-927747-01 rely on~\cite{CLN26}. Of the 566 census classes, 521 are certified at every eligible prime from 5 to 97.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}rrrrr@{\qquad\qquad}rrrrr@{}}
+\toprule
+$p$ & Eligible & First & Second & Out & $p$ & Eligible & First & Second & Out\\
+\midrule
+5 & 329 & 263 & 50 & 16 & 47 & 542 & 533 & 9 & 0\\
+7 & 510 & 437 & 54 & 19 & 53 & 551 & 539 & 12 & 0\\
+11 & 519 & 473 & 42 & 4 & 59 & 552 & 542 & 10 & 0\\
+13 & 523 & 486 & 34 & 3 & 61 & 538 & 524 & 13 & 1\\
+17 & 536 & 500 & 35 & 1 & 67 & 553 & 545 & 8 & 0\\
+19 & 529 & 503 & 25 & 1 & 71 & 548 & 541 & 7 & 0\\
+23 & 530 & 510 & 20 & 0 & 73 & 546 & 539 & 7 & 0\\
+29 & 542 & 524 & 17 & 1 & 79 & 540 & 534 & 6 & 0\\
+31 & 543 & 527 & 16 & 0 & 83 & 561 & 557 & 4 & 0\\
+37 & 537 & 523 & 14 & 0 & 89 & 545 & 537 & 7 & 1\\
+41 & 548 & 534 & 14 & 0 & 97 & 552 & 548 & 4 & 0\\
+43 & 521 & 508 & 13 & 0 & & & & &\\
+\midrule
+All & 12{,}195 & 11{,}727 & 421 & 47 & & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Census pairs by prime: eligible pairs, certified at the first and second layers, and out of reach (case (ii) of Proposition~\ref{prop:dich}). No pair is open.}
+\label{tab:byprime}
+\end{table}
+
+\paragraph{The pilot at the second layer.} Thirteen pilot pairs fail at the first layer. Table~\ref{tab:pilot} lists their second-layer coefficients. Twelve are certified. For EI-918154-01 at $p=7$ the coefficient vanishes modulo $49$, so by Proposition~\ref{prop:dich} this method cannot prove $\Sha(E)[7^\infty]=0$ at any layer.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Model & $p$ & $a_p$ & $b_2\bmod p^2$ & Outcome\\
+\midrule
+234446a1 & 7 & $-5$ & $21=7\cdot3$ & certified\\
+EI-709111-01 & 7 & $-5$ & $42=7\cdot6$ & certified\\
+EI-918154-01 & 7 & $-3$ & $0$ & out of reach\\
+EI-614066-01 & 11 & $-4$ & $55=11\cdot5$ & certified\\
+EI-602461-01 & 13 & $-4$ & $130=13\cdot10$ & certified\\
+EI-956087-01 & 13 & $-6$ & $13=13\cdot1$ & certified\\
+EI-787882-01 & 19 & $-8$ & $247=19\cdot13$ & certified\\
+EI-501029-01 & 41 & $2$ & $1640=41\cdot40$ & certified\\
+EI-887657-01 & 47 & $-12$ & $1927=47\cdot41$ & certified\\
+EI-556838-01 & 59 & $-8$ & $3009=59\cdot51$ & certified\\
+EI-501029-01 & 67 & $-14$ & $2948=67\cdot44$ & certified\\
+EI-545723-01 & 67 & $3$ & $2479=67\cdot37$ & certified\\
+EI-927747-01 & 83 & $-15$ & $6640=83\cdot80$ & certified\\
+\bottomrule
+\end{tabular}
+\caption{Second-layer coefficients for the thirteen pilot pairs with $b_1=0$.}
+\label{tab:pilot}
+\end{table}
+
+\paragraph{The Mordell--Weil rank.} Every census class has at least 16 eligible primes with $b_1\ne0$, and every pilot model has at least one~\cite{XVII}. By Theorem~\ref{thm:layer}, each census class and 5077a1 has rank exactly three and each rank-four model has rank exactly four. For the census these ranks are already recorded in Cremona's tables~\cite{ecdata}; the computation here confirms them by an independent route that does not use 2-descent.
+
+\section{What finite enclosures say about the analytic rank}\label{sec:analytic}
+
+\begin{proposition}\label{prop:analytic}
+Let $E/\Q$ have Mordell--Weil rank $r$ and root number $w$, and let $\rho=\ordd_{s=1}L(E,s)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $r=3$ and $w=-1$, then $\rho$ is odd and $\rho\ge3$. If an interval enclosure of $L'''(E,1)$ excludes $0$, then $\rho=3$.
+\item If $r=4$ and $w=+1$, then $\rho$ is even and $\rho\ge2$. If an enclosure of $L^{(4)}(E,1)$ excludes $0$, then $\rho\in\{2,4\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The functional equation gives $(-1)^\rho=w$. If $\rho\le1$, the theorems of Gross--Zagier and Kolyvagin~\cite{GZ86,Kol90}, with modularity, give $r=\rho$, which contradicts $r\ge3$. An enclosure of $L^{(k)}(E,1)$ that excludes zero shows that this derivative is non-zero, so $\rho\le k$.
+\end{proof}
+
+All 566 census classes have root number $-1$, as does 5077a1; the 21 rank-four models have root number $+1$~\cite{XVII}. With the ranks of Section~\ref{sec:results}, every census class therefore has odd analytic order at least three. For 5077a1 the order is exactly three by Buhler, Gross and Zagier~\cite{BGZ85}. For each census class, one rigorous enclosure of $L'''(E,1)$, a finite computation with about $\sqrt N\log N$ terms, would fix the order at three. We have not carried it out here; the two numerical routes of Paper~X agree on the recorded order but are not enclosures~\cite{X}.
+
+In rank four the situation is different. Paper~XVI proves $\rho\le4$ for 234446a1 and finds that its enclosure of the second derivative contains zero~\cite{XVI}. That is unavoidable: an enclosure can show that a derivative is non-zero, but it cannot show that a derivative is exactly zero. Paper~XVI illustrates this with $z^2(z^2+\varepsilon)$, whose second derivative at the origin is $2\varepsilon$ for every $\varepsilon>0$. Deciding between orders two and four needs an input from outside interval arithmetic. The rank equality announced in~\cite{OA1}, if confirmed, would give $\rho=r$ directly.
+
+\section{Where finite certificates stop}\label{sec:limits}
+
+\paragraph{Exact vanishing.} As explained in Section~\ref{sec:analytic}, no finite enclosure proves $L''(E,1)=0$. For rank-four curves the analytic order is therefore not certified by the methods of this paper.
+
+\paragraph{The method's own obstruction.} Proposition~\ref{prop:dich}(ii) applies to 48 pairs: EI-918154-01 at 7 and the 47 census pairs listed in Appendix~\ref{app:out}. For these pairs no layer of Theorem~\ref{thm:layer} can prove $\Sha(E)[p^\infty]=0$. The obstruction need not reflect a non-trivial $\Sha$. For EI-918154-01 the numerical BSD quotient of the atlas rounds to one~\cite{XVII}, the Tamagawa product is $4$ and the torsion is trivial. A $p$-descent, or a $p$-adic height computation combined with a main-conjecture equality, might decide such pairs.
+
+\paragraph{All primes at once.} A certificate concerns one prime satisfying the hypotheses. The primes 2 and 3, the primes of bad reduction, the anomalous primes and all primes above 97 are not covered here, and no finite list of such certificates proves $\Sha(E)=0$. Bounding every $p$-primary part at once needs an argument of a different kind, such as the Euler-system bound of Kolyvagin, which is available in analytic rank at most one~\cite{Kol90}. The finiteness theorem announced in~\cite{OA2}, if confirmed, implies that only finitely many $p$-primary parts are non-zero; finding them still requires an explicit bound.
+
+\paragraph{The leading coefficient.} In rank $r\ge2$ the BSD formula asserts
+\[
+\frac{L^{(r)}(E,1)}{r!}=\frac{\Omega_E\,R_E\,\prod_\ell c_\ell\,\#\Sha(E)}{\#E(\Q)_{\rm tors}^2}.
+\]
+The results above give $\#\Sha(E)[p^\infty]=1$ at each certified pair. They give neither the order of vanishing in rank four, nor $\#\Sha(E)[p^\infty]$ at the excluded primes, nor an exact identity between the transcendental number on the left and the product on the right. On the cohort below $500{,}000$ the atlas's numerical quotients differ from one by at most $1.95\cdot10^{-16}$~\cite{X}. This is consistent with $\#\Sha(E)=1$ but proves nothing about it.
+
+\section{Data, code and status}
+
+{\sloppy The cell tables give, for every pair, the model, $a_p$, the screening code, $b_1\bmod p$, $b_2\bmod p^2$ where computed, the outcome, the integrality source and the SHA-256 digest of the integer grid. The supplement contains the following files:
+\begin{itemize}
+\item \texttt{data/census\_cells\_N\_le\_102126.csv} and \texttt{data/pilot\_cells.csv}, one row per pair, with the method used at the second layer;
+\item \texttt{data/second\_layer\_exact\_p\_ge\_23.csv}, the 184 exact second-layer records with residues and digests;
+\item \texttt{data/crosscheck\_exact\_vs\_analytic.csv}, the 12 pairs computed by both methods;
+\item \texttt{data/census\_by\_prime.csv} and \texttt{data/obstructed\_pairs.csv}, the data of Table~\ref{tab:byprime} and Appendix~\ref{app:out};
+\item \texttt{data/summary.json}, the counts of Table~\ref{tab:overview};
+\item \texttt{code/first\_layer/}, the screening, first-layer and analytic second-layer programs with their inputs, and \texttt{code/exact\_second\_layer/}, the exact second layer.
+\end{itemize}\par} These are the programs of the Paper~XVII R03 review archive~\cite{XVII} and of its Batch~01 and Batch~03 supplements, together with the exact second layer, so every step can be rerun from this supplement alone. They recompute each grid from the curve and record its digest. Rerunning the first two census classes from the supplement reproduces all 44 of their cells.
+
+Status: preprint R04 of 22 December 2026, not independently reviewed. R04 corrects the statement and proof of Proposition~\ref{prop:dich}(ii): an exponent of at least two in Theorem~\ref{thm:layer} gives no upper bound $p^2$, and $\#\Sha(E)[p^\infty]\in\{1,p^2\}$ follows only from a layer with $b_n\ne0$ and $v_p(b_n)=2$. No computed result changed. R03 added every program and input to the supplement. R02 completed the second layer for the 184 pairs that R01 left open, so no eligible pair remains open. The proofs of Section~\ref{sec:criterion} rely on~\cite{KK21} as stated in~\cite{XVII}, and the integrality of the symbols for non-semistable conductors relies on~\cite{CLN26}. The authors used AI assistance for computing, drafting and checking this manuscript. The text is offered under CC BY-NC-ND 4.0.
+
+\appendix
+\needspace{18\baselineskip}
+\section{Pairs out of reach of the method}\label{app:out}
+
+The 47 census pairs with $b_1=0$ and $b_2=0$, written as class (prime). The 3 pairs marked $^\ast$ have $p\ge23$ and were decided with exact symbols in R02.
+
+\begin{multicols}{4}\small\raggedright
+24546a (5)\\ 27448d (5)\\ 33609a (11)\\ 36739a (29)$^\ast$\\ 38600m (7)\\ 43556b (5)\\ 45352a (5)\\ 47087a (5)\\ 47696h (5)\\ 49411a (5)\\ 49626a (7)\\ 51052a (7)\\ 53122a (5)\\ 53122a (7)\\ 54489b (7)\\ 59450i (7)\\ 60803a (89)$^\ast$\\ 61651a (19)\\ 61886d (7)\\ 62576b (13)\\ 63574d (5)\\ 65122e (7)\\ 67064a (11)\\ 70449b (7)\\ 71688a (7)\\ 73931a (7)\\ 74216a (5)\\ 74864b (7)\\ 77709a (7)\\ 78287b (7)\\ 81328c (7)\\ 83928b (5)\\ 87866a (5)\\ 88022a (7)\\ 88022a (17)\\ 88883a (7)\\ 89294a (11)\\ 90953a (7)\\ 91506a (5)\\ 91958a (5)\\ 92651a (11)\\ 94281b (5)\\ 97111a (13)\\ 98231a (13)\\ 100886a (61)$^\ast$\\ 100972a (5)\\ 101403l (7)
+\end{multicols}
+
+\begin{thebibliography}{99}\small
+\bibitem{BGZ85} J.~P. Buhler, B.~H. Gross and D.~B. Zagier, On the conjecture of Birch and Swinnerton-Dyer for an elliptic curve of rank 3, \emph{Math. Comp.} 44 (1985), 473--481.
+\bibitem{Cas62} J.~W.~S. Cassels, Arithmetic on curves of genus 1. IV. Proof of the Hauptvermutung, \emph{J. Reine Angew. Math.} 211 (1962), 95--112.
+\bibitem{Ces18} K.~\v{C}esnavi\v{c}ius, The Manin constant in the semistable case, \emph{Compos. Math.} 154 (2018), 1889--1920.
+\bibitem{CLN26} Z.~Chi, S.~Liu and P.~Nie, On the Manin constant, preprint, \href{https://arxiv.org/abs/2610.25672v2}{arXiv:2610.25672v2}, 16 November 2026, Theorem~1.1.
+\bibitem{Cre97} J.~E. Cremona, \emph{Algorithms for Modular Elliptic Curves}, 2nd ed., Cambridge University Press, 1997.
+\bibitem{ecdata} J.~E. Cremona, Elliptic curve data, \url{https://github.com/JohnCremona/ecdata}.
+\bibitem{ecl} J.~E. Cremona, eclib, elliptic curve library, version 20231212, \url{https://github.com/JohnCremona/eclib}.
+\bibitem{GZ86} B.~H. Gross and D.~B. Zagier, Heegner points and derivatives of $L$-series, \emph{Invent. Math.} 84 (1986), 225--320.
+\bibitem{Joh17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292.
+\bibitem{KK21} C.-H. Kim and M. Kurihara, On the refined conjectures on Fitting ideals of Selmer groups of elliptic curves with supersingular reduction, \emph{Int. Math. Res. Not.} 2021, 10559--10599, \S1.2.2 and Theorem~1.14.
+\bibitem{Kol90} V.~A. Kolyvagin, Euler systems, in \emph{The Grothendieck Festschrift}, Vol.~II, Progr. Math. 87, Birkh\"auser, 1990, 435--483.
+\bibitem{MT87} B.~Mazur and J.~Tate, Refined conjectures of the ``Birch and Swinnerton-Dyer type'', \emph{Duke Math. J.} 54 (1987), 711--750.
+\bibitem{OA1} OpenAI, On the Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$, preprint with Lean formalization, 19 December 2026, \url{https://github.com/openai/math}.
+\bibitem{OA2} OpenAI, Finiteness of Tate--Shafarevich groups of abelian varieties over number fields, preprint with Lean formalization, 19 December 2026, \url{https://github.com/openai/math}.
+\bibitem{SW13} W.~Stein and C.~Wuthrich, Algorithms for the arithmetic of elliptic curves using Iwasawa theory, \emph{Math. Comp.} 82 (2013), 1757--1792.
+\bibitem{X} T.~Mladenovski and M.~Mladenski, The Mladenovski--Mladenski 5D Mordell--Weil Energy-Information Atlas (V0.2), NOVA Q / EIT Paper~X, revision R03, 2026, \href{https://doi.org/10.5281/zenodo.25510928}{doi:10.5281/zenodo.25510928}.
+\bibitem{XVI} T.~Mladenovski and M.~Mladenski, Elliptic units, Selmer bounds and a rank-four test, NOVA Q / EIT Paper~XVI, revision R02, 2026, \url{https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/R02}.
+\bibitem{XVII} T.~Mladenovski and M.~Mladenski, Isogeny-invariant 6D saturation and the BSD leading coefficient, NOVA Q / EIT Paper~XVII, revision R03, in preparation, 2026; review archive and Batch~01 and Batch~03 supplements.
+\end{thebibliography}
+
+\end{document}
