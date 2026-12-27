@@ -1,0 +1,2341 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1in,bottom=.98in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,array,tabularx,longtable,fancyhdr,xcolor,graphicx,xurl,hyperref}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{ink}{RGB}{23,58,85}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Toni Mladenovski and Mihail Mladenski}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}T. Mladenovski and M. Mladenski}
+\fancyhead[R]{\small\color{ink}\shorttitle}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\color{ink}NOVA Q $\cdot$ EIT \quad Paper \paperno\ \quad R05}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.25em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\setlength{\footskip}{28pt}
+\widowpenalty=7500 \clubpenalty=7500
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ShaG}{\mathop{\mathrm{Sha}}}
+\newcommand{\heading}[1]{%
+\thispagestyle{plain}
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\begin{center}
+{\LARGE\bfseries #1\par}
+\vspace{7pt}
+\begin{minipage}[t]{.48\linewidth}\centering
+{\large Toni Mladenovski\footnotemark[1]}\par
+{\small\href{https://orcid.org/0009-0009-8343-662X}{ORCID iD\enspace 0009-0009-8343-662X}}\par
+{\small\href{mailto:info@eitnetworks.org}{\nolinkurl{info@eitnetworks.org}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+{\large Mihail Mladenski\strut}\par
+{\small\href{mailto:mmladenski077@gmail.com}{\nolinkurl{mmladenski077@gmail.com}}}
+\end{minipage}\par
+\vspace{5pt}
+{\normalsize Independent Researchers, New Jersey, USA / NOVA Q $\cdot$ EIT Research Series\par}
+{\small\color{ink}Paper \paperno\enspace$\cdot$\enspace R05\par}
+{\small\sffamily\bfseries\color{ink}PREPRINT / 27 DECEMBER 2026 / CC BY-NC-ND 4.0\par}
+{\small\color{ink}DOI\enspace\href{https://doi.org/10.5281/zenodo.25699272}{\texttt{10.5281/zenodo.25699272}}\par}
+{\small Published R03-A1\enspace \href{https://doi.org/10.5281/zenodo.25303885}{10.5281/zenodo.25303885}\enspace$\cdot$\enspace All versions\enspace \href{https://doi.org/10.5281/zenodo.25303884}{10.5281/zenodo.25303884}\par}
+\end{center}
+\footnotetext[1]{Corresponding author\enspace Toni Mladenovski, \href{mailto:info@eitnetworks.org}{\nolinkurl{info@eitnetworks.org}}.}
+\endgroup}
+\newcommand{\bibfont}{\small\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}}
+\newcommand{\authorinfo}{\paragraph{Authors and affiliation.}
+Toni Mladenovski (\href{https://orcid.org/0009-0009-8343-662X}{\mbox{ORCID iD 0009-0009-8343-662X}}) and Mihail Mladenski are independent researchers in New Jersey, USA, affiliated with the NOVA Q $\cdot$ EIT Research Series.
+Toni Mladenovski can be reached at \mbox{\href{mailto:info@eitnetworks.org}{\nolinkurl{info@eitnetworks.org}}} and Mihail Mladenski at \mbox{\href{mailto:mmladenski077@gmail.com}{\nolinkurl{mmladenski077@gmail.com}}}.}
+\newcommand{\licenseinfo}{\paragraph{Rights.} \copyright\ 2026 Toni Mladenovski and Mihail Mladenski. The manuscript, its \LaTeX{} source, original figures and original explanatory text are designated for \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{Creative Commons Attribution--NonCommercial--NoDerivatives 4.0 International (CC BY-NC-ND 4.0)}. The authors' original software, including verification code, is designated for the \href{https://polyformproject.org/licenses/noncommercial/1.0.0/}{PolyForm Noncommercial License 1.0.0}. Existing source licenses and third-party terms remain in force.}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+
+\def\shorttitle{Statement fidelity in Lean}
+\def\paperno{I}
+\hypersetup{pdftitle={Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH}}
+\begin{document}
+\heading{Auditing Statement Fidelity in the Lean Formalizations of RH and Dirichlet GRH}
+\vspace{-4pt}
+\begin{abstract}
+A proof checker can accept both a mathematical solution and a file whose purpose is to state the challenge. We study this ambiguity for five declarations about the Riemann zeta function and Dirichlet $L$-functions. In the archived Lean 4.35.0 comparison, all five theorem types and five defining bodies agree. Only the challenge contains a direct use of \texttt{sorryAx} in each headline proof. A separate finite audit checks the translation and tests. The audit exhausts 398 singleton interpretations and 16,352 two-element interpretations across 64 pairs. Seven of the 32 inequivalent pairs already separate on one element. In the locked panel, matching predicate signatures gives ten false acceptances and two false rejections. Certificates settle 23 of 24 pairs under the fixed rules. We explain the last case by counting its 24 separating tables and preserving the original abstention. A sharp unary bound delineates when an exhaustive search justifies a verdict. An analytic argument and interval calculations locate the failure of a boundary extension. The study concerns specification and evidence, and supplies no new proof of RH or Dirichlet GRH.
+\end{abstract}
+\noindent\textbf{Keywords.} Statement equivalence, proof checking, Dirichlet characters, countermodels, rigorous numerics, Lean.\par
+\noindent\textbf{Mathematics Subject Classification (2020).} 03B35, 03B10, 03C13, 11M06, 11Y35.
+\section{What does a successful check establish?}
+A reviewer receives two files and one message saying that the kernel accepts the solution. One file introduces a challenge and explicitly leaves its five proofs open. The other supplies proof terms. The two processes can produce exactly the same message. This creates an elementary identification problem. If the only observation is the exit code and message, any deterministic decision rule on those observations gives the same answer for both roles. At least one answer is wrong if the task is to accept precisely the solution. Reading the target types still leaves the ambiguity in our example. Reading the assumptions changes the answer.
+
+Our point of departure is the record of Paper I R03-A1 \cite{seriesI}. The source family includes an original release, its mirror, and the readable and compact editions in the Sernau repository \cite{orig,sernau}. The Lean community's statement concerns the original library \cite{community}. Sutherland's archive describes a distinct suite of checks on the shorter projects \cite{mit}. We use the latter's raw export identifiers to define the challenge and solution roles. A release, a set of reports about it, and an independent mathematical result are three different units of analysis.
+
+In the companion studies, a certificate attaches to an ordered tuple on a specified model \cite{seriesXIX}. Changing the conductor window changes the selection and can change the optimal common witness without invalidating any previously checked tuple \cite{seriesXX}. The same discipline applies here. A declaration that replays in one environment keeps that particular record when the audit grows to include a second environment. A new claim about consistency across environments requires a new comparison. In Paper II the parallel issue is the distinction between the determinant of a supplied tuple and a regulator \cite{seriesII}. These examples motivate the separation of model, proof, computation, adverse controls and reproducibility used below.
+
+\subsection{Contributions and scope of the revision}
+We reconstruct the guard conditions in mathematical notation and explain what is preserved by the exported syntax. We connect each of four logical changes to a small Lean model, and locate the additional argument needed to instantiate the abstract bridge. We compare outward-rounded computations at two precisions and make one finite region explicit. We then derive the case-level disagreement counts by a second enumeration, including minimum separating sizes, and prove directly why a particular ternary test has 24 separators. The two finite panels and the post hoc repair are unchanged. The complete Lean modules in the appendices belong to the earlier experiment.
+
+The recurring question is which claim survives a change of representation. A change from a character to its primitive inducer loses information at the edge of the strip. A change from a formula to its vocabulary loses the binding of witnesses. A change from an element to its unary truth vector preserves every formula in one language but can lose equality in another. Each of these assertions admits an explicit test with a different boundary of validity.
+\section{Model, definitions, and trust boundary}
+Let $C$ denote a challenge with a prescribed role, $S$ a candidate solution, and $I$ a list of target names, scopes and intended mathematical propositions. Write $E_X$ for the environment reconstructed from artifact $X$. The five names are fixed before comparison. A match between two releases of a mistaken specification cannot establish correctness relative to $I$. The independent mathematical reading of the guards therefore precedes any release recommendation.
+
+For a name $a$, let $\tau_X(a)$ be its elaborated type and $v_X(a)$ its value where present. Define $T(C,S)$ by equality of the normalized trees of the five types and the defining values of the five named propositions. Our normalization drops local display names only. Let $K(S)$ denote completed replay, $A(S)$ admissibility of axioms, $P(S)$ consistency of the version and artifact identifiers, and $M(I,C)$ the human assessment of the reference. The minimal rule for release as a proof of the intended claim is
+\[
+ P(S)\land K(S)\land T(C,S)\land A(S)\land M(I,C).
+\]
+The scope of $A$ must be declared. Testing the inventory of an entire standalone export is conservative when the export is closed and all axiom records are parsed. A stray unused axiom can then block acceptance. Computing the exact transitive dependencies of each target supports a different, more selective rule. Neither rule controls an ambient environment whose objects are silently supplied to the verifier. We specify which evidence supports each component.
+
+\subsection{How a negative result is recorded}
+There are two coordinates. The execution record says whether an operation ran to completion. The mathematical record says which predicate on the output has been established. An out-of-memory stop is an interruption. A demonstrated mismatch is a counterexample to the specified relation. A rejection under a stricter policy says only that this artifact fails that policy. The lack of a syntactic match cannot by itself refute mathematical equivalence. Conversely, two well-typed proofs can pertain to different problems. This distinction matters whenever the quantity being checked involves two executions, an instance of reasoning about sets of traces \cite{hyper}.
+
+We distinguish calculations made for a named revision from archived records of prior calculations and from external results reported by a cited third party. An unexecuted step carries no positive verdict. A final recommendation for release remains open if any required link is absent. The selection of declarations, source versions and admissible assumptions is itself part of the record.
+
+
+\section{Five statements and the role of their hypotheses}\label{sec:obligations}
+Write $s=\sigma+it$ and put $T(s)\iff\exists n\in\mathbb N,\ s=-2(n+1)$,
+where $0\in\mathbb N$. For each positive integer $N$, let $\chi$ be a complex
+Dirichlet character modulo $N$. The symbol $1$ in a comparison with $\chi$
+denotes the principal character of that modulus. A comparison with $s$ uses
+the complex number $1$. This distinction matters even if both constants
+print as the same digit.
+
+\begin{table}[htbp]
+\centering
+\caption{Obligations in the compact source. Each mathematical row is universally closed. The displayed conjunctions abbreviate successive premises.}\label{tab:an-five}
+\small
+\begin{tabular}{@{}l p{0.84\linewidth}@{}}
+\hline
+ID & Declaration and mathematical scope\\ \hline
+R1 & \texttt{riemannHypothesis}\newline
+Mathlib's \texttt{RiemannHypothesis}.\\[3pt]
+R2 & \texttt{riemannZeta\_eq\_zero\_re}\newline
+$\zeta(s)=0\ \land\ \neg T(s)\ \land\ s\ne1\ \Longrightarrow\ \sigma=1/2$.\\[3pt]
+D1 & \texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}\newline
+$\sigma>1/2\ \land\ (\chi\ne1\ \lor\ s\ne1)\ \Longrightarrow\ L(s,\chi)\ne0$.\\[3pt]
+D2 & \texttt{LFunction\_eq\_zero\_re}\newline
+$0<\sigma<1\ \land\ L(s,\chi)=0\ \Longrightarrow\ \sigma=1/2$.\\[3pt]
+D3 & \texttt{LFunction\_eq\_zero\_re\_of\_isPrimitive}\newline
+For primitive $\chi$, the same implication as D2.\\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Reading the scope from the terms}
+The named body in R2 is \texttt{RiemannZetaZerosOnLine}. Its first
+binder is a complex variable. The dependent character type in D1--D3
+instead follows both the binder for $N$ and the instance binder
+\texttt{[NeZero N]}. The latter allows $N=1$ and rules out $N=0$.
+D3 inserts $\chi.\mathrm{IsPrimitive}$ before quantifying over $s$.
+These observations come from \texttt{Statements.lean} and
+\texttt{Challenge.lean} of the compact source. They give an exact test for
+a reader that silently removes instance arguments or treats primitivity as
+metadata. Retaining all functions but restricting the quantifier to a
+fixed database of moduli would also change the proposition.
+
+A second distinction concerns continuation. For $\sigma>1$ the values are
+given by absolutely convergent Dirichlet series. In the strip, the symbol
+$L$ denotes their meromorphic continuation. Mathlib exposes different
+interfaces for series and continued functions \cite{anMathlib}. Substituting
+the series operator in D2 requires a theorem about its value at the point
+being tested. A totalized sum can return a default value when a series
+fails to converge. Already for the principal character modulo one and
+real $s=3/4$, the positive series diverges by the integral test. Replacing
+the continued function by a sum that returns zero there would introduce
+a spurious zero off the line.
+
+\subsection{The two exclusions for zeta}
+Riemann's formulation relates the zeros of a completed function to the
+distribution of primes \cite{anRiemann}. A formulation with $\zeta$ must
+account for singularities and for factors removed by completion.
+In the notation of Titchmarsh \cite{anTitch}, the reflection identity is
+\[
+ \zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s).
+\]
+For $\sigma<0$ the last factor has a nonzero absolutely convergent Euler
+product. The gamma factor is finite and nonzero there. Both exponential
+factors are nonzero, and the sine vanishes simply at the even integers.
+Consequently the zeros in this open half-plane are precisely $-2,-4,\ldots$,
+each simple. In particular the single input $s=-2$ refutes the formula
+obtained by deleting $\neg T(s)$ from R2. Replacing $n+1$ by $n$ would
+instead exclude $s=0$ as well. At zero the sine has a zero and
+$\zeta(1-s)$ has a pole, so a termwise substitution fails. Taking the
+limit gives $\zeta(0)=-1/2$. Here a change of the predicate is harmless
+for the analytic function only after one proves this last fact.
+
+At $s=1$ the Laurent expansion begins $(s-1)^{-1}+O(1)$. Any assignment
+of a complex value at the pole lies outside this description. If two
+total extensions agree away from $1$, then the two instances of R2 imply
+one another by rewriting at each $s\ne1$. Without the guard, assigning
+zero there forces $1=1/2$. This tests invariance under the convention at
+a pole and makes no assertion about the value selected by a particular
+implementation. On $\sigma=1$ away from the pole, classical nonvanishing
+is a separate input \cite{anDLMF}. On $\sigma=0$, $t\ne0$, reflection
+transfers it to the other edge, since the sine and gamma factors are
+finite and nonzero. Taken together these facts identify the zeros covered
+by R2 with those in the open strip. None of them locates all strip zeros
+on the line.
+
+\subsection{Induction from the conductor}
+Following the character conventions in Apostol \cite{anApostol}, extend
+characters to all integers by zero on nonunits. Let $\chi^\ast$ be the
+primitive character of conductor $f\mid N$ inducing $\chi$. Existence
+and uniqueness are the classical conductor theorem \cite{anDavenport}. For the uniqueness of the inducing character see also \cite[Theorem~9.2]{anMV}.
+The principal character has $f=1$. Its primitive function is $\zeta$.
+Introduce the finite set and entire function
+\[
+ S(N,f)=\{p\text{ prime}:p\mid N,\ p\nmid f\},\qquad
+ F(\chi,s)=\prod_{p\in S(N,f)}(1-\chi^\ast(p)e^{-s\log p}).
+\]
+For $\sigma>1$, expand the Euler products of both characters. At a prime
+outside $N$ the local factors coincide. At a prime dividing $f$ both
+series omit all positive powers. At each remaining prime dividing $N$
+one has to remove the geometric series present for $\chi^\ast$. Thus
+\begin{equation}\label{eq:anind}
+ L(s,\chi)=L(s,\chi^\ast)F(\chi,s).
+\end{equation}
+Uniqueness of meromorphic continuation extends this identity wherever
+both sides are regular \cite{anDLMF}. Replacing $\chi^\ast(p)$ by $\chi(p)$
+in $F$ would erase every correction. Using prime powers with multiplicity
+would remove the same series twice at a square of a prime. For example,
+the principal characters modulo $2$ and $4$ both retain precisely the
+odd integers, so their correction factors must agree.
+
+For the principal character the residue at $1$ is
+$\prod_{p\mid N}(1-p^{-1})=\varphi(N)/N>0$. A nonprincipal character
+has zero sum over a period, hence bounded partial sums. Partial summation
+gives locally uniform convergence on $\sigma>0$ and regularity at $1$.
+Nonvanishing there requires the additional theorem $L(1,\chi)\ne0$
+\cite[Theorem~4.9]{anMV}. D1 places the disjunction at precisely this distinction.
+Writing $P$ for principality and $A$ for the condition $s=1$,
+its guard is $\neg P\lor\neg A$. It excludes only $(P,A)=(1,1)$. The
+replacement $\neg P\land\neg A$ would retain only $(0,0)$. The principal
+character at $s=2$ and the nonprincipal character modulo three at $s=1$
+identify the two lost cases. Those examples show a loss of scope.
+Assigning false to the conclusion in an abstract model separately
+demonstrates the failure of the reverse logical implication.
+
+\begin{proposition}[Uniform control away from the boundary]\label{prop:anfactor}
+For fixed $N,f$ and any $\delta>0$, on $\sigma\ge\delta$ one has
+\[
+ 0<\prod_{p\in S(N,f)}(1-p^{-\delta})\ \le\ |F(\chi,s)|\
+ \le\ \prod_{p\in S(N,f)}(1+p^{-\delta}).
+\]
+At every regular point with $\sigma>0$ the two $L$-functions in
+\eqref{eq:anind} have the same order of vanishing.
+\end{proposition}
+\begin{proof}
+For each of these primes $|\chi^\ast(p)|=1$ and
+$|e^{-s\log p}|=p^{-\sigma}\le p^{-\delta}<1$. Apply the reverse and
+ordinary triangle inequalities, then multiply the bounds. The empty
+product is one. At any point in the right half-plane choose $\delta$
+smaller than its real part. The finite product is a holomorphic unit in
+a neighborhood of the point, so multiplying the Taylor expansion by
+that unit preserves its first nonzero degree.
+\end{proof}
+
+The lower bound holds for every height and depends on the set of removed
+primes. For $\chi$ principal modulo two, taking $s$ real and decreasing to
+zero shows that no strictly positive constant works on all of $\sigma>0$.
+The quantifier on $\delta$ therefore cannot be dropped. The proof of
+D3 $\Rightarrow$ D2 in this analytic interpretation now consists of
+applying \eqref{eq:anind} at a strip zero, invoking the proposition and
+then specializing D3 to $\chi^\ast$. D2 implies D3 by restriction. These
+are the mathematical inputs behind \texttt{conditionalStripBridge}.
+The abstract Lean theorem takes coverage and factorization as hypotheses.
+The present derivation supplies their mathematical interpretation.
+
+\subsection{Which edge can one include?}
+For the principal character modulo two and $k\in\mathbb Z\setminus\{0\}$ set
+\[
+ w_k=\frac{2\pi i k}{\log 2}.
+\]
+Then $2^{-w_k}=\exp(-2\pi i k)=1$ and $\zeta(w_k)$ is finite. The zero
+of $1-2^{-s}$ at $w_k$ is simple since its derivative there is $\log 2$.
+The nonvanishing on the imaginary axis derived above implies that
+$L(s,\chi)$ also has a simple zero there. Thus including $\sigma=0$ in
+D2 yields an analytic counterexample. At $k=0$ the same reasoning uses
+$\zeta(0)=-1/2$ directly. These examples are distinct from the
+negative-even zeros in R2. Even the sign of the correction can change.
+For the odd primitive character $\chi_3$ modulo three,
+$\chi_3(2)=-1$. Its lift to modulus six has factor $1+2^{-s}$, with
+boundary zeros at odd multiples of $\pi i/\log 2$.
+
+Reflection provides another useful test of scope. Put
+$a=(1-\chi^\ast(-1))/2\in\{0,1\}$. For a primitive character the
+completed function and its functional equation are \cite{anIK}
+\begin{align*}
+ \Lambda(s,\chi^\ast)&=
+ (f/\pi)^{(s+a)/2}\Gamma((s+a)/2)L(s,\chi^\ast),\\
+ \Lambda(s,\chi^\ast)&=\epsilon_{\chi^\ast}
+ \Lambda(1-s,\overline{\chi^\ast}),
+\end{align*}
+where $|\epsilon_{\chi^\ast}|=1$. Both gamma factors are regular and
+nonzero in the open strip. Outside it the poles at $s=-a-2n$ explain
+the parity dependence of trivial zeros for nonprincipal primitive
+characters. The principal case at zero needs the separate pole analysis
+above. If D1 holds and there is a strip zero with $\sigma<1/2$,
+first descend to the primitive character. Reflect to the conjugate
+character at $1-s$, where the real part exceeds $1/2$ and is less than
+one. This contradicts D1. The case $\sigma>1/2$ contradicts D1 directly.
+Conversely D2 gives D1 inside the strip, and the classical nonvanishing
+theorem supplies the remaining half-plane with the pole removed. This
+argument uses closure under conjugation and a functional equation. A
+bare implication between arbitrary predicates would lack those inputs.
+
+\section{Interval checks of the analytic interpretation}\label{sec:anballs}
+\subsection{Two routes to a value inside the strip}
+For a reproducible test choose $s_0=3/4+i$ and the three characters whose
+Conrey labels are $2.1$, $3.2$ and $6.5$ \cite{anLabels}. In order of
+residues starting at zero, the last two tables are $(0,1,-1)$ and
+$(0,1,0,0,0,-1)$. The script checks the tables and conductors before
+evaluating any functions. The modulus and label alone would leave the
+result vulnerable to a disagreement about the indexing convention.
+
+One route uses Arb complex rectangles in FLINT \cite{anArb,anFLINT}.
+It compares the direct values for the principal character modulo two
+and the lift modulo six with $(1-2^{-s_0})\zeta(s_0)$ and
+$(1+2^{-s_0})L(s_0,\chi_3)$. For the primitive character it additionally
+checks
+\[
+ L(s,\chi_3)=3^{-s}\bigl(\zeta(s,1/3)-\zeta(s,2/3)\bigr).
+\]
+Grouping terms in residue classes proves the identity for $\sigma>1$,
+and continuation gives the value at $s_0$. The Hurwitz formula has a
+well-studied rigorous evaluation by Euler--Maclaurin summation
+\cite{anHurwitz}. The direct and decomposed calls can share that implementation.
+Their interval intersections test the normalization and character data.
+They do not provide separate software implementations.
+
+The second route uses MPFI endpoint intervals \cite{anMPFI} and directed
+rounding from MPFR \cite{anMPFR}. It calls only elementary arithmetic,
+logarithms, exponentials and trigonometric functions for the sums. A
+short explicit tail bound permits this route to remain independent of
+special-function evaluation. For a positive integer $X$, partial
+summation with $\lfloor u\rfloor=u-\{u\}$ gives
+\begin{equation}\label{eq:anzeta}
+ \zeta(s)=\sum_{n=1}^X n^{-s}
+ +\frac{X^{1-s}}{s-1}-s\int_X^\infty\{u\}u^{-s-1}\,du .
+\end{equation}
+Indeed, for $\sigma>1$ the tail is
+$-X^{1-s}+s\int_X^\infty\lfloor u\rfloor u^{-s-1}\,du$. The integral
+of $u^{-s}$ combines with the endpoint to give the displayed rational
+factor. The fractional-part integral converges locally uniformly for
+$\sigma>0$, which proves \eqref{eq:anzeta} there away from $1$.
+For $3\mid X$, define $A_X(u)=\sum_{X<n\le u}\chi_3(n)$. Each complete
+block sums to zero and each incomplete block sums to zero or one. Hence
+\[
+ L(s,\chi_3)-\sum_{n=1}^X\chi_3(n)n^{-s}
+  =s\int_X^\infty A_X(u)u^{-s-1}\,du.
+\]
+Both remainders have modulus at most
+$|s|X^{-\sigma}/\sigma$. At $s_0$, $1/(s_0-1)=(-4-16i)/17$ and
+$|s_0|/\sigma=5/3$. With $X=3072$ the radius is less than $0.004040$.
+Each real and imaginary coordinate is widened by the full radius.
+The elementary computation sacrifices sharpness for a short proof of
+its truncation error, one of the choices in numerical $L$-function
+evaluation discussed by Rubinstein \cite{anRubinstein}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Enclosures at $s_0$. Arb entries are displayed with absolute error
+below $10^{-8}$ in each coordinate. MPFI intervals are rounded outwards.
+The script checks containment before this display rounding.}\label{tab:anvals}
+\begin{tabular}{@{}lrr@{}}
+\hline
+Coordinate & Arb center (rounded) & MPFI enclosure\\ \hline
+$\Re\zeta$ & $0.32807691$ & $[0.32382,0.33191]$\\
+$\Im\zeta$ & $-0.86557128$ & $[-0.87081,-0.86272]$\\
+$\Re L(\cdot,\chi_3)$ & $0.59819348$ & $[0.59429,0.60238]$\\
+$\Im L(\cdot,\chi_3)$ & $0.24710305$ & $[0.24385,0.25194]$\\ \hline
+\end{tabular}
+\end{table}
+
+The MPFI route rounds lower endpoints down and upper endpoints up to
+binary64 for transfer, then stores the exact dyadic rationals of those
+rounded endpoints. This deliberate widening is visible in the JSON file.
+The independent component is the value formula and interval package.
+Both routes run under one interpreter and share a machine. A flaw in the
+driver or a shared mathematical convention could affect both. Calcium
+\cite{anCalcium} offers a separate way of representing exact expressions,
+for example the algebraic gap $1-1/\sqrt2$. No Calcium equality decision
+is used in these numerical results.
+
+\subsection{How a changed character would be detected}
+An overlap test needs a control whose enclosures are disjoint. Consider
+the possible mistake of assigning the principal correction $1-2^{-s}$
+to the lift of $\chi_3$. Let $L_+$ be its true $L$-function and $L_-$
+the function computed with that mistake. The separation is
+\[
+ |L_+(s)-L_-(s)|=2^{1-\sigma}|L(s,\chi_3)|.
+\]
+At $s_0$, Table~\ref{tab:anvals} gives
+$|L(s_0,\chi_3)|\ge\Re L(s_0,\chi_3)>0.594$.
+Since $2^{1/4}>1$, the separation exceeds $0.594$. Thus if both
+rectangles have diameter less than $0.29$, they must be disjoint. Indeed,
+a shared point would bound the separation of their true values by the
+sum of their diameters. The test therefore has a quantitative margin
+against this particular error, even at the coarser precision of the
+elementary calculation. It would have no such power at a zero of
+$L(s,\chi_3)$. Test selection should take the size of the common factor
+into account.
+
+A second possible error concerns the derivative. Let $\rho$ be a simple
+zero of the primitive function inside the strip. Differentiating
+\eqref{eq:anind} yields
+\[
+ L'(\rho,\chi)=L'(\rho,\chi^\ast)F(\chi,\rho).
+\]
+For a zero of order $m$, apply the product rule $m$ times. Every term
+containing a derivative of order below $m$ of the primitive function
+vanishes. The same formula holds with $m$th derivatives, and division
+by $m!$ gives the transformation of the leading Taylor coefficient.
+Hence even an exact agreement of zero sets and multiplicities allows
+different leading coefficients. A record that contains only zeros and
+their orders cannot validate equality of derivatives across the two
+characters. The same distinction is important when a leading coefficient
+enters an arithmetic quotient.
+
+\subsection{A finite covering argument}
+Let $D=[1/2,1]+i[1,3/2]$. Subdivide both sides into 128 equal intervals.
+For $0\le j,k<128$ take the center
+\[
+ c_{jk}=(257+2j)/512+i(513+2k)/512
+\]
+and radius $1/512$ in each coordinate. The resulting closed boxes have
+no gaps. The real projections run from $256/512$ to $512/512$, the
+imaginary projections from $512/512$ to $768/512$. The pole $1$ is
+outside every box. If a computed enclosure on a box has strictly positive
+lower bound for the modulus, no input in that box can be a zero. Taking
+the least bound over all boxes therefore proves the corresponding
+inequality over $D$, subject to the correctness of the inclusion arithmetic.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Strict lower bounds on the two moduli on $D$, rounded down
+from the smallest certified box bounds. Each row evaluates both
+functions on the full cover.}\label{tab:ancover}
+\begin{tabular}{@{}rrrr@{}}
+\hline
+Bits & Boxes & $|\zeta(s)|$ & $|L(s,\chi_3)|$\\ \hline
+128 & $16\,384$ & $0.4879$ & $0.4053$\\
+256 & $16\,384$ & $0.3943$ & $0.2539$\\ \hline
+\end{tabular}
+\end{table}
+
+The higher precision gives weaker lower bounds in this test. A ball with
+a fixed input width can be propagated through different truncation
+orders and different sequences of operations. Inclusion does not imply
+that increasing the working precision yields nested images. In a preliminary
+R04 run with 64 subdivisions per side, the first box for $\chi_3$ at 256 bits
+failed to exclude zero. Subdivision resolved the uncertainty. The two
+positive bounds in a column apply to the same domain, so either can be
+used. Neither is an estimate of the true minimum's location.
+
+For $p=2$ and $\delta=1/2$, Arb and MPFI both enclose
+$1-2^{-1/2}$ in $(0.29289,0.29290)$. Proposition~\ref{prop:anfactor}
+therefore supplies a height-independent lower bound for each of
+$|1\pm2^{-s}|$ on $D$. At $w_1$ the height lies in
+$(9.06472028,9.06472029)$. At 128 bits the computed enclosure for
+$1-2^{-w_1}$ contains zero and both coordinate magnitudes are below
+$2\cdot10^{-37}$. The enclosure of $\zeta(w_1)$ excludes zero.
+Both signs of $k=1,2$ were checked at each precision. Containment of
+zero is consistent with exact vanishing, and would also be consistent
+with a sufficiently small nonzero value. The exact equality follows
+from periodicity in the argument preceding this section.
+
+\subsection{A separate control in the convergence half-plane}
+The product over omitted primes in \eqref{eq:anind} is finite. A truncated
+Euler product used to approximate an entire $L$-value has a different
+error source. At the real point $s=2$, let $P_B$ use all primes through
+$B$ for either the constant-one character modulo one or $\chi_3$.
+All its factors are positive. By the power series of $-\log(1-x)$,
+\[
+ \left|\log\frac{L(2,\chi)}{P_B}\right|
+ \le \sum_{p>B}\frac{p^{-2}}{1-p^{-2}}
+ \le \frac{1}{1-B^{-2}}\sum_{n>B}n^{-2}
+ \le \frac{1}{B(1-B^{-2})}=:T_B .
+\]
+The integral test gives the last inequality. At $B=127$, $T_B<0.007875$.
+Evaluating $P_Be^{\pm T_B}$ outwards encloses $\zeta(2)$ in
+$[1.62988,1.65577]$ and $L(2,\chi_3)$ in $[0.77522,0.78754]$.
+Both direct Arb evaluations are strictly inside the computed endpoints.
+Trying the same tail estimate at $s_0$ would require convergence of
+$\sum n^{-3/4}$. The strip computation uses cancellation instead.
+
+\subsection{A general rule for accepting interval evidence}
+Consider three recorded objects, a proposed input $x$, a region $B$
+and a value enclosure $J$. For a point check first prove $x\in B$,
+then justify $g(B)\subseteq J$. Only if $0\notin J$ does this chain
+establish $g(x)\ne0$. An interval with empty intersection with another
+purported enclosure of $g(x)$ signals incompatible evidence. That test
+does not identify the faulty route. Compare input embeddings and
+normalizations first, then isolate the elementary functions, omitted
+tails and rounding directions. If a box contains a pole, splitting it
+without removing or regularizing that pole cannot give a finite enclosure
+of the original function on the full box.
+
+The containment direction also controls comparisons with symbolic
+predicates. A proof over an open strip may be specialized to every point
+of a closed box contained in that strip. The rightmost boxes of $D$
+touch $\sigma=1$, so D2 alone cannot be specialized to their entire
+contents. The direct numerical exclusion here uses a function regular
+on those boxes. In the reverse direction, a collection of numerical
+boxes covering only part of the strip cannot supply a universally
+quantified premise. Enlarging the cover to include an endpoint
+counterexample would refute that enlarged assertion while preserving
+the logical status of the original open assertion.
+
+\subsection{How much territory does a certificate cover?}
+An explicit zero-free theorem must carry its modulus range and any
+exceptional character with it. McCurley's region allows a possible
+exceptional simple real zero \cite{anMcCurley}. For a different scope,
+Kadiri \cite{anKadiri} proves nonvanishing for nonprincipal primitive
+characters of modulus $3\le q\le400\,000$ when
+\[
+ \sigma\ge1-\frac{1}{5.60\log(q\max(1,|t|))}.
+\]
+At $q=3$ and $t=1$ the threshold exceeds $3/4$, so this theorem alone
+does not cover the test point in Table~\ref{tab:anvals}. The rectangle
+calculation has no implication for all heights or all moduli.
+
+A verification up to a prescribed height also needs to account for
+zeros that might be missed between detected crossings. Turing's method
+\cite{anTuring} addresses completeness through control of the integrated
+argument. Trudgian \cite{anTrudgian} refines the explicit bounds, and
+Booker \cite{anBooker} explains the extra issues for more general
+$L$-functions. For Dirichlet characters the counting bounds of Bennett
+and coauthors \cite{anBennett} depend on the conductor and height. For a primitive character the conductor equals its modulus. Platt's
+finite verification \cite{anPlatt} records those two parameters together.
+The zeta calculation of Platt and Trudgian \cite{anPT} proves a result
+through height $3\cdot10^{12}$. Our certificate only excludes zeros on
+the specified rectangle. It uses no zero-counting oracle and contributes
+no extension of those height records.
+
+\paragraph{Reproduction.}
+Run \texttt{python analytic.py > analytic.json} with assertions enabled
+on Linux LP64. The R04 run used Python 3.12.16, python-flint 0.9.0,
+FLINT 3.6.0, MPFI 1.5.4 and host MPFR 4.2.2. The MPFI binding in the
+script assumes the LP64 endpoint layout and checks the structure sizes.
+The script records its own SHA-256, both precisions, the boundary
+enclosures, the minimum lower bounds and the rational endpoints. A
+nonfinite image, a failed exclusion, disjoint decompositions or failed
+MPFI containment interrupts the run. The status
+\texttt{PASS\_FINITE\_CHECKS\_ONLY} applies to the inputs above. No proof
+term importing the interval calculations into Lean was generated.
+
+\section{What is proved by the strip bridge?}
+The analytic argument gives an intended interpretation of a more general deduction. Let $C$ index characters together with their moduli, $S$ be the ambient set of points, and $V$ be a set with a distinguished zero and a binary operation. Write $P(c)$ for primitivity, $U(s)$ for membership in the strip and $B(s)$ for membership in the line. The operation on $V$ need not be associative. Define
+\begin{align*}
+ \mathcal A &:= \forall c\,s,\ U(s)\to L(c,s)=0\to B(s),\\
+ \mathcal P &:= \forall c,\ P(c)\to \forall s,\ U(s)\to L(c,s)=0\to B(s).
+\end{align*}
+\begin{proposition}[Transfer of the primitive restriction]\label{bridge}
+Suppose $j:C\to C$ satisfies $P(j(c))$ for every $c$. For every $c\in C$ and $s$ with $U(s)$ suppose
+\[
+ L(c,s)=L(j(c),s)\cdot F(c,s), \qquad F(c,s)\ne0 .
+\]
+Suppose $ab=0$ implies $a=0$ or $b=0$ in $V$. Then $\mathcal A\leftrightarrow\mathcal P$.
+\end{proposition}
+\begin{proof}
+Given $\mathcal A$, insert the extra primitive hypothesis and ignore it. Conversely fix $c,s$, a proof $h_U$ of $U(s)$ and a proof $h_0$ of $L(c,s)=0$. Reverse the factorization equality and compose it with $h_0$. The no-zero-divisors hypothesis applied to the resulting equality yields a disjunction. Its right disjunct contradicts the nonvanishing premise at $(c,s,h_U)$. The other disjunct is the last input needed by $\mathcal P$ after applying it to $j(c)$, the supplied primitivity proof, $s$ and $h_U$.
+\end{proof}
+
+Linearity, continuity and the functional equation play no role in this deduction. They might enter the verification of the premises. Replacing the pointwise nonvanishing premise by a finite set of successful numerical evaluations would change the proof. At the formal level it suffices that each offending zero in the strip gives a primitive zero at a point off the line in that strip. The displayed factorization provides a stronger, point-preserving sufficient condition.
+
+\subsection{Four executable controls}
+\paragraph{Closed edge.}
+On singleton types choose $L$ constantly false, zero equal to false, $U$ empty, the left edge full and $B$ empty. The universal implication over the original strip is true since its first premise is impossible. In the enlarged domain the unique element is admitted by the right branch of the disjunction. Reflexivity supplies the zero equality. The conclusion would inhabit the empty line predicate. This verifies a direction of change without assuming a value for a zeta function.
+
+\paragraph{Negative even integers.}
+Use one point and mark it both a zero and negative even. Mark it neither a pole nor a point on the line. A term inhabiting the premise that it is not negative even immediately gives a contradiction, so the guarded sentence holds. Removing just this guard leaves a true antecedent and a false consequent. The analytic instantiation at $-2$ furnishes a second, arithmetic explanation of this failure.
+
+\paragraph{Principal character.}
+Set the propositions for principal, at one, right half and nonvanishing respectively to true, false, true and false. The conjunction of the two exclusions is false, so the altered implication holds. Their disjunction is true, so the intended implication fails. The example tests strength of specifications without asserting the existence of a principal character with an unexpected analytic zero.
+
+\paragraph{Vanishing multiplier.}
+Use the two Boolean characters, take true alone to be primitive, and set $j(c)$ to true for both characters. Let $L(c,*)=F(c,*)=c$. The product is Boolean conjunction. Coverage is immediate and $c=(\mathrm{true}\wedge c)$ proves factorization. A four-row truth table proves the zero-divisor premise. The primitive value is true, hence different from zero. The other value is false, giving a zero at the sole point, which lies in the strip and off the line. The only missing premise is nonvanishing of the extra factor.
+
+These constructions are included verbatim in Appendix~\ref{ap:strip}. The earlier module and closure records cover five declarations with no reported axiom dependencies. A local hypothesis is an input bound in the theorem type, and does not appear as a new global axiom in a dependency report. The analytic identification of $j$, $F$ and $L$ is an additional mathematical argument. A Mathlib proof constructing this instantiation has not been furnished by these replays.
+
+
+\section{What a kernel accepts}\label{sec:kreplay}
+
+\subsection{The objects that cross the verification boundary}
+
+Take a challenge containing the name of a proposition $P$ and a theorem
+$t:P$. A solution can repeat both strings and give a term $e$ as the value
+of $t$. A referee needs to know how $P$ was defined, what licenses $e$,
+and whether the checked declaration is the one submitted. Each question
+has a different witness. For the first we want definitions and the
+binding structure of their arguments. For the second we want a derivation
+under an explicit set of assumptions. For the last we want provenance
+linking the file, the actual checker input and the observed process outcome.
+A proof-carrying artifact has a consumer who supplies the policy, as in
+Necula's formulation of proof-carrying code \cite{krPCC}. Letting the producer
+choose that policy would silently change the question.
+
+Lean's original design placed a small type checker behind a richer
+interactive system \cite{krLean15}. The Lean 4 implementation also exposes
+an extensible programming language \cite{krLean4}. This matters even for a
+declaration whose printed statement looks elementary. A macro can expand
+notation before elaboration. Its hygiene controls how identifiers introduced
+by the macro are resolved \cite{krMacro}. Elaboration can insert an instance,
+a coercion or an implicit type argument. In a large mathematical library
+\cite{krMathlib}, two pathways to an algebraic structure can produce terms
+whose compatibility requires separate analysis. Baanen's study of instance
+parameters \cite{krInstances} explains why the actual instance argument
+belongs in the record. For example, the type of a character modulo $N$
+does not by itself specify the evidence that $N$ is nonzero. An elaborated
+instance binder supplying this hypothesis has mathematical force.
+
+Metaprograms can organize a proof search, construct intermediate results
+and ask a tactic to close a goal \cite{krMeta}. The final derivation may
+be much simpler to check than the procedure that produced it. To take
+advantage of this asymmetry the referee must obtain the resulting terms.
+Ordinary term-producing tactics need no independent theorem about their
+search heuristics if their outputs are rechecked, every premise is
+authorized, and the target is fixed independently. A term that invokes
+an additional axiom to trust a computation transfers that obligation to
+the consumer. A log listing the tactic names cannot settle which of these
+situations occurred.
+
+\subsection{A local derivation with explicit levels}
+
+Write $\Sigma;\Gamma\vdash e:A$ for typing in a global environment and
+a local context. We display a fragment sufficient to follow the example,
+using dependent products as in the calculus of constructions
+\cite{krCC}. The actual kernel also checks inductive declarations and
+their elimination rules, an extension with its own well-formedness
+conditions \cite{krInd}. The fragment is a description of the relevant
+judgments, with Lean-specific conversion and universe conventions taken
+from the language reference and the account of Lean4Lean
+\cite{krValidate,krL4L}.
+
+A local variable has its declared type, transported to the current context.
+If $c$ has type $T$ with ordered universe parameters $u_1,\ldots,u_k$,
+then $c.{\{\ell_1,\ldots,\ell_k\}}$ has type
+$T[\ell_1/u_1,\ldots,\ell_k/u_k]$. The checker needs the declaration,
+the correct number of universe arguments and levels in scope. A sort
+$\mathrm{Sort}\,u$ has type $\mathrm{Sort}\,(u+1)$. If $A$ has sort $u$
+and $B$ has sort $v$ in the context extended by $x:A$, then
+\[
+ \frac{\Sigma;\Gamma\vdash A:\mathrm{Sort}\,u\qquad
+       \Sigma;\Gamma,x:A\vdash B:\mathrm{Sort}\,v}
+      {\Sigma;\Gamma\vdash (\Pi x:A, B):\mathrm{Sort}\,(\mathrm{imax}(u,v))}.
+\]
+For assignments of the parameters to natural numbers,
+$\mathrm{imax}(u,0)=0$ and
+$\mathrm{imax}(u,v)=\max(u,v)$ for $v>0$.
+This explains how a proposition quantified over arbitrary types remains
+in $\mathrm{Prop}=\mathrm{Sort}\,0$. In particular, replacing
+$\mathrm{imax}$ by $\max$ in a reader would put
+$\forall x:A,\,P(x)$ in the wrong sort when $u>0$ and $P(x)$ is
+propositional. The universe-checking problem studied by Harper and
+Pollack \cite{krHP} illustrates why level consistency requires its own
+judgments. Universe polymorphism varies across calculi. A translator
+designed for Coq's constraints \cite{krUniv} cannot assume that Lean
+types enjoy an implicit cumulative inclusion from one sort into the next.
+
+Under the usual well-formedness premises, abstraction and application give
+\[
+ \frac{\Gamma,x:A\vdash b:B}{\Gamma\vdash (\lambda x:A, b):(\Pi x:A,B)}
+ \qquad
+ \frac{\Gamma\vdash f:(\Pi x:A,B)\qquad \Gamma\vdash a:A}
+      {\Gamma\vdash f\,a:B[a/x]} .
+\]
+Here and below $\Sigma$ is implicit when fixed. Conversion lets a term
+of type $A$ serve at a well-formed type $A'$ when the kernel judges them
+definitionally equal. Relevant reductions include substitution into a
+lambda body, unfolding transparent definitions, reducing a recursor
+applied to a constructor, and substituting a local let-value. The
+checker can expose a product at the head of a function's type without
+normalizing every argument of the eventual application. Proof
+irrelevance also makes proofs of the same proposition definitionally
+equal. This rule applies after identifying the proposition. It gives no
+rule for equating two propositions merely because both are inhabited.
+
+For a concrete trace, let $A:\mathrm{Sort}\,u$ and $x:A$. The term
+$\lambda y:A,x$ has type $A\to A$. Abstract once more and then abstract
+over $A$. The result has type
+\[
+  \Pi A:\mathrm{Sort}\,u,\ A\to A\to A .
+\]
+Each inner arrow has sort $\mathrm{imax}(u,u)=u$. The outer product
+has sort $\mathrm{imax}(u+1,u)$, which is zero for $u=0$ and $u+1$
+otherwise. A reader that checks this family only at $u=1$ misses its
+propositional specialization. The appropriate comparison preserves the
+parameter list, the level expressions and every occurrence of each
+actual parameter. One may later justify extra level equalities. A
+successful test at finitely many substitutions is weaker.
+
+New inductive types demand a separate check of parameters, constructor
+result types, permitted recursive occurrences and the elimination
+principles generated for the block. For example, a recursor's computation
+on a constructor must follow the rules for that very family. Treating an
+exported recursor type as an additional assumption would hide this check.
+Special rules for quotients also belong to the kernel's logical basis.
+Consequently a list of explicit axiom declarations describes only one
+part of the trusted foundations.
+
+\subsection{An admissible term with an inadmissible premise}
+
+Writing out its two arguments, Lean provides an axiom of type \cite{krValidate}
+\[
+ \mathtt{sorryAx}.\{u\}:\Pi(\alpha:\mathrm{Sort}\,u),\,
+                  \mathrm{Bool}\to\alpha .
+\]
+For $P:\mathrm{Prop}$ choose $u=0$ and instantiate the type argument
+with $P$. Application gives a term of type $\mathrm{Bool}\to P$.
+Applying that term to a Boolean $b$ yields an inhabitant of $P$.
+The flag records information about the placeholder. Neither value
+requires evidence for $P$. Taking $P$ to be falsity shows exactly
+why a release policy excludes this constant. A kernel that accepts the
+term relative to the declared axiom has applied its ordinary rules.
+
+Let $A_0$ consist of \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. These authorize propositional extensionality, choice
+from a nonempty type, and equality in the quotient of the images of
+representatives related by the defining relation, respectively. The comparison must fix their
+declarations as well as their names. An arbitrary declaration called
+\texttt{propext} would otherwise count as authorized solely by spelling.
+A policy that permits $A_0$ still requires a proof of every other
+non-primitive dependency.
+
+For a closed export $E$, define $I(E)$ as its explicit axiom inventory.
+For a target $t$, form a graph with edges to declarations named in
+its type and value. Continue through definitions, theorem values even
+when opaque to conversion, and the declaration blocks needed for the
+referenced constructions. Record the primitive rules separately. Write
+$D_E(t)$ for the explicit axioms reached. Provided the graph is complete,
+\[
+ D_E(t)\subseteq I(E),\qquad
+ I(E)\subseteq A_0\ \Longrightarrow\ D_E(t)\subseteq A_0 .
+\]
+The first inclusion follows because each reachable axiom has a
+declaration in $E$. To disprove the converse of the implication, adjoin
+an unused axiom $q$ to an otherwise admissible environment containing
+$t$. With no path from $t$ to $q$, the reachable set stays fixed and
+the enlarged inventory fails the global policy. A missing declaration
+during graph traversal is an unresolved edge. Deleting such edges would
+invalidate the upper-bound argument.
+
+There is an equally instructive test in the other direction. Let
+$h:P$ use a placeholder and let $t:P$ have value $h$. A scan of the
+immediate value of $t$ finds just $h$. Traversal takes a second edge
+to recover the offending axiom. An even less visible premise may occur
+in a definition used by the type of $t$. Searching the source for a
+particular tactic, or erasing proof subterms before tracing assumptions,
+can lose these paths. The direct occurrences in the five challenge
+proofs make the narrower observation sufficient to reject their proposed
+use as solutions. The compact inventory supports the upper bound above.
+It supplies no target-by-target count of the axioms actually needed.
+
+\section{Comparing serialized declarations}\label{sec:kdag}
+
+\subsection{From an NDJSON line to a scoped expression}
+
+Lean's export format uses newline-delimited JSON. A metadata record
+identifies the exporter, Lean revision and format version. An audit
+selects a decoder from that information and records the selection.
+The format documentation \cite{krFormat} describes the table conventions
+used below. A reader must also check the actual header of an older file
+before applying fields from a newer version. A declaration count, a
+physical line count and the number of reachable expression nodes are
+different measures.
+
+A name table assembles hierarchical names from prefixes and string or
+numeric components. A level table stores successors, maxima,
+impredicative maxima and parameters. Both have a predefined entry zero,
+for the anonymous name and level zero, respectively. The expression table
+has its own index space. In particular, index zero there can name an
+actual expression. A fourth kind of reference, the integer in a bound
+variable, is a distance to a binder. Reusing one integer-keyed map for all
+these objects would identify unrelated data. The following fragment is
+illustrative. It is a sequence of expression records, without the
+metadata, names or enclosing declaration of a complete export.
+\begin{verbatim}
+{"bvar":1,"ie":0}
+{"bvar":0,"ie":1}
+{"app":{"fn":0,"arg":1},"ie":2}
+\end{verbatim}
+In a body under $f:A\to B$ followed by $x:A$, expression 2 is $f\,x$.
+The expression indexes 0 and 1 are local serialization choices, whereas
+the distances 1 and 0 fix the binding. Swapping the latter produces
+$x\,f$. In another context the same two distances could denote completely
+different variables. This is the purpose of de Bruijn's representation
+\cite{krBruijn}. In a locally nameless presentation
+\cite{krLocal,krEngineering}, opening a binder with a fresh variable
+and then closing it again provides a useful independent test of the
+index arithmetic.
+
+A compact structural check of scope computes the number $d(e)$ of
+outer binders needed to close an expression. Set $d(\#i)=i+1$, use
+zero for closed leaves, and take the maximum over the children of an
+application. For a lambda or product with domain $A$ and body $b$ use
+\[
+ d(\lambda x:A,b)=\max\{d(A),d(b)\mathbin{\dot-}1\},
+ \qquad n\mathbin{\dot-}1=\max\{0,n-1\}.
+\]
+A let-expression adds its value to the outer maximum without lowering
+that value's requirement. Only the body enters an extended context.
+An induction on the expression shows that $d(e)\le k$ exactly when all
+bound-variable occurrences are in scope under $k$ outer binders, assuming
+the remaining constructors preserve scope in their arguments. For the
+fragment above, $d=2$. Placing it directly at a closed declaration root
+would fail this check even though every table index resolves. Conversely
+an expression with $d=0$ can still be ill typed. Scope is a necessary
+precondition for replay.
+
+\subsection{Sharing, renumbering and comparison cost}
+
+Suppose a subterm $v_i$ occurs twice in $v_{i+1}=F\,v_i\,v_i$.
+After $n$ layers the unfolded tree has $2^n$ occurrences of $v_0$.
+With shared subexpressions the graph needs only two application nodes
+per layer beyond the initial nodes. Hash-consing illustrates the
+distinction between structural identity and shared storage
+\cite{krCons}. Independent exports can renumber nodes or share a
+different number of subtrees without changing a single bound variable.
+
+Consider two well-formed directed acyclic expression graphs $G,H$.
+Fix a projection $\pi$ that drops binder display names, preserves
+binder modes, and resolves table references into their kinds and
+contents. A constant leaf retains its complete hierarchical name and
+ordered universe arguments. The projection leaves the declaration named
+by that constant unopened. For roots $a,b$, compare the projected
+constructor tags, local payloads and ordered child counts. If they agree,
+repeat for each corresponding pair of children, caching the answer for
+the ordered pair of node identifiers and their respective files.
+
+\begin{lemma}\label{lem:kcmp}
+With this fixed, context-independent projection, the pair comparison
+returns equality exactly when the projected unfolded trees coincide.
+\end{lemma}
+\begin{proof}
+Induct on the sum of the two node heights. At leaves the constructor
+and payload are the entire projected tree. At any other pair, unequal
+tags, payloads or arities already distinguish the trees. Otherwise each
+pair of corresponding children has smaller height sum. By induction,
+the comparison succeeds on all such pairs precisely when all ordered
+subtrees agree. Joining them under the common root gives the result.
+The cache reuses only previously completed comparisons with identical
+inputs, which preserves this induction.
+\end{proof}
+
+With bounded arity and unit-cost comparison of interned payloads, work
+is linear in the number of visited pairs, at most $|G||H|$. Large
+literal strings and level lists require their own comparison cost.
+Cycle detection and validation of references precede this algorithm.
+A different procedure that unfolds definitions, instantiates variables
+or compares terms under substitutions must include those data in the
+cache key. For example, the type of $\#0$ is determined by the
+innermost binder. Caching an inferred type by expression index alone
+would incorrectly share it across distinct contexts. The scope statistic
+$d$ above avoids that issue because it records only a syntactic
+requirement on the depth.
+
+The lemma characterizes a comparison rule. Establishing its hypotheses
+for a particular parser takes additional work. A robust reader rejects
+duplicate object keys, duplicate bindings of an index, trailing data,
+unresolved references and unsupported constructors. It also preserves
+integers exactly. Lean's release notes document changes in this area
+\cite{krRelease}. Before comparing a target, one should resolve it by
+its full name, verify its declaration kind and level parameters, and
+check that the expected root exists exactly once. A list of successes
+for the intersection of two name sets hides a missing target.
+
+\subsection{Three possible meanings of agreement}
+
+First, a comparison of projected trees tests an explicit syntactic
+contract. If $t$ has type $P$ and $P$ is a named proposition, even
+agreement of the two leaves $P$ says little about its body. Inspecting
+the body one level deeper is valuable, yet a shared reference to $Q$
+there still leaves $Q$ unchecked. For instance, let both environments
+define $P:=Q$, with $Q$ defined as truth in one and falsity in the other.
+The two local comparisons agree. Following the next edge exhibits the
+discrepancy. This example motivates comparison of the entire statement
+dependency closure against trusted definitions.
+
+Second, a checker in a single environment can test conversion. Let $p$
+and $q$ be proofs of the same side condition and $C$ be a family
+depending on such a proof. Proof irrelevance and congruence can identify
+$C(p)$ with $C(q)$ even when $p$ and $q$ are distinct named constants.
+The observed reuse of a proof between the two RH formulations makes
+this distinction operational. To infer conversion across files one
+would first need a common verified interpretation of their constants.
+Equality of a few leaf names does not provide that interpretation.
+
+Third, agreement can mean a proved biconditional. The formulas
+$P\land Q$ and $Q\land P$ illustrate the difference. Their constructor
+arguments occur in opposite orders. A proof can exchange the two
+projections in each direction with no change in hypotheses. Replacing
+one statement by the other can be justified by recording this bridge
+and composing it with a checked proof. The same approach to a restricted
+domain must retain every hypothesis of the bridge. A biconditional
+proved after silently strengthening the context would authorize a
+different theorem.
+
+\section{Kernel replay and the release decision}\label{sec:kgate}
+
+\subsection{What the recorded executable did}
+
+The replay log identifies Lean 4.35.0 at commit
+\nolinkurl{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}. The archived
+\texttt{inputs/LeanChecker.lean} \cite{krCheck} has the SHA-256 digest
+{\small\begin{verbatim}
+4a406b8ed95da0377206600b7b00a03bedc05102c0fadad641ffe0bfdb95122f
+\end{verbatim}}
+This agrees with the experiment manifest. A copy extracted directly from the official Linux 4.35.0 distribution has identical bytes. The comparison says nothing about the reproducibility of the binary build.
+
+In \texttt{checkExport} the checker takes one
+file, parses its stream and creates an empty environment. Adding
+\texttt{Quot} in the kernel adds several related declarations at the
+same time. To avoid a second insertion, the function removes
+\texttt{Quot.mk}, \texttt{Quot.lift} and \texttt{Quot.ind} from a
+working copy of the map before replay. It retains the original map.
+Successful replay can print an acceptance line. The function then
+compares each of the four quotient declarations present in the
+original map with the declaration in the resulting environment.
+A failed comparison returns a nonzero exit even after the first
+message. The word \emph{solution} in that message is fixed by the
+program. There is no file-role detector in this control flow.
+
+This observation supplies two reasons to keep the parent process
+record. A truncated log could contain the early success line and
+omit a subsequent failure. A completed run with a zero exit can
+still have read a challenge containing placeholders. The first issue
+requires an authenticated record of completion. The second requires
+an independently chosen target and an assumptions policy. The
+control flow applies to the archived source. Substituting the
+current development branch for that source can change the sequence
+of checks.
+
+The metadata in the archived comparison names export format 3.1.0,
+\texttt{lean4export} 3.1.0 and Lean 4.35.0. The local exact reader
+collects byte offsets in blocks of $2^{20}$ bytes extended through a
+line ending. It reconstructs names, levels and terms for ten roots.
+For each of the five theorems it requires an empty universe parameter
+list and an application-free constant as type, with the expected name
+and no universe arguments. For the five definitions it requires the
+type $\mathrm{Sort}\,0$ and reads the value. A reference such as
+\texttt{NeZero} inside that value can still carry universe arguments.
+The recorded reader memoizes reconstructed nodes and compares tuples.
+Lemma~\ref{lem:kcmp} also gives a way to compare them without expanding
+shared paths repeatedly. It does not assert that the archived program
+implements a pair cache. Its sparse index uses patterns characteristic
+of the two pinned files. A different ordering of JSON keys could break
+that index while leaving a valid file.
+
+\subsection{Which checks are independent?}
+
+The original \texttt{lean4checker} project became the toolchain's
+\texttt{leanchecker} beginning with Lean 4.28.0 \cite{krReplay}.
+Its module mode can start with imported declarations, whereas fresh
+replay includes imported constants. Both use Lean's own kernel.
+Running the same kernel in another process changes the process state
+and can catch problems confined to elaboration. It does not add a
+second implementation of the typing rules.
+
+SafeVerify \cite{krSafe} checks a target and submission supplied as
+compiled modules. Its use of environment replay and its review of
+permitted axioms make it useful for checking implementation of a
+specification. Such a test requires a compatible build and the two
+module inputs. Two exported streams alone do not constitute such a
+run. The project describes code shared with the earlier checker.
+Treating their outcomes as statistically independent would overstate
+the evidence.
+
+Lean 4.35.0 introduced \texttt{lake check} and \texttt{lake comparator}
+\cite{krRelease,krValidate}. The former checks a project against
+an axiom policy. The latter adds comparison with named challenge
+theorems and their defining dependencies. The configuration should
+fix the exact challenge and solution modules, five theorem names and
+the permitted axioms before inspecting a candidate. Where the files
+are supplied directly, record whether each side came from a local
+build or a precomputed export. Even a perfect comparison cannot show
+that a supplied reference file states the mathematical problem
+correctly. Audit the challenge and its imports independently.
+
+For that release, the documented \texttt{--paranoid} option requests
+the bundled additional checkers. A hardened memory allocator in
+\texttt{leanchecker-paranoid} changes a runtime assumption. A second
+typing implementation such as Lean4Lean \cite{krL4L} tests a distinct
+assumption. The release also lists \texttt{nanoda}, \texttt{con-leche}
+and \texttt{con-ron}. A replication should save the actual command
+line and outcome for each invoked executable. The existence of the
+option in a manual gives no evidence of its use on these inputs.
+
+Bajpai and Rheinbach's QED\_LEAF \cite{krQED} fixes the specification
+before building the candidate and combines checks on build products,
+logical assumptions and permitted compiled code. Their theorems concern
+the decision policy given its inputs. The policy depends in turn on
+correct measurements of those inputs. Their reported large runs have
+their own enabled checks and resource limits. Borrowing a result from
+one of those runs for a differently pinned export would conflate two
+experiments.
+
+\subsection{What a second implementation can establish}
+
+The difference between a model of a logic and a deployed checker is
+visible in Harrison's analysis of a HOL Light core \cite{krHOL}.
+Candle extends the scope of verification to an implementation of
+HOL Light \cite{krCandle}. The MetaCoq work makes both typing and
+erasure explicit verification problems \cite{krCoq}. In each case one
+must read the theorem with its actual domain of inputs. A theorem
+about an abstract syntax tree needs a link to the parser handling
+the bytes in a particular experiment. Lean4Lean reports verification
+of parts of its own checker. That is a reason to state which parts
+the theorem covers before citing it as evidence for a release.
+
+A parallel issue arises when a certificate is produced by compiled
+code. A proof of semantic preservation for a compiler back end
+\cite{krLeroy} has a specified starting representation. A review of
+the surrounding trusted components \cite{krMonniaux} asks how that
+representation was obtained. In the present setting, a narrow way
+to reduce the corresponding assumption is to save a mathematical
+witness produced by an external program and check its property
+against the original statement inside the kernel. A Boolean reply
+from the program would require an additional argument relating
+the reply to that property.
+
+The formal proofs of the odd order theorem \cite{krOdd} and of the
+Kepler conjecture \cite{krKepler} illustrate two other dimensions of
+scale. The first depends on a substantial reusable mathematical
+library. The second combines work in different proof assistants.
+Reusing definitions and distributing obligations across systems
+both require careful interfaces. For example, one assistant might
+derive a conditional lemma while a second computes a bound needed
+for its premise. Two successful exits leave the implication unfinished
+unless the quantity, normalization, range and direction of the bound
+at the interface agree.
+
+\subsection{A repeatable decision rule}
+
+For a future replication specify an input manifest and a finite list
+of required checks before launching any command. Include the
+challenge, candidate, toolchain, package revisions, axiom declarations
+and every target. Record the uncompressed input digests, effective
+checker versions, process status, resource limit, exit or signal,
+and hashes of both output streams. Capture the measurements outside
+the candidate process. A checker verdict belongs to the exact
+combination of these fields.
+
+For each required check admit three outcomes. A complete supported
+run establishing the requested property yields acceptance. An
+identified policy violation or a reproducible semantic rejection
+yields rejection of the submission at that check. A missing executable,
+unsupported export, exhausted memory allowance or incomplete log leaves
+the property unresolved. In particular a tool failure can block
+release without implying a false theorem. If a complete run rejects
+while another accepts, preserve both records and isolate the first
+differing declaration or policy clause. Check version and scope
+first. Agreement on all required checks is needed for release. No
+number of repeated accepts discharges an unresolved required check.
+This rule describes a replication protocol. The archived paired
+experiment supplies evidence for its documented subset alone.
+
+\subsection{External benchmarks and the choice of controls}
+
+Cross-system tasks such as miniF2F \cite{krMini} make the correspondence
+between problem statements in different languages important.
+PutnamBench \cite{krPutnam} poses a related question across
+formalizations of competition problems. In both settings a solved
+instance is indexed by a particular formal statement. A missing
+positivity assumption can make a problem false, while an inconsistent
+premise can make it immediate. The defect analysis of Ammanamanchi,
+Bhat and Biderman \cite{krFault} separates such cases from problems
+with the evaluation procedure. A global score can move in either
+direction when the defects are repaired.
+
+A different question arises when a machine also generates the statement.
+ProofBridge \cite{krPB} distinguishes type correctness from semantic
+correctness and uses equivalence feedback. A proof of equivalence is
+useful only with the reference and its hypotheses specified. In
+ordinary logic, if two closed sentences already have proofs in the
+background theory, their biconditional follows by ignoring each assumed
+direction and returning the other proof. That derivation alone says
+little about translation quality. The panels here remove background
+interpretations of their predicate letters. A proof must then work
+uniformly over all permitted structures, and a single interpretation
+with different truth values defeats the proposed match. This choice
+tests whether the logical form itself licenses the change while leaving
+the analytic interpretation to a separate argument.
+
+\section{Paired evidence from two exports}\label{sec:exports}
+\subsection{Sources, replay and record accounting}
+The three available copies of \texttt{Statements.lean} have the same byte digest. The mirror at \texttt{40e56bab} specifies Lean 4.33.1 and a Mathlib revision beginning \texttt{0df444a3}. The two short projects at \texttt{72fead10} use Lean 4.35.0 and Mathlib \texttt{56a00585}. The three \texttt{Main.lean} files differ. Their five theorem headers agree. This observation fixes a source comparison, leaving the source-to-export reconstruction a separate task. We count the editions as one release family.
+
+The earlier run on Linux x86-64 used an empty temporary working directory and home with a minimal process environment and no Lake project cache. Both inputs were checked again after replay. The host was shared. The public digest list \cite{mit} agrees with the two raw hashes recorded in the companion materials. We rechecked this correspondence and the saved outputs. The large raw streams and original checker executable are outside the present bundle. Table~\ref{tab:inventory} describes the earlier paired execution.
+
+\begin{table}[htbp]\centering\small
+\caption{Inventory of the challenge and compact solution. Numbered universes exclude zero. Names exclude the root. Times are historical wall times.}\label{tab:inventory}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity&Challenge&Compact\\\midrule
+Uncompressed bytes&354,827,875&5,172,274,528\\
+Names&331,390&1,356,766\\
+Universe records&2,457&13,274\\
+Expression records&6,182,041&93,313,601\\
+Definitions&10,343&36,489\\
+Inductive groups&986&2,419\\
+Opaque records&46&79\\
+Quotient records&4&4\\
+Theorem records&40,790&165,589\\
+Explicit axiom records&4&3\\\midrule
+Declaration records&52,173&204,583\\
+Direct uses of \texttt{sorryAx} among target proofs&5 of 5&0 of 5\\
+Parent exit code&0&0\\
+Elapsed seconds&135.658&5,606.163\\
+Maximum child resident set, KiB&621,536&7,255,552\\\bottomrule
+\end{tabular}
+\end{table}
+
+The counts satisfy two independent accounting identities. Subtracting the shared 52,172 declaration keys leaves one challenge-only record and 152,411 solution-only records. Removing the five changes in proof values from the shared count leaves 52,167 complete matches. The 52,172 header comparisons all agree. A group of inductives with associated constructors and recursors contributes one inventory item. Reading this count as the number of constants would therefore be a mistake.
+
+\paragraph{Two levels of comparison.}
+The sparse reader traversed 251 expression nodes per file for the ten target checks. It required unqualified expected names for the types of the five theorems with empty universe arguments, and reconstructed the values of their five proposition definitions. An independent streaming inventory used BLAKE2b-192 fingerprints with separate constructor tags. The large comparison assumes that the compared fingerprints do not collide. The smaller comparison instead checks tree equality directly. Neither algorithm expands arbitrary transitive definitions beyond its specified scope.
+
+The challenge's additional axiom is \texttt{sorryAx}. In the solution, the explicit axiom set is $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$. All five changed proof bodies have the intended names. An inventory flag for a direct occurrence propagates through the children of a proof term but does not follow an arbitrary named theorem into its body. The external per-target reports, with this separate dependency question in view, list just those three axioms for each target \cite{mit}. Attaching one target's report to another target by name alone would bypass the file identity check.
+
+\subsection{A mismatch that permits proof reuse}
+Compare two definitions \emph{inside} the compact export. The normalized bodies of \texttt{RiemannHypothesis} and \texttt{RiemannZetaZerosOnLine} have two differing subtrees. Both discrepancies concern the same pair of auxiliary names ending in \texttt{.\_proof\_1}. The two auxiliary declarations share expression nodes for type and value within this export. The complete value of the second theorem is a reference to \texttt{riemannHypothesis}. The accepted reuse tests convertibility in that environment. Replacing all constants with the same suffix throughout a project would generalize far beyond what was checked. This comparison was discovered during inspection and is excluded from the panels.
+
+\subsection{External replication and disagreement}
+The external archive reports successful paranoid Comparator runs of the compact project on two machines. Its checked stack includes nanoda, Lean's paranoid and default kernels, lean4lean, con-leche and con-ron \cite{mit}. Repetition of nanoda in the same command contributes one implementation. The readable project exceeded one machine's memory guard during lean4lean, while a larger machine completed it. Those two reports are compatible. An interrupted process cannot overrule a completed replay merely because a wrapper emitted a rejection message. Our saved default-kernel comparison remains a different experiment.
+
+There is a statistical as well as a logical reason for retaining tool identities. Independent implementations can fail on the same unusual input, as demonstrated in multiversion software experiments \cite{knight}. Even two successful independent kernels can share a mistranslated challenge. We therefore require a second route to the statement itself. Differential testing of compilers provides a useful comparison \cite{yang}. It singles out discrepancies for investigation, with a separate argument needed to decide which output is correct.
+
+\section{Experimental design and decision rules}
+A pair $(\phi,\psi)$ consists of two closed sentences over one nonempty domain. All predicates, including those with arithmetic names, are freely interpreted. Arity is between zero and three. The language excludes function symbols, object constants and equality. The two-element domain used below has externally named points $0,1$. Writing $C(y,x)$ iff $y=x$ defines an extension of a binary predicate in the metatheory. It does not add equality to the language.
+
+\subsection{Three tests of a pair}
+Let $V(\phi)$ denote the set of pairs of predicate names and arities. The signature rule predicts equivalence if $V(\phi)=V(\psi)$. The second rule traverses syntax left to right with the nearest binder at the head of a stack. Each occurrence of $x$ becomes the distance to its first binding on that stack. It matches on exact equality of the resulting syntax. This condition is sufficient for equivalence in the stated grammar. It fails to recognize many elementary equivalences.
+
+The certificate rule traverses interpretations over two points until the first separator. It submits the negation of the instantiated biconditional to Lean and stops even if validation fails. If it finds no separator it attempts the general biconditional over an arbitrary nonempty type. Only a completed proof with the prescribed dependencies and successful replay yields a decision. One must distinguish a witness proposed by a generator from a witness checked against the right interpretation. The difficulty of selecting a reliable correctness criterion in automated testing is commonly called the oracle problem \cite{barr}. Here both the generating program and the translation into a theorem are open to error.
+
+With $n$ elements write $b_n=\sum_R n^{\mathrm{arity}(R)}$ over the union vocabulary. Each truth table corresponds bijectively to one vector of $b_n$ bits ordered first by predicate and then by tuple. The number of interpretations is $2^{b_n}$. A nullary symbol contributes one bit. At $n=2$ a ternary symbol contributes eight. An alternative relational encoding can use a finite model finder such as Kodkod \cite{kodkod}. Our counts enumerate labelled interpretations including isomorphic copies, which a symmetry-reduced existence search would normally suppress. As in bounded model checking \cite{biere}, an unsuccessful search is informative only with a precise scope.
+
+\subsection{Development, locking and scoring}
+Two separate AI roles produced cases. The designers saw the grammar and target balance, with no access to predictions during construction. For H01, ten families each share a left template and contain two equivalents and two differences. Every pair has the same signature on both sides. The original compiled batch had an unavailable tactic and unclosed goals. Under its all-or-nothing contract all 40 cases were unresolved. The revised batch changed simplification and supplied the following rule for $x$ absent from $q$:
+\[
+       (\exists x,\ q\to p(x))\quad\longleftrightarrow\quad(q\to\exists x,\ p(x)).
+\]
+For the reverse direction split classically on $q$. When $q$ holds, use the returned witness. Otherwise choose any inhabitant, and eliminate the contradiction that would arise from an input proof of $q$. On an empty domain with $q$ false the right side could hold and the left side fail. The two saved proposal files are byte-identical. Changing the checker altered which proposals were certifiable.
+
+The H02 protocol fixed the revised rules and isolated each trial with a 60-second elaboration budget. Successful trials were combined for replay. Prediction hashes preceded scoring with the stored key. These precautions reduce adaptive selection, a concern made precise in work on reusable holdouts \cite{dwork}. They do not supply independent custody, a trusted timestamp, or a guarantee against information leakage of the kinds catalogued by Kapoor and Narayanan \cite{kapoor}. The H01 changes and C022 follow-up are reported separately to preserve the intended analysis \cite{munafo}.
+
+\begin{table}[htbp]\centering\small
+\caption{A decision is counted once. FM denotes acceptance of an inequivalent pair, FR rejection of an equivalent pair, and U an abstention.}\label{tab:score}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Panel&Rule&Correct&FM&FR&U&Total\\\midrule
+H01&Signature&20&20&0&0&40\\
+&Renaming&22&0&18&0&40\\
+&Initial batch&0&0&0&40&40\\
+&Revised batch&40&0&0&0&40\\\midrule
+H02&Signature&12&10&2&0&24\\
+&Renaming&12&0&12&0&24\\
+&Certificates&23&0&0&1&24\\\bottomrule
+\end{tabular}
+\end{table}
+
+Let $d$ be the number of decisions, $e$ their errors and $n$ the panel size. The coverage $d/n$ and conditional error $e/d$ answer different questions, a distinction central to rejection rules \cite{chow,selective}. For the initial H01 batch $e/d$ is undefined. On H02 it is $0/23$ for certificates with coverage $23/24$. In contrast both forced baselines have $12/24$ accuracy. One accepts ten of the twelve negatives and the other rejects every positive. The confusion counts clarify this divergence \cite{sokolova}. Because templates are shared, a paired test treating each accuracy difference as independent would not have a defensible sampling interpretation \cite{dietterich}. These are deliberately balanced experiments with specified estimands \cite{morris}, not estimates of how often Lean projects contain errors.
+
+
+\section{Where matching fails}
+\subsection{Development families}
+The ten H01 templates diagnose different ways in which a proof obligation can move. The entries in Appendix~\ref{ap:cases} identify the four variants in each family and give the exhaustive disagreement counts. We describe one mechanism per template so that a reviewer can reconstruct the test without inferring semantics from suggestive predicate names.
+
+\paragraph{Threshold and symmetry.}
+H002 permits $n$ to depend on $x$ on the left. On the right a common threshold must serve both $x$ values. Take both binary predicates to be the diagonal. Choosing $n=x$ succeeds, whereas for a proposed common $n$ we can take $m=n$ and $x\ne n$. H028 has the same obstruction with both points marked as zeros and the reflection relation diagonal. The failure is a quantifier dependency shared by two differently named families.
+
+\paragraph{Conditional existence and projection.}
+H032 sets the nullary premise to true, validity to $\{0\}$ and certification to $\{1\}$. Separate witnesses exist, and their intersection is empty. H008 separates a projected character from its purported lift. Take the projection relation $\{(0,0),(0,1)\}$, the lifted set $\{1\}$ and the base set $\{0,1\}$. An element having the required projection need not carry the lifted property. In H020, by contrast, reversing a biconditional at the same projected character is reversible without any hypothesis on projection.
+
+\paragraph{Transitivity and directed cuts.}
+The single edge $(0,1)$ in H022 gives no composable pair, so transitivity holds. Reusing an endpoint creates an obligation already at $(0,1,1)$. In H024 mark 0 as inside and retain the same edge. Exactly one direction crosses from inside to outside. In both cases an intuition derived from undirected graphs would silently supply an unstated law.
+
+\paragraph{Factor support and incidence.}
+In H026 a singleton belongs to both the region and the removed set and annihilation never holds. A disjunctive test can now reject because removal alone is true. H014 uses the pair $(0,1)$ as the only vanishing incidence, with 0 admissible and 1 alone critical. Criticality of the character coordinate and criticality of the point coordinate differ. The use of a single logical sort is deliberate. A typed formulation might exclude such a mutation before semantic testing.
+
+\paragraph{Closure and fibres.}
+In H007 let the member set be $\{0\}$ and the multiplication graph consist of $(0,1,1)$. A condition requiring both inputs inside the set never fires. The condition triggered by the first input fails. H010 projects both 0 and 1 to 0. The first subset contains 0 alone and the second contains 1 alone. Their images agree, yet at an individual preimage the two membership tests can disagree. Replacing a statement about an image by a pointwise statement strengthens it.
+
+\subsection{The six confirmation families}
+\paragraph{Local covers.}
+C011 contrasts $\forall x\,\exists y\,(N(x)\to C(y,x))$ and $\exists y\,\forall x\,(N(x)\to C(y,x))$. A separator on two points requires that both points satisfy $N$ and that their sets of possible servers be nonempty and disjoint. There are exactly two such ordered pairs, the two permutations of the singleton sets. This derives $2/64$ directly. In C009, if both the need set and the plot set are empty, only the formula that moves the plot condition inside the implication is true. C012 distributes a disjunction under the same existential and C014 denies an uncovered need. Both are equivalences.
+
+\paragraph{Logical denials.}
+C005 asks whether negating agreement of two universal truths is equivalent to pointwise disagreement. The predicates $\{0\}$ and $\{1\}$ disagree everywhere although both universal truths are false. In C006 the extra tag partitions the domain into two complementary pieces on each of which the same forbidden conjunction is tested. This is one of the two signature false rejections. C013 expresses a pointwise partition by cases. C018 adds an exemption that can erase the unique offending witness.
+
+\paragraph{Minimal descent.}
+For C010 take eligible set $\{0\}$ and relation $\{(1,0)\}$. Point 0 has no eligible predecessor and does have a predecessor. C019 may use a cycle because the grammar assumes no well-foundedness. In C002 the demand for a minimal eligible point is independent of the outer eligible witness. C015 rewrites the alternative of reaching the goal or having an eligible predecessor as an implication from the absence of such a predecessor.
+
+\paragraph{Observational uniqueness.}
+C003 makes existence explicit and compares all profiles to one chosen element. In C023 a single positive reading implies the same reading for all chosen elements, giving both directions of pairwise comparison. C016 replaces agreement with a one-way implication from a representative. A representative with no positive readings succeeds even if another element has one. C022 tests the position in which variation is observed.
+
+\paragraph{Parity twists.}
+C004 is the identity $(a+b)=(c+d)$ iff $(a+c)=(b+d)$ over $\mathbb F_2$. C017 is a three-bit evenness condition. Existence cannot generally be distributed over exclusive-or. C007 takes both points live, one on, the other flipped. The two existential predicates have different witnesses. C020 uses only the edge $(0,1)$, with the on bit at 0 and no flipped bit. A guard fails at the source although the endpoint test detects the change.
+
+\paragraph{Short returns.}
+A prohibition on opposite edges already forbids a self-loop. This makes the extra start restriction in C001 redundant and defeats a vocabulary test. C021 rotates a cyclic walk of length three. The vertices need not be distinct. C008 changes which endpoints must be starts. In C024 the two opposite edges without loops give a two-step return and no three-step return. On two labelled points this is the unique separating graph. A loop supplies both lengths, while without a loop a third step cannot close.
+
+\subsection{Counting the C022 witnesses before consulting a tactic}
+Write $D=\{0,1\}$ and let $U$ denote the chosen subset. Condition $A$ asks that for $x,y\in U$ and all $z,w$, $R(x,z,w)=R(y,z,w)$ as truth values. Condition $B$ interchanges the first two slots. For $|U|\le1$ both hold for all $2^8$ ternary tables. For $U=D$, independence of the first slot leaves one freely chosen bit per $(z,w)$ and gives $2^4$ tables. Independence of the second slot gives another $2^4$. Independence of both leaves only the last coordinate, hence $2^2$ possibilities. The symmetric difference has size
+\[
+     16+16-2\cdot 4=24
+\]
+out of $4\cdot 256=1,024$ labelled interpretations. Exactly twelve work in each direction. This also illustrates the danger of sampling a few truth tables. In 30 uniform draws with replacement the probability of missing every separator would be $(125/128)^{30}$, nearly one half. The actual search was exhaustive up to its first witness.
+
+One witness is $U=D$ and $R=\{(0,0,0),(0,1,0)\}$. Condition $B$ is true and $A$ false. The original H02 term required an instance of \texttt{Decidable} for the instantiated negative biconditional. The recorded elaborator could not synthesize it. Expanding the Boolean quantifiers and simplifying supplied a later proof of the same theorem. The locked H02 score retains the historical abstention. Counting this failure as a false equivalence would confound proof production with a claim the system never made.
+
+\subsection{Rechecking the translation}
+Our independent interpreter replaces variable names with binder positions and evaluates the two trees recursively for each labelled predicate table. It finds four H01 and three H02 negative pairs separable on singletons. The other sixteen and nine negatives respectively require two elements. These are minimality statements because the domains must be nonempty. A singleton separator can always be lifted along a surjection from a two-point structure by pulling back each relation. Induction on the formula verifies this assertion, including quantifier steps by surjectivity. The absence of object equality is essential.
+
+The archived parser test suite includes 16 mutations. These tests exercise a translation boundary in the spirit of mutation testing \cite{demillo,jia}. The changes to syntax are a quantifier, scope, a free variable, arity, domain assumption and connective. Finite substitutions test domain, tuple, argument order, negation, empty extension and nullary truth. The final four tests change label or truth record, duplicate an ID, or suppress a declaration. The recorded run rejected all sixteen. Each rejection is evidence about one fault mode, never a completeness proof for the parser.
+
+For future generated cases a property-based generator \cite{quick} can first generate well-scoped formulas with an arity map and a binder stack. Consistent renaming must preserve truth under a fixed interpretation. A permutation of domain elements must preserve truth if all extensions are transported. These are metamorphic relations \cite{metamorphic}, for which no new oracle for full equivalence is needed. A symbolic execution tool such as KLEE \cite{klee} could explore a low-level reader's input validation paths, but the coverage of such paths would measure program behavior. The mathematical check remains semantic preservation of the translated expression.
+
+
+\section{How large must a countermodel be?}\label{sec:lg-bound}
+
+\subsection{The scope of the question}
+
+A failed search on two elements has at least three possible explanations. The sentences
+may be equivalent. They may first differ on a larger finite domain. They may also
+agree on every finite domain and differ on an infinite one. A proof that the search
+was exhaustive must rule out the last two explanations for the language in use.
+For this purpose we isolate a fragment in which the controlling parameter can be
+read directly from the pair of sentences.
+
+Let the joint vocabulary consist of $m$ distinct unary predicates
+$P_0,\ldots,P_{m-1}$. The word \emph{joint} matters. If one sentence uses only
+$P$ and another uses only $Q$, taking the maximum of the two vocabulary sizes
+would identify two independently interpreted symbols. We permit falsity, Boolean
+connectives and first-order quantification over a single nonempty domain. Variables
+are the only terms. There is no equality symbol, even inside a guarded subformula.
+We interpret truth classically. At this stage we place no bound on the number of
+variables, their reuse or quantifier alternation.
+
+The decision problem for monadic predicates goes back to L\"owenheim and
+Behmann~\cite{lgLow,lgBeh}. Its solvability survives some extensions of this
+vocabulary, including the addition of identity, as explained by Boolos, Burgess
+and Jeffrey~\cite{lgBBJ}. The upper bound used below is more sensitive to changes
+of language. We follow the distinction between a decision class and a particular
+model construction in B\"orger, Gr\"adel and Gurevich~\cite{lgBGG}. Our starting
+point is the unary-type argument in Harrison~\cite[\S5.5, Theorem~5.3, p.~324]{lgHarrison}. We give
+both directions of the bound to identify exactly which negative search results
+could be promoted to equivalence certificates.
+
+\subsection{An assignment-level transfer lemma}
+
+Write $W_m=\{0,1\}^{\{0,\ldots,m-1\}}$. In a structure $M$ with domain $D$,
+let $t_M(x)_i$ be $1$ if $M\models P_i(x)$ and $0$ otherwise. The
+\emph{support} $S_M=t_M[D]$ is the set of realized words. On a nonempty
+$S\subseteq W_m$ write $B_S$ for the structure with underlying set $S$ and
+$P_i^{B_S}(w)$ true precisely when $w_i=1$. In particular, $B_{S_M}$
+retains all truth patterns that occur in $M$. Replacing $S_M$ by the entire
+cube at this step would introduce new witnesses. For example, if $P_0$ is
+everywhere false in $M$, the full cube would turn $\exists x\,P_0(x)$ into
+a true sentence.
+
+\begin{lemma}[Projection under assignments]\label{lem:lg-proj}
+For every formula $\varphi$, including formulas with free variables, and every
+assignment $\rho$ into $D$,
+\[
+ M,\rho\models\varphi
+ \quad\Longleftrightarrow\quad
+ B_{S_M},t_M\circ\rho\models\varphi .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $t=t_M$, $B=B_{S_M}$ and $\sigma=t\circ\rho$. For each variable $v$
+and $a\in D$, the assignment update satisfies
+\begin{equation}\label{eq:lg-update}
+ t\circ(\rho[v\mapsto a])=\sigma[v\mapsto t(a)] .
+\end{equation}
+Indeed both sides return $t(a)$ at $v$ and $t(\rho(u))$ at every other
+variable $u$. This identity permits repeated binding of the same variable.
+
+Induct on $\varphi$ with $\rho$ arbitrary. Falsity has the same interpretation
+on both domains. For $P_i(v)$ the right-hand assertion says exactly that the
+$i$th bit of $t(\rho(v))$ is $1$. For each Boolean connective the induction
+hypotheses give matching inputs to its truth function. In particular negation
+requires that the induction hypothesis work in both directions.
+
+Suppose $M,\rho\models\exists v\,\psi$ and choose a witness $a$. Apply the
+induction hypothesis to $\rho[v\mapsto a]$ and use~\eqref{eq:lg-update}. The
+word $t(a)$ witnesses the existential formula in $B$. Conversely, if $w$ is
+a witness in $B$, membership in $S_M$ supplies $a$ with $t(a)=w$. Substitute
+that equality in~\eqref{eq:lg-update} and apply the induction hypothesis from
+right to left.
+
+For a universal assertion in $M$, start with any $w\in S_M$ and choose a
+preimage $a$. Specialize the assertion at $a$. Transfer the body and rewrite
+the assignment to obtain the required instance at $w$. Conversely, given the
+universal assertion in $B$ and any $a\in D$, specialize at $t(a)$ and transfer
+back. These four quantifier implications use surjectivity exactly twice.
+\end{proof}
+
+The proof uses more than preservation of positive atoms by a map. It uses
+reflection of each atom as well as preservation. For example, a map from a
+one-point structure with $P$ false to a one-point structure with $P$ true
+preserves positive $P$-instances vacuously and fails on $\neg P$. The role of
+the syntactic fragment in preservation theorems is developed by
+Dellunde~\cite{lgDell}. Here both directions follow directly from the bits.
+The graph of $t$ also illustrates the relations respecting atomic truth studied
+in the theory of elementary equivalence without equality~\cite{lgCDJ}.
+
+\subsection{A sharp bound and its quantifiers}
+
+\begin{proposition}[Sharp uniform separation bound]\label{prop:lg-sharp}
+If two sentences in the stated vocabulary differ on any nonempty domain, they
+differ on one of size at most $2^m$. For each $m\geq 0$ there are two sentences
+whose least separating domain has size exactly $2^m$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:lg-proj} to both sentences in a single separating
+structure. Their truth values persist on $S_M$. This set is nonempty and
+injects into $W_m$. For the count, $W_0$ contains the unique empty function.
+Splitting a word according to its first bit identifies $W_{m+1}$ with two
+disjoint copies of $W_m$. Thus $|W_m|=2^m$.
+
+For the reverse inequality let
+\[
+ \delta_w(x)=\bigwedge_{i<m} L_{i,w_i}(x),\qquad
+ L_{i,1}(x)=P_i(x),\qquad L_{i,0}(x)=\neg P_i(x),
+ \qquad C_m=\bigwedge_{w\in W_m}\exists x\,\delta_w(x).
+\]
+Take the pair $(C_m,\bot)$. Any separating structure must satisfy $C_m$.
+Two different words disagree at some index $i$, so a common witness would
+have to satisfy $P_i$ and $\neg P_i$. The sets of witnesses for distinct
+words are disjoint and nonempty. Selecting one from each yields an injection
+$W_m\to D$. On $B_{W_m}$ the word $w$ witnesses its own conjunct. For $m=0$
+the inner conjunction is true while the outer one has a single conjunct.
+Consequently $C_0$ says that the domain is inhabited, as required.
+\end{proof}
+
+This is a worst-case guarantee for a fixed vocabulary size. It says nothing
+about the typical size of a separator. In fact for every integer $k$ with
+$1\leq k\leq 2^m$ one can choose any $k$ words and retain just their conjuncts
+in $C_m$. The proof above forces at least $k$ elements. The structure on the
+chosen words attains that lower bound. All these formulas have quantifier rank
+one. In this fragment even a shallow formula may require many elements because
+different existential clauses can demand incompatible values of the same
+predicates. The construction explicitly writes $m2^m$ literal occurrences for
+the largest example. It establishes no exponential lower bound in the length
+of that written formula.
+
+\subsection{A normal form and the price of testing only pairs of points}
+
+For a word $w$ let $E_w$ abbreviate $\exists x\,\delta_w(x)$. For any nonempty
+support $S$ put
+\[
+ \Theta_S=\bigwedge_{w\in S} E_w\ \land\
+           \bigwedge_{w\in W_m\setminus S}\neg E_w .
+\]
+A model of $\Theta_S$ has support exactly $S$. Conversely all models of
+support $S$ satisfy it. It follows that $\varphi$ is equivalent on nonempty
+domains to
+\[
+ \bigvee_{\substack{\varnothing\ne S\subseteq W_m\\B_S\models\varphi}}
+ \Theta_S .
+\]
+An empty disjunction means falsity. The observation gives a direct test for
+elementary equivalence in this vocabulary. Equal supports suffice by projection,
+and if supports differ a single $E_w$ detects the difference. This also explains
+why a normal form recording cardinalities becomes necessary for richer monadic
+languages. Carreiro and coauthors~\cite{lgCarr} examine conditions involving
+equality and an infinity quantifier. An assertion that infinitely many points
+satisfy $P$ distinguishes a singleton support realized once from the same support
+realized infinitely often.
+
+A domain of size $d$ can realize precisely the nonempty supports of size at
+most $d$. To see the converse, assign one point to each selected word and
+give any leftover points one already assigned word. The number of supports
+represented is therefore
+\[
+ H_m(d)=\sum_{k=1}^{\min(d,2^m)}\binom{2^m}{k}.
+\]
+For $d=2$ this is $2^m+\binom{2^m}{2}$. Ordered predicate tables on two
+labelled elements have $(2^m)^2$ possibilities. Each singleton support occurs
+once and each two-word support occurs twice. The difference between the two
+counts is a multiplicity of presentations, with no effect on truth for a closed
+sentence in the stated fragment.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+$m$ & Words & Supports & $H_m(2)$ & Separating supports & Least size\\
+\hline
+0 & 1 & 1 & 1 & 1 & 1\\
+1 & 2 & 3 & 3 & 1 & 2\\
+2 & 4 & 15 & 10 & 1 & 4\\
+3 & 8 & 255 & 36 & 1 & 8\\
+4 & 16 & 65,535 & 136 & 1 & 16\\
+\hline
+\end{tabular}
+\end{center}
+
+The final two columns concern $(C_m,\bot)$. In a separate finite check,
+\texttt{logic\_check.py} iterated over supports in increasing size and for
+each demand $w$ searched the support for an element satisfying all its signed
+literals. It counted successful supports before comparing the count and least
+size to the theorem. The numerical record is \texttt{logic\_check.json}.
+The cases $m=2,3$ reproduce the two controls added after H02. The remaining
+three rows are checks of the same construction in this revision. These five
+controls neither enlarge H02 nor test the Lean elaborator. The distinction
+between evaluating a specific structure and proving a uniform statement over
+structures is basic in finite model theory~\cite{lgEF}.
+
+\section{Back-and-forth tests and extensions of the vocabulary}\label{sec:lg-games}
+
+\subsection{What a downward size argument supplies}
+
+The usual downward L\"owenheim--Skolem argument, in the setting of
+Hodges~\cite{lgHod} and Marker~\cite{lgMark}, closes a prescribed subset $A$
+of a structure under witnesses for existential formulas with parameters. At
+each finite stage there are at most
+$\kappa=\max(\aleph_0,|\mathcal L|,|A|)$ requirements when the current set
+has size at most $\kappa$. One chooses a witness for each realized requirement
+and takes the union of the stages. Every finite tuple in the union appears
+at a finite stage. The witness criterion for elementary substructures gives
+an elementary substructure of size at most $\kappa$. In a countable language
+with finitely many prescribed elements this yields a countable bound, possibly
+infinite. It gives no finite stopping point for model search.
+
+In the present vocabulary there is a more economical construction. Fix one
+representative $x_w$ for each realized word and form the induced structure on
+$D'=\{x_w:w\in S_M\}$. The inclusion into $D$ preserves truth of every
+equality-free unary formula on assignments from $D'$. Indeed, projecting the
+two structures yields the same support and sends each such assignment to the
+same word assignment. Apply Lemma~\ref{lem:lg-proj} twice. If designated
+parameters must remain literally present, add them to $D'$ and repeat the
+argument. This gives a bound of $|A|+2^m$ on a substructure containing $A$.
+For separation alone the projection may identify parameters and the smaller
+bound suffices. This use of a map with nontrivial fibres is consistent with the
+weak isomorphism perspective in the identity-free setting~\cite{lgBad}.
+
+\subsection{Two versions of the game}
+
+Fra\"iss\'e's comparison of relational structures~\cite{lgFra} and
+Ehrenfeucht's game formulation~\cite{lgEhr} distinguish what a bounded number
+of quantifiers can observe. In the standard game a position of length $j$
+consists of two tuples $(a_1,\ldots,a_j)$ and $(b_1,\ldots,b_j)$. At each
+round Spoiler chooses a point on either side and Duplicator replies on the
+other. The ordinary winning condition for Duplicator requires a partial
+isomorphism, including agreement of all equalities between chosen coordinates.
+See Libkin~\cite[Ch.~3]{lgLib} for the standard game.
+
+For the language of Lemma~\ref{lem:lg-proj} we retain only agreement on the
+available atomic predicates. A position is good exactly when
+$t_M(a_i)=t_N(b_i)$ for every coordinate $i$. With equal supports, Duplicator
+can answer every move by any point of the same word. No distinctness test
+applies. With unequal supports, Spoiler wins in one move by choosing a point
+with a missing word. In the latter case the characteristic formula $E_w$ is a
+syntactic witness to the failure. Thus the game recovers both directions of
+the support criterion. Requiring partial isomorphism here would instead let
+Spoiler distinguish a single point from two indistinguishable copies in two
+moves, despite their agreement on every sentence in the object language.
+
+\begin{proposition}[Counting with equality]\label{prop:lg-count}
+In the unary relational language with equality and without constants, two
+structures agree on all sentences of quantifier rank at most $q\geq1$ if and
+only if, for each $w\in W_m$, their numbers of points of word $w$ agree after
+truncation at $q$.
+\end{proposition}
+\begin{proof}
+Let $n_M(w)$ be the cardinality of the fibre over $w$, allowing infinite
+values. Suppose first that $\min(q,n_M(w))=\min(q,n_N(w))$ for each $w$.
+Play the ordinary game for $q$ rounds. A repeated point must be paired with its
+previous partner. For a new point of word $w$, if the fibre has size below $q$,
+both fibres have equal size and the same number of used points. Otherwise at
+most $q-1$ points of the opposite fibre have been used. Either way a fresh
+partner exists. The position is a partial isomorphism at every round.
+Induction on the remaining quantifier rank transfers truth, with a move for
+each existential witness and a move on the opposite side for the converse.
+Boolean combinations use the same position.
+
+If the truncated counts differ, suppose the smaller is $k<q$. The sentence
+\[
+ \exists x_1\cdots\exists x_{k+1}\left(
+   \bigwedge_{i=1}^{k+1}\delta_w(x_i)
+   \land \bigwedge_{1\le i<j\le k+1} x_i\ne x_j\right)
+\]
+has rank $k+1\leq q$ and distinguishes the structures.
+\end{proof}
+
+Retaining up to $q$ representatives per word consequently suffices for
+sentences of rank at most $q$ in this extended language. The bound $q2^m$
+is attained by conjoining the demands for $q$ distinct points separately for
+each word. With $m=0$ and unbounded $q$ this already rules out any uniform
+finite bound in terms of $m$ alone. The equality extension is an argument in
+the text. The Lean development described below uses the equality-free syntax.
+
+\subsection{An exact Boolean reduction for the original fragment}
+
+Instead of enumerating every support one may encode membership of $w$ by
+a Boolean variable $z_w$. For a partial assignment $\eta$ of words to the
+free variables of $\varphi$, define $T_\eta(P_i(v))=\eta(v)_i$ and
+$T_\eta(\bot)=0$. Commute $T_\eta$ with the Boolean connectives. At a
+binder put
+\begin{align*}
+ T_\eta(\exists v\,\psi)
+   &=\bigvee_{w\in W_m}
+     \left(z_w\land T_{\eta[v\mapsto w]}(\psi)\right),\\
+ T_\eta(\forall v\,\psi)
+   &=\bigwedge_{w\in W_m}
+     \left(\neg z_w\lor T_{\eta[v\mapsto w]}(\psi)\right).
+\end{align*}
+The assignment need only be defined on the currently free variables. The
+induction invariant is that its relevant values lie in
+$S_z=\{w:z_w=1\}$. In the existential case only an active word can make
+a disjunct true. In the universal case inactive words impose no condition.
+For active words the recursive call respects the invariant. The atomic and
+Boolean cases then complete the induction proving that $T_\eta$ evaluates
+$\varphi$ in $B_{S_z}$ under $\eta$ whenever $S_z$ is nonempty.
+
+For closed $\varphi,\psi$ the single Boolean test is satisfiability of
+\[
+ \left(\bigvee_{w\in W_m}z_w\right)\land
+ \neg\left(T_{\varnothing}(\varphi)
+              \leftrightarrow T_{\varnothing}(\psi)\right).
+\]
+The first conjunct prevents an empty support from manufacturing a counterexample
+to a law that requires an inhabitant. For instance $\exists v\,\neg\bot$ and
+$\neg\bot$ agree on every admissible domain. On an empty support their translations
+are $0$ and $1$ respectively. The guard is therefore part of the specification.
+
+Take $m=2$ and the sentences $\exists x(P_0(x)\land P_1(x))$ and
+$(\exists x\,P_0(x))\land(\exists x\,P_1(x))$. Their translations simplify
+to $z_{11}$ and $(z_{10}\lor z_{11})\land(z_{01}\lor z_{11})$. Disagreement
+requires $z_{11}=0$ and $z_{10}=z_{01}=1$, leaving $z_{00}$ free. The least
+separator has two points. This pair and $(C_2,\bot)$ live in the same
+vocabulary, yet the latter requires four points. The source of the difference
+is visible in which words the formulas force to coexist.
+
+The direct expansion can produce $2^{mq}$ branches along a path with $q$
+quantifiers before any sharing or simplification. Lewis~\cite{lgLew} studies
+complexity bounds in terms of formula encodings. The branch count here pertains
+only to this translation. A reduced ordered decision diagram in the sense of
+Bryant~\cite{lgBry} can share identical residual Boolean functions when many
+branches agree. Finite-model encodings that introduce a bounded domain for
+each sort, as in Reger, Suda and Voronkov~\cite{lgReg}, solve a different
+representation problem. Here the semantic theorem has already reduced the
+domain to a subset of a fixed set of words.
+
+For a positive satisfiability result a verifier can discard the intermediate
+Boolean encoding and evaluate the two original sentences directly on $B_{S_z}$.
+For a negative result it must also justify the translation and the coverage
+of the search. A verified checker for propositional unsatisfiability certificates
+such as Lammich's~\cite{lgLam} addresses the final propositional obligation.
+If auxiliary variables are introduced to convert to clause form, preservation
+of satisfiability through that conversion remains an additional obligation.
+This reduction is a possible independent test for eligible sentences. The
+reported H01 and H02 decisions used the procedure described in the panel
+experiment.
+
+\subsection{Where projection fails}
+
+A nullary predicate can be retained as a global truth value throughout
+projection. In a Boolean search one must vary that value, or quantify over it,
+along with the support. A binary atom already defeats the unary argument.
+On $\{a,b\}$ give both elements the same unary word and let $R(a,b)$ hold
+with all other entries false. Then $\exists x\,\exists y\,R(x,y)$ is true and
+$\exists x\,R(x,x)$ is false. On the singleton projection these two sentences
+always agree. There is no choice of a binary table on the quotient that
+preserves both truth values.
+
+A different restriction, two variable names in a relational language, permits
+binary atoms and has its own finite-model theorem due to Mortimer~\cite{lgMor}.
+Gr\"adel, Kolaitis and Vardi~\cite{lgGKV} obtained a singly exponential size
+bound in terms of formula length. That theorem uses a syntactic hypothesis
+different from a limit of two on domain size. In particular the number of
+variable names does not prescribe the size of the domain to test.
+
+To see how exhaustive finite search can miss a separator altogether, take the
+conjunction of $\forall x\,\neg R(x,x)$, transitivity of $R$, and
+$\forall x\,\exists y\,R(x,y)$. A finite nonempty model would admit a chain
+longer than its size, forcing a repeated point and hence a loop by transitivity.
+The usual strict order on the natural numbers satisfies all three clauses.
+The conjunction therefore agrees with falsity on all finite domains but differs
+on an infinite domain. The broader undecidability boundary for finite
+satisfiability and its constructive formalization are discussed by Kirst and
+Larchey-Wendling~\cite{lgKirst}. In this audit the explicit order example is
+enough to invalidate a general inference from exhaustion of finite searches.
+
+\section{Reading the proof in \texttt{Monadic.lean}}\label{sec:lg-lean}
+
+\subsection{Syntax, interpretation and assignment update}
+
+We describe the source with SHA-256 prefix \texttt{0db1d1638ef67615}.
+Line numbers refer to that file. The development uses Lean's \texttt{Init}
+library and begins with \texttt{prelude}. In lines 10--22, \texttt{Word m}
+is a function from \texttt{Fin m} to \texttt{Bool}. A predicate index in
+\texttt{Form m} has type \texttt{Fin m}, whereas a variable identifier has
+type \texttt{Nat}. Thus a malformed predicate index cannot be constructed
+at the stated type. An unbound variable can still occur. The theorem handles
+it by quantifying over assignments.
+
+Lines 25--37 define \texttt{put} and \texttt{Sat}. The first compares variable
+identifiers, an equality in the metalanguage. The second interprets atoms as
+$M(\rho(v),i)$ and updates $\rho$ at each binder. The syntax tree contains a
+named variable identifier at a quantifier. This is a separate representation
+from the bound-variable indices used in Lean kernel expressions. For instance,
+a nested binder on identifier $0$ shadows the previous value at $0$ during
+the recursive call. Its sibling subformula still receives the original
+assignment because the update constructs a new function.
+
+\subsection{From propositions to words and back}
+
+In lines 39--44, \texttt{code} uses \texttt{Classical.propDecidable} to decide
+each proposition $M(x,i)$. It is marked \texttt{noncomputable}. The lemma
+\texttt{code\_true} relates a Boolean outcome to the original proposition. This
+step allows arbitrary predicate interpretations, without claiming an algorithm
+for evaluating arbitrary propositions. The enumerator used for finite examples
+starts with explicit bits and has no need for that choice of decision instance.
+
+The subtype \texttt{Realized M} in line 46 packages a word together with
+a proposition asserting existence of a preimage. The map \texttt{project}
+packages the input itself as a witness. The interpretation \texttt{bits}
+reads only the word. In \texttt{project\_onto}, extracting a witness yields
+an equality of words, and \texttt{Subtype.ext} turns it into an equality of
+subtype elements. No equality test on elements of $D$ enters the object
+formula. In lines 59--65, \texttt{project\_put} uses function extensionality
+followed by the two cases of equality between variable identifiers. This is
+the formal counterpart of~\eqref{eq:lg-update}.
+
+The critical phrase in line 69 is \texttt{induction p generalizing}
+followed by the assignment variable. Fixing the assignment before induction
+would leave the quantifier branches with a hypothesis about the wrong
+assignment. The propositional branches use congruence lemmas for equivalence.
+The universal forward branch and existential reverse branch invoke
+\texttt{project\_onto}. Each uses \texttt{project\_put} before substituting the
+chosen preimage equality. The other two branches can project an element
+already in hand. This order is important because rewriting by the preimage
+equality requires an explicit occurrence of the projected element.
+
+In lines 104--112, \texttt{separation} takes a failed biconditional under
+one assignment. It returns a type $E$, evidence of \texttt{Nonempty E},
+a map into the word type, an assignment and a conjunction recording injectivity
+and disagreement. The term supplied for inhabitation is the projection of
+$\rho(0)$. If an equivalence held after projection, transitivity with the two
+instances of \texttt{preservation}, the second reversed, would contradict the
+hypothesis. This proof applies to open formulas as well as sentences. A complete
+search for open formulas must vary the assignment of the free variables.
+
+\subsection{Constructing an object-language lower bound}
+
+One cannot use a quantifier over words as part of the syntax of
+$\texttt{Form}\ m$. Lines 115--167 therefore implement two finite conjunctions
+by recursion. The zero case of \texttt{eachIndex} returns the negation of
+falsity, since there are no indices. The zero case of \texttt{eachWord}
+returns its argument applied to the unique empty word, since there is one
+such word. Swapping these two conventions would break $m=0$.
+The successor case for indices splits off index zero. The successor case
+for words prefixes first a false and then a true bit to the shorter words.
+The identity \texttt{push\_split} reconstructs a word from its head and tail.
+The two satisfaction lemmas turn these recursively built conjunctions into
+universal assertions in Lean.
+
+The definition \texttt{lit} in line 169 uses variable zero for both signs
+of a literal. Its satisfaction lemma treats a false bit by considering both
+possible values of the encoded bit. In \texttt{cover}, each word receives
+its own binder for variable zero. Moving that binder outside the conjunction
+over words would demand one element realizing every word. For $m>0$ that
+modified sentence is inconsistent. The proof of \texttt{coverage} instead
+retains the order $\forall w\,\exists x$ and uses function extensionality
+to assemble the coordinate equalities into equality of words.
+
+Finally \texttt{full\_separates} chooses $w$ itself to realize the demand
+for $w$. Its local Boolean lemma reduces equality of two bits to agreement
+about whether each equals true. The proof of \texttt{sharpness} first derives
+satisfaction of the cover by classical contradiction. It then selects
+$f(w)$ by \texttt{Classical.choose}. Since the code of $f(w)$ equals $w$,
+an equality $f(u)=f(v)$ implies $u=v$ by applying the coding function.
+The displayed cardinal bound in Proposition~\ref{prop:lg-sharp} uses ordinary
+finite counting after these injection results. The source proves neither
+the numerical count as a separate Lean theorem nor correctness of a parser
+or of the Boolean search translation.
+
+\subsection{Evidence for the five exported declarations}
+
+The eight entries in the monadic directory's local digest manifest were checked
+against the available files. The archived \texttt{build.log} reports precisely
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for each
+of \texttt{preservation}, \texttt{separation}, \texttt{coverage},
+\texttt{full\_separates} and \texttt{sharpness}. This dependence matters
+when comparing a policy allowing standard classical axioms with one requiring
+an empty list. Under the latter policy all five declarations would require
+a different argument or a revision of the policy.
+
+The recorded export has 18,000 lines and SHA-256 prefix \texttt{70e4f6bd1bc1bc8c}.
+The record gives a zero exit code for the default kernel replay. The empty export log records the standard error stream.
+The driver directed the exported data to a different file. A local manifest
+check establishes consistency of the stored files. A fresh run would require
+regenerating the export, checking its digest and recording the new kernel
+output. The finite checks above establish their own counts independently of
+that archived transcript.
+
+\section{Methods for replaying the evidence}
+\subsection{The R04 portability experiment on Lean 4.20.0}
+The R04 experiment kept the two source digests fixed and attempted to elaborate each file in Lean 4.20.0. This release predates the 4.35.0 export checker used in the original experiment. The test used Lean sources as inputs and did not submit 4.35.0 exports to the earlier executable.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Historical R04 source checks on Lean 4.20.0. The failed input is preserved alongside the detached compatibility patch.}\label{tab:version}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Source&Build&Dependency inspection\\\midrule
+StripBridge, unchanged&Pass&Five reports agree with the archived empty lists.\\
+Monadic, unchanged&Fail&Four source errors. Recovery terms introduce \texttt{sorryAx} into two reports.\\
+Monadic, adapted&Pass&Five reports agree byte for byte with the archived classical lists.\\\bottomrule
+\end{tabularx}
+\end{table}
+The unmodified unary module uses \texttt{Subtype.ext} twice, and names the true and false reductions of an if-expression \texttt{ite\_eq\_left} and \texttt{ite\_eq\_right}. In a separate working copy we substituted \texttt{Subtype.eq}, \texttt{if\_pos} and \texttt{if\_neg} respectively. The modified scripts elaborated under 4.20.0. A local driver replayed the five theorems of each successful module against the installed imports and checked the resulting kernel environment. The driver used the same kernel. An exploratory R04 full-environment attempt encountered an unknown private Init name. A separate front-end post-check could not locate a constructor. The scope of this R04 test was local declaration replay against installed imports.
+
+The failed 4.20.0 run records recovery dependencies in \texttt{preservation} and \texttt{separation}. An observer who inspected only the last three dependency reports might inadvertently accept this failed build. The failure is retained as an adverse control. The adjusted version shows that the intended argument can be expressed in the earlier API. Agreement of printed axiom names is weaker than identity of elaborated proof terms.
+
+\subsection{Receipt fields and order of operations}
+We index each observation by the tuple (role, revision, input digest, command, environment, output digest, termination, interpretation). For a target comparison we also retain the declaration name, universe arguments, type, normalized tree, body where applicable and a dependency report. For a finite case we require a case ID unique within its panel, arities, key label, proposed label, first separating table if any, decision, and status of any later repair. The compressed and expanded export hashes occupy different fields.
+
+The original run verified the detached source digest, then the six files under the outer manifest and 183 under the experiment manifest. The companion script for the archived experiment checks both design pins, predictions, stage results and translation tests. Our second reader derives the syntax baselines, counts all interpretations and checks agreement with the stored cases. The two derived tables in the package carry all 64 IDs. A byte change to the question set invalidates its pairing with stored predictions. A change to the test procedure creates a new run even if its predictions are identical.
+
+For the original toolchain, start with a fresh extraction of the archived candidate and read its \texttt{REPRODUCE.md}. In a new directory download the four public inputs using the hash-checking retrieval script. The two uncompressed inputs are fixed by the following values, in challenge, compact order.
+{\small\begin{verbatim}
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694
+ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b
+\end{verbatim}}
+The earlier pin on the checker executable is separate. Work from the root of the candidate, with write access only to a temporary work area where possible. A minimal ordered sequence is
+{\small\begin{verbatim}
+sha256sum -c SHA256SUMS
+python3 -IB code/quick_check.py
+r=$(mktemp -d)
+python3 -I code/fetch_inputs.py "$r/inputs"
+d="$r/inputs"
+l="$d/lean-4.35.0-linux"
+python3 -I code/kernel.py "$l" "$d/compact-solution.ndjson" "$r/s"
+python3 -I code/challenge_control.py "$l" "$d/challenge.ndjson" "$r/c"
+cp -R exportaudit "$r/compare"
+(cd "$r/compare" && python3 -I exact.py "$d" && sh run.sh "$d")
+python3 -I bridge/replay.py "$l" "$r/bridge"
+python3 -I bridge/export_replay.py "$l" "$r/closure"
+python3 -I monadic/replay.py "$l" "$r/unary"
+\end{verbatim}}
+The retrieval stage requires public network access and substantial disk space. The read-only audit of delivered logs omits that step. For a genuinely new confirmation run, use the fixed protocol to generate all predictions before scoring. An analyst who has read these appendices can reproduce an earlier score, but cannot create a new blind panel from these same questions.
+
+\begin{table}[htbp]\centering\small
+\caption{Historical evidence available at R04. The status of each operation is specific to that revision.}\label{tab:gates}
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}p{.18\linewidth}X@{}}\toprule
+Operation&Source&Result and extent\\\midrule
+Input integrity&R04&Outer source hash and nested manifest checks agree.\\
+Reader tests&R04&Five synthetic tests and sixteen mutations pass their stated criteria.\\
+Panel semantics&R04&64 rows, 32 finite separators, no key conflicts.\\
+Analytic controls&R04&Arb computations and MPFI comparisons on the indicated inputs.\\
+Cross-version modules&R04&Results in Table~\ref{tab:version}.\\
+4.35.0 paired replay&Archived&Both accepted by the default kernel. Challenge fails solution policy.\\
+Full Comparator stack&External&Compact results and readable interruption distinguished in Section~\ref{sec:exports}.\\
+Full 4.35.0 rebuild&Not run&Requires release toolchain, dependency checkout and raw inputs.\\
+SafeVerify, QED\_LEAF&Not run&No separate signed or recorded run on the submitted pair here.\\
+Analytic instantiation&Open&The symbolic bridge has explicit hypotheses. Numeric enclosures are external to Lean.\\\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Table~\ref{tab:gates} records the earlier baseline. The arithmetic checks are independent of the key labels. They do not validate the logical panels. Likewise, the formal countermodels establish the consequence of changing a hypothesis without attaching real analytic meaning to every Boolean structure. Replacing one of these checks with the other would leave a gap in the verification chain.
+
+\section{Replication in a second environment}\label{sec:fresh}
+The replication on 27 December 2026 used two distinct sets of inputs. The first consisted of two public RH and GRH exports. The second consisted of the local proofs in Appendices B and C. The latter are much smaller. An acceptance result on one set does not carry over to the other.
+
+\subsection{Public exports and the negative control}
+The compressed challenge and compact solution were fetched anew from the public archive \cite{mit}. The two compressed digests, the two raw digests, the exact sizes and the SHA-256 of the checker matched the archived values. The raw solution is 5,172,274,528 bytes. The new sparse traversal reconstructed the same five theorem types and five proposition bodies, visiting 251 expression nodes in each file. Its result and the separate alias report both match the archived JSON byte for byte. The two auxiliary declarations share their type and value nodes within each export. Only the solution bridge has the direct reference to \texttt{riemannHypothesis}.
+
+In a fresh process the Lean 4.35.0 checker accepted the 354,827,875-byte challenge in 212.173 seconds. Its digest was unchanged after execution. This positive exit on a known negative control is the reason to inspect the hypotheses before assigning a proof status. Timing depends on the host and concurrent jobs. It is immaterial to the logical outcome.
+
+A second streaming comparison examined the complete exports. All 52,172 shared declarations had matching headers. Of these, 52,167 agreed on the complete record and five differed in the proof value. The challenge alone contained the extra axiom \texttt{sorryAx}. The resulting comparison report was identical byte for byte to the archived JSON. The comparison establishes record agreement at the stated level. It cannot check that a proof term inhabits its declared type.
+The large compact solution's complete kernel replay remains the earlier recorded experiment. Its recorded peak child resident set was 7,255,552 KiB. The two-core Codespace had less free memory than this and no swap. No new full kernel acceptance of that solution is inferred from the streaming comparisons.
+
+\subsection{The local proof modules}
+For each module we extracted the names printed by \texttt{\#print axioms}, retained the original source as the solution and prepared a second module with proof bodies replaced by holes. This procedure tests candidate proofs against fixed declarations. Different valid proofs of the same proposition can pass. A mistranslation of the mathematics present in the starting type would appear in both modules. The analytical reading of the guards therefore remains indispensable.
+
+We built the two solutions under the pinned Lean 4.35.0 distribution. We exported the closure of five designated names per file and replayed each export directly with \texttt{leanchecker}, its paranoid variant, \texttt{lean4lean}, \texttt{nanoda\_bin}, \texttt{con-leche} and \texttt{con-ron}. All twelve invocations on these solutions succeeded. Separate programs can still share the export format, source toolchain or implementation choices. Counting successful exits gives no estimate of a probability of soundness.
+
+\paragraph{SafeVerify.}
+The upstream revision \texttt{b291b588} targets Lean 4.27.0. Our compatibility build changed the dependency file and replaced two uses of the old axiom collector with the public \texttt{Lean.collectAxioms} interface. The record identifies the upstream revision and the binary digest. This build accepted \texttt{StripBridge}. It refused to read \texttt{Monadic} as an admissible target because the file begins with \texttt{prelude} and imports selected parts of \texttt{Init}. In a separate matched pair we replaced the prelude directive with \texttt{import Init}. The same five named targets passed in the wider environment. Enlarging the import set changes the experiment. The result on the original remains a refusal at the import check.
+
+\paragraph{QED\_LEAF and Comparator.}
+The local QED\_LEAF runs at revision \texttt{a37b0390} used the 4.35.0 standalone profile family, separate protected copies of the generated challenges, an indexed manifest for each module and the Lean policy executable. Both five-target runs produced a passing decision with assurance \texttt{unsigned-local}. This is an execution record with a locally derived specification. It supplies neither external signing nor an independent choice of the mathematical target.
+
+For \texttt{lake comparator} the paired exports were extended symmetrically with the required kernel constants. The final run reached the default checker invocation, where the host refused creation of a \texttt{bubblewrap} namespace. We retained this result as blocked. Direct \texttt{leanchecker} calls on the same extended solutions succeeded. The order in \texttt{Lake/CLI/Check.lean}, lines 515--528, is significant. The routine \texttt{verifyMatch} calls \texttt{verifyCompare} before \texttt{runKernels}. The latter call shows that \texttt{compareAt} and \texttt{checkAxioms} returned successfully for these fixed targets. It does not supply a successful overall Comparator exit.
+
+\paragraph{Adverse inputs.} We deliberately offered the hole-bearing challenge in the solution role. Both ordinary kernel replays succeeded. With unpermitted axioms treated as hard errors, nanoda rejected both. Comparator also rejected both challenges explicitly for \texttt{sorryAx}. The adapted SafeVerify rejected the same defect on the strip module and on the wider-import monadic control. These comparisons isolate a policy decision that the kernel's ordinary exit does not encode.
+
+\subsection{Finite and numerical checks}
+Both Lean prediction files regenerated byte for byte. The forty revised H01 decisions and the locked H02 outcome of 23 decisions and one abstention are unchanged. The separate successful simplification for C022 stays outside the locked score. A second local execution also reproduced the finite interpretation counts and the complete Arb and MPFI record.
+
+As an additional numerical check, SageMath 9.5 evaluated
+\[
+  \bigl(1-\exp(-s\log 2)\bigr)\zeta(s),\qquad s=\tfrac34+i,
+\]
+at 128, 192 and 256 bits in complex ball arithmetic. The factor excluded zero each time. The product was approximately $0.506872419454-0.345019923369i$. At $2\pi i/\log 2$ both coordinate enclosures of the factor contained zero. This last test can detect some scale errors. A sign reversal in the exponent is invisible at this point because both $\exp(2\pi i)$ and $\exp(-2\pi i)$ equal one. The interior sample is sensitive to that reversal. The exact exponential identity proves vanishing. The Sage ball implementation uses Arb, so this comparison checks the invocation and normalization within the same arithmetic family.
+
+\section{Conclusion}
+A single control separates kernel acceptance from admissibility as proof evidence. Conversely, treating a syntactic discrepancy as mathematical inequivalence would reject the two convertible RH formulations because their auxiliary proofs have different names. Both observations follow from examining what is held fixed. For the logical pairs, a witness gives a falsifiable explanation, whereas a search budget supplies no general equivalence theorem. The unary result identifies a precise exception. For the analytic claims, a uniform nonvanishing argument establishes the interior transfer and an exact identity isolates the boundary failure. The numerical and formal records remain separately testable. Reconstructing a full dependency environment, reviewing the reference independently and formally instantiating the analytic premises are separate obligations. Each requires evidence specific to that task.
+
+\section*{Declarations}
+\authorinfo
+\paragraph{Funding and competing interests.} The authors reported in R03-A1 \cite{seriesI} that they funded the work themselves and declared no external funding or competing interests. This statement pertains to that version.
+\paragraph{Version history.} These identifiers distinguish the present preprint and its accompanying proofs and code from the earlier edition.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+R05 (this version) & \href{https://doi.org/10.5281/zenodo.25699272}{\texttt{10.5281/zenodo.25699272}}\\
+R03-A1 (earlier edition) & \href{https://doi.org/10.5281/zenodo.25303885}{\texttt{10.5281/zenodo.25303885}}\\
+All versions & \href{https://doi.org/10.5281/zenodo.25303884}{\texttt{10.5281/zenodo.25303884}}
+\end{tabular}
+\end{center}
+\paragraph{Data and code availability.} The supplement provides the two Lean sources, verification results, panel data, finite checks, analytic evidence and reproduction instructions. The earlier archive is available with \cite{seriesI}. Public release inputs are identified in \cite{orig,sernau,mit}. The versioned identifiers of the four earlier series papers agree with the corresponding DataCite records.
+\paragraph{Use of AI.} OpenAI ChatGPT and Codex assisted with panel construction, implementation, literature searches, checking and writing. The design and verification roles assigned to AI systems do not constitute independent human review.
+\licenseinfo
+\appendix
+\section{Case-level results}\label{ap:cases}
+Read E as equivalent, D as different and U as unresolved. S is the signature prediction, B the bound-variable renaming prediction, and C the revised H01 or locked H02 decision. The last columns count separating tables over all labelled tables at each size. The initial H01 decision was U for every row. The counts come from exhaustive evaluation of the stored input trees. The key is the original label. A zero in both finite columns alone would not authorize E.
+
+
+{\small\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}llccccrr@{}}
+\toprule ID&Family&Key&S&B&C&One point&Two points\\\midrule\endhead
+\bottomrule\endfoot
+\addlinespace[3pt]
+H008 & Character Projection & D & E & D & D & 0/8 & 40/256\\
+H019 & Character Projection & E & E & D & E & 0/8 & 0/256\\
+H020 & Character Projection & E & E & D & E & 0/8 & 0/256\\
+H029 & Character Projection & D & E & D & D & 1/8 & 45/256\\
+\addlinespace[3pt]
+H003 & Conditional Existence & D & E & D & D & 2/8 & 4/32\\
+H032 & Conditional Existence & D & E & D & D & 0/8 & 2/32\\
+H037 & Conditional Existence & E & E & D & E & 0/8 & 0/32\\
+H038 & Conditional Existence & E & E & E & E & 0/8 & 0/32\\
+\addlinespace[3pt]
+H011 & Dirichlet Incidence & E & E & D & E & 0/8 & 0/256\\
+H014 & Dirichlet Incidence & D & E & D & D & 0/8 & 32/256\\
+H021 & Dirichlet Incidence & D & E & D & D & 0/8 & 32/256\\
+H035 & Dirichlet Incidence & E & E & D & E & 0/8 & 0/256\\
+\addlinespace[3pt]
+H006 & Euler Factor Support & E & E & D & E & 0/8 & 0/256\\
+H012 & Euler Factor Support & D & E & D & D & 2/8 & 72/256\\
+H023 & Euler Factor Support & E & E & D & E & 0/8 & 0/256\\
+H026 & Euler Factor Support & D & E & D & D & 2/8 & 88/256\\
+\addlinespace[3pt]
+H009 & Fiber Equality & E & E & D & E & 0/8 & 0/256\\
+H010 & Fiber Equality & D & E & D & D & 0/8 & 26/256\\
+H027 & Fiber Equality & E & E & D & E & 0/8 & 0/256\\
+H034 & Fiber Equality & D & E & D & D & 0/8 & 114/256\\
+\addlinespace[3pt]
+H018 & Graph Cut & D & E & D & D & 0/4 & 8/64\\
+H024 & Graph Cut & D & E & D & D & 0/4 & 16/64\\
+H036 & Graph Cut & E & E & D & E & 0/4 & 0/64\\
+H039 & Graph Cut & E & E & D & E & 0/4 & 0/64\\
+\addlinespace[3pt]
+H005 & Operation Closure & E & E & D & E & 0/4 & 0/1024\\
+H007 & Operation Closure & D & E & D & D & 0/4 & 192/1024\\
+H015 & Operation Closure & D & E & D & D & 0/4 & 256/1024\\
+H016 & Operation Closure & E & E & D & E & 0/4 & 0/1024\\
+\addlinespace[3pt]
+H004 & Order Transitivity & D & E & D & D & 0/2 & 6/16\\
+H022 & Order Transitivity & D & E & D & D & 0/2 & 6/16\\
+H031 & Order Transitivity & E & E & E & E & 0/2 & 0/16\\
+H040 & Order Transitivity & E & E & D & E & 0/2 & 0/16\\
+\addlinespace[3pt]
+H001 & Uniform Threshold & E & E & D & E & 0/4 & 0/256\\
+H002 & Uniform Threshold & D & E & D & D & 0/4 & 4/256\\
+H017 & Uniform Threshold & E & E & D & E & 0/4 & 0/256\\
+H025 & Uniform Threshold & D & E & D & D & 0/4 & 14/256\\
+\addlinespace[3pt]
+H013 & Zero Symmetry & E & E & D & E & 0/4 & 0/64\\
+H028 & Zero Symmetry & D & E & D & D & 0/4 & 2/64\\
+H030 & Zero Symmetry & D & E & D & D & 0/4 & 4/64\\
+H033 & Zero Symmetry & E & E & D & E & 0/4 & 0/64\\
+\addlinespace[3pt]
+C009 & Local Covers & D & E & D & D & 2/8 & 16/256\\
+C011 & Local Covers & D & E & D & D & 0/4 & 2/64\\
+C012 & Local Covers & E & E & D & E & 0/16 & 0/1024\\
+C014 & Local Covers & E & E & D & E & 0/8 & 0/256\\
+\addlinespace[3pt]
+C005 & Logical Denials & D & E & D & D & 0/4 & 6/16\\
+C006 & Logical Denials & E & D & D & E & 0/16 & 0/256\\
+C013 & Logical Denials & E & E & D & E & 0/8 & 0/64\\
+C018 & Logical Denials & D & D & D & D & 1/8 & 13/64\\
+\addlinespace[3pt]
+C002 & Minimal Descent & E & E & D & E & 0/4 & 0/64\\
+C010 & Minimal Descent & D & E & D & D & 0/4 & 8/64\\
+C015 & Minimal Descent & E & E & D & E & 0/8 & 0/256\\
+C019 & Minimal Descent & D & D & D & D & 1/16 & 123/1024\\
+\addlinespace[3pt]
+C003 & Observational Uniqueness & E & E & D & E & 0/4 & 0/1024\\
+C016 & Observational Uniqueness & D & E & D & D & 0/4 & 10/64\\
+C022 & Observational Uniqueness & D & E & D & U & 0/4 & 24/1024\\
+C023 & Observational Uniqueness & E & E & D & E & 0/4 & 0/64\\
+\addlinespace[3pt]
+C004 & Parity Twists & E & E & D & E & 0/8 & 0/256\\
+C007 & Parity Twists & D & E & D & D & 0/8 & 6/64\\
+C017 & Parity Twists & E & E & D & E & 0/8 & 0/64\\
+C020 & Parity Twists & D & E & D & D & 0/8 & 32/256\\
+\addlinespace[3pt]
+C001 & Short Returns & E & D & D & E & 0/4 & 0/64\\
+C008 & Short Returns & D & E & D & D & 0/4 & 4/64\\
+C021 & Short Returns & E & E & D & E & 0/4 & 0/64\\
+C024 & Short Returns & D & E & D & D & 0/2 & 1/16\\
+\end{longtable}}
+\par\medskip
+\noindent\textbf{Provenance of the Lean listings.}
+Appendices~\ref{ap:strip} and~\ref{ap:mono} reproduce the archived R03 files
+\texttt{StripBridge.lean} and \texttt{Monadic.lean} byte for byte. The
+opening R03 comment in the first file identifies the source revision.
+The compatibility changes for Lean 4.20.0 are confined to a separate copy.
+\par\nopagebreak[4]
+\section{Strip transfer and the four countermodels}\label{ap:strip}
+The four controls use elementary types and precede the five dependency queries.
+{\fontsize{9}{11}\selectfont\begin{verbatim}
+/- Paper I, R03. Predicate-level controls only. No analytic facts are assumed globally. -/
+set_option autoImplicit false
+
+namespace StripAudit
+
+-- C plays the role of characters packaged with their positive modulus.
+-- S is a domain of points and V a domain of values.
+def AllOnLine {C S V : Type} (L : C → S → V) (zero : V)
+    (strip line : S → Prop) : Prop :=
+  ∀ c s, strip s → L c s = zero → line s
+
+def PrimitiveOnLine {C S V : Type} (primitive : C → Prop)
+    (L : C → S → V) (zero : V) (strip line : S → Prop) : Prop :=
+  ∀ c, primitive c → ∀ s, strip s → L c s = zero → line s
+
+theorem conditionalStripBridge {C S V : Type} (primitive : C → Prop)
+    (L : C → S → V) (zero : V) (mul : V → V → V)
+    (strip line : S → Prop) (inducing : C → C) (extra : C → S → V)
+    (covered : ∀ c, primitive (inducing c))
+    (factorization : ∀ c s, strip s → L c s = mul (L (inducing c) s) (extra c s))
+    (nonzero : ∀ c s, strip s → extra c s ≠ zero)
+    (noZeroDivisors : ∀ a b, mul a b = zero → a = zero ∨ b = zero) :
+    AllOnLine L zero strip line ↔ PrimitiveOnLine primitive L zero strip line := by
+  constructor
+  · intro hall c _ s hs hz
+    exact hall c s hs hz
+  · intro hprim c s hs hz
+    have hprod := (factorization c s hs).symm.trans hz
+    apply hprim (inducing c) (covered c) s hs
+    exact (noZeroDivisors _ _ hprod).resolve_right (nonzero c s hs)
+
+-- A labelled singleton stands for a hypothetical left-boundary zero.
+-- There is no zero in the open strip in this model.
+theorem boundaryExtensionFails :
+    ∃ (L : Unit → Unit → Bool) (openStrip leftEdge line : Unit → Prop),
+      AllOnLine L false openStrip line ∧
+      ¬AllOnLine L false (fun s => openStrip s ∨ leftEdge s) line := by
+  refine ⟨fun _ _ => false, fun _ => False, fun _ => True, fun _ => False, ?_, ?_⟩
+  · intro _ _ impossible
+    exact impossible.elim
+  · intro h
+    exact h () () (.inr trivial) rfl
+
+-- This control isolates loss of the negative-even guard, retaining the pole exclusion.
+theorem negativeEvenDeletionFails :
+    ∃ (isZero negEven atOne line : Unit → Prop),
+      (∀ s, isZero s → ¬negEven s → ¬atOne s → line s) ∧
+      ¬(∀ s, isZero s → ¬atOne s → line s) := by
+  refine ⟨fun _ => True, fun _ => True, fun _ => False, fun _ => False, ?_, ?_⟩
+  · intro _ _ hn _
+    exact hn trivial
+  · intro h
+    exact h () trivial (fun no => no)
+
+-- At a principal character away from 1 the intended disjunction applies.
+-- Replacing it by a conjunction loses that obligation.
+theorem poleConjunctionFails :
+    ∃ (principal atOne right nonvanishing : Prop),
+      (right → (¬principal ∧ ¬atOne) → nonvanishing) ∧
+      ¬(right → (¬principal ∨ ¬atOne) → nonvanishing) := by
+  refine ⟨True, False, True, False, ?_, ?_⟩
+  · intro _ h
+    exact h.left trivial
+  · intro h
+    exact h trivial (.inr (fun no => no))
+
+-- Character true is primitive. The extra factor at false vanishes.
+-- Coverage, factorization and absence of zero divisors all still hold.
+theorem nonzeroPremiseMatters :
+    ∃ (primitive : Bool → Prop) (L : Bool → Unit → Bool)
+      (inducing : Bool → Bool) (extra : Bool → Unit → Bool) (strip line : Unit → Prop),
+      (∀ c, primitive (inducing c)) ∧
+      (∀ c s, strip s → L c s = (L (inducing c) s && extra c s)) ∧
+      (∀ a b : Bool, (a && b) = false → a = false ∨ b = false) ∧
+      (∃ c s, strip s ∧ extra c s = false) ∧
+      PrimitiveOnLine primitive L false strip line ∧ ¬AllOnLine L false strip line := by
+  refine ⟨fun c => c = true, fun c _ => c, fun _ => true, fun c _ => c,
+      fun _ => True, fun _ => False, fun _ => rfl, ?_, ?_, ⟨false, (), trivial, rfl⟩, ?_, ?_⟩
+  · intro c _ _
+    cases c <;> rfl
+  · intro a b
+    cases a <;> cases b <;> decide
+  · intro c hp _ _ hz
+    exact Bool.noConfusion (hp.symm.trans hz)
+  · intro h
+    exact h false () trivial rfl
+
+#print axioms conditionalStripBridge
+#print axioms boundaryExtensionFails
+#print axioms negativeEvenDeletionFails
+#print axioms poleConjunctionFails
+#print axioms nonzeroPremiseMatters
+end StripAudit
+\end{verbatim}}
+\section{Unary transfer and sharpness}\label{ap:mono}
+The supplement includes a separate source diff and build log for the 4.20.0 adaptation.
+{\fontsize{9}{11}\selectfont\begin{verbatim}
+/- Unary relational first-order logic, with equality absent from the object language. -/
+prelude
+import Init.Classical
+import Init.Data.Fin.Lemmas
+import Init.ByCases
+
+set_option autoImplicit false
+namespace Monadic
+
+abbrev Word (m : Nat) := Fin m → Bool
+
+inductive Form (m : Nat) where
+  | bot
+  | atom (i : Fin m) (v : Nat)
+  | neg (p : Form m)
+  | conj (p q : Form m)
+  | disj (p q : Form m)
+  | impl (p q : Form m)
+  | equiv (p q : Form m)
+  | all (v : Nat) (p : Form m)
+  | ex (v : Nat) (p : Form m)
+
+variable {m : Nat} {D : Type}
+
+def put (ρ : Nat → D) (v : Nat) (x : D) : Nat → D :=
+  fun w => if w = v then x else ρ w
+
+def Sat (M : D → Fin m → Prop) : Form m → (Nat → D) → Prop
+  | .bot, _ => False
+  | .atom i v, ρ => M (ρ v) i
+  | .neg p, ρ => ¬Sat M p ρ
+  | .conj p q, ρ => Sat M p ρ ∧ Sat M q ρ
+  | .disj p q, ρ => Sat M p ρ ∨ Sat M q ρ
+  | .impl p q, ρ => Sat M p ρ → Sat M q ρ
+  | .equiv p q, ρ => Sat M p ρ ↔ Sat M q ρ
+  | .all v p, ρ => ∀ x : D, Sat M p (put ρ v x)
+  | .ex v p, ρ => ∃ x : D, Sat M p (put ρ v x)
+
+noncomputable def code (M : D → Fin m → Prop) (x : D) : Word m :=
+  fun i => @decide (M x i) (Classical.propDecidable _)
+
+theorem code_true (M : D → Fin m → Prop) (x : D) (i : Fin m) :
+    code M x i = true ↔ M x i :=
+  @decide_eq_true_iff (M x i) (Classical.propDecidable _)
+
+def Realized (M : D → Fin m → Prop) := { w : Word m // ∃ x, code M x = w }
+
+noncomputable def project (M : D → Fin m → Prop) (x : D) : Realized M :=
+  ⟨code M x, x, rfl⟩
+
+def bits (M : D → Fin m → Prop) (r : Realized M) (i : Fin m) : Prop :=
+  r.val i = true
+
+theorem project_onto (M : D → Fin m → Prop) (r : Realized M) :
+    ∃ x, project M x = r := by
+  obtain ⟨x,hx⟩ := r.property
+  exact ⟨x, Subtype.ext hx⟩
+
+theorem project_put (M : D → Fin m → Prop) (ρ : Nat → D) (v : Nat) (x : D) :
+    (fun w => project M (put ρ v x w)) = put (fun w => project M (ρ w)) v (project M x) := by
+  funext w
+  unfold put
+  by_cases h : w = v
+  · rw [ite_eq_left h, ite_eq_left h]
+  · rw [ite_eq_right h, ite_eq_right h]
+
+theorem preservation (M : D → Fin m → Prop) (p : Form m) (ρ : Nat → D) :
+    Sat M p ρ ↔ Sat (bits M) p (fun v => project M (ρ v)) := by
+  induction p generalizing ρ with
+  | bot => exact Iff.rfl
+  | atom i v => exact (code_true M (ρ v) i).symm
+  | neg _ ih => exact not_congr (ih ρ)
+  | conj _ _ ih jh => exact and_congr (ih ρ) (jh ρ)
+  | disj _ _ ih jh => exact or_congr (ih ρ) (jh ρ)
+  | impl _ _ ih jh => exact imp_congr (ih ρ) (jh ρ)
+  | equiv _ _ ih jh => exact iff_congr (ih ρ) (jh ρ)
+  | all v p ih =>
+    constructor
+    · intro h r
+      obtain ⟨x,hx⟩ := project_onto M r
+      have hh := (ih (put ρ v x)).mp (h x)
+      rw [project_put, hx] at hh
+      exact hh
+    · intro h x
+      apply (ih (put ρ v x)).mpr
+      rw [project_put]
+      exact h (project M x)
+  | ex v p ih =>
+    constructor
+    · intro h
+      obtain ⟨x,hx⟩ := h
+      refine ⟨project M x, ?_⟩
+      have hh := (ih (put ρ v x)).mp hx
+      rw [project_put] at hh
+      exact hh
+    · intro h
+      obtain ⟨r,hr⟩ := h
+      obtain ⟨x,hx⟩ := project_onto M r
+      refine ⟨x, (ih (put ρ v x)).mpr ?_⟩
+      rw [project_put, hx]
+      exact hr
+
+-- Even for open formulas, a separating assignment projects to a nonempty small model.
+theorem separation (M : D → Fin m → Prop) (p q : Form m) (ρ : Nat → D)
+    (h : ¬(Sat M p ρ ↔ Sat M q ρ)) :
+    ∃ (E : Type) (_ : Nonempty E) (f : E → Word m) (σ : Nat → E),
+      (∀ x y, f x = f y → x = y) ∧
+      ¬(Sat (fun x i => f x i = true) p σ ↔ Sat (fun x i => f x i = true) q σ) := by
+  refine ⟨Realized M, ⟨project M (ρ 0)⟩, fun x => x.val, fun v => project M (ρ v),
+    fun _ _ hxy => Subtype.ext hxy, ?_⟩
+  intro he
+  exact h ((preservation M p ρ).trans (he.trans (preservation M q ρ).symm))
+
+-- Finite conjunctions built inside the same object language.
+def eachIndex : (n : Nat) → (Fin n → Form m) → Form m
+  | 0, _ => .neg .bot
+  | n+1, f => .conj (f 0) (eachIndex n (fun j => f j.succ))
+
+theorem sat_index (M : D → Fin m → Prop) (ρ : Nat → D) (n : Nat) (f : Fin n → Form m) :
+    Sat M (eachIndex n f) ρ ↔ ∀ i, Sat M (f i) ρ := by
+  induction n with
+  | zero => exact ⟨fun _ i => Fin.elim0 i, fun _ h => h⟩
+  | succ n ih =>
+    rw [eachIndex, Sat, ih]
+    exact (Fin.forall_fin_succ (P := fun i => Sat M (f i) ρ)).symm
+
+def push {n : Nat} (bit : Bool) (w : Word n) : Word (n+1) :=
+  Fin.cases (motive := fun _ => Bool) bit w
+
+theorem push_split {n : Nat} (w : Word (n+1)) :
+    push (w 0) (fun j : Fin n => w j.succ) = w := by
+  funext i
+  induction i using Fin.cases with
+  | zero => rfl
+  | succ i => rfl
+
+def eachWord : (n : Nat) → (Word n → Form m) → Form m
+  | 0, f => f (fun i => Fin.elim0 i)
+  | n+1, f => .conj (eachWord n (fun w => f (push false w)))
+                     (eachWord n (fun w => f (push true w)))
+
+theorem sat_word (M : D → Fin m → Prop) (ρ : Nat → D) (n : Nat) (f : Word n → Form m) :
+    Sat M (eachWord n f) ρ ↔ ∀ w, Sat M (f w) ρ := by
+  induction n with
+  | zero =>
+    rw [eachWord]
+    constructor
+    · intro h w
+      have hw : w = (fun i => Fin.elim0 i) := funext fun i => Fin.elim0 i
+      rw [hw]
+      exact h
+    · intro h
+      exact h _
+  | succ n ih =>
+    rw [eachWord, Sat, ih, ih]
+    constructor
+    · intro h w
+      have hb : ∀ b : Bool, ∀ u : Word n, Sat M (f (push b u)) ρ := by
+        intro b
+        cases b with
+        | false => exact h.left
+        | true => exact h.right
+      have h' := hb (w 0) (fun j => w j.succ)
+      rw [push_split] at h'
+      exact h'
+    · intro h
+      exact ⟨fun w => h (push false w), fun w => h (push true w)⟩
+
+def lit (i : Fin m) (b : Bool) : Form m :=
+  if b then .atom i 0 else .neg (.atom i 0)
+
+theorem sat_lit (M : D → Fin m → Prop) (ρ : Nat → D) (i : Fin m) (b : Bool) :
+    Sat M (lit i b) ρ ↔ code M (ρ 0) i = b := by
+  cases b with
+  | false =>
+    change (¬M (ρ 0) i) ↔ code M (ρ 0) i = false
+    rw [← code_true M (ρ 0) i]
+    cases code M (ρ 0) i <;> decide
+  | true => exact (code_true M (ρ 0) i).symm
+
+def cover (m : Nat) : Form m :=
+  eachWord m (fun w => .ex 0 (eachIndex m (fun i => lit i (w i))))
+
+theorem coverage (M : D → Fin m → Prop) (ρ : Nat → D) :
+    Sat M (cover m) ρ ↔ ∀ w : Word m, ∃ x : D, code M x = w := by
+  rw [cover, sat_word]
+  apply forall_congr'
+  intro w
+  rw [Sat]
+  apply exists_congr
+  intro x
+  rw [sat_index]
+  constructor
+  · intro h
+    exact funext (fun i => (sat_lit M (put ρ 0 x) i (w i)).mp (h i))
+  · intro h i
+    exact (sat_lit M (put ρ 0 x) i (w i)).mpr (congrFun h i)
+
+theorem full_separates (m : Nat) (ρ : Nat → Word m) :
+    ¬(Sat (fun w i => w i = true) (cover m) ρ ↔ Sat (fun w i => w i = true) .bot ρ) := by
+  intro h
+  apply h.mp
+  apply (coverage _ ρ).mpr
+  intro w
+  refine ⟨w, ?_⟩
+  funext i
+  exact propextBool (code_true (fun x : Word m => fun j => x j = true) w i)
+  where
+    propextBool {b b' : Bool} (h : b = true ↔ b' = true) : b = b' := by
+      cases b <;> cases b' <;> revert h <;> decide
+
+theorem sharpness (M : D → Fin m → Prop) (ρ : Nat → D)
+    (h : ¬(Sat M (cover m) ρ ↔ Sat M .bot ρ)) :
+    ∃ f : Word m → D, ∀ u v, f u = f v → u = v := by
+  have ht : Sat M (cover m) ρ := Classical.byContradiction fun hn =>
+    h ⟨hn, fun no => False.elim no⟩
+  have H := (coverage M ρ).mp ht
+  refine ⟨fun w => Classical.choose (H w), ?_⟩
+  intro u v heq
+  exact (Classical.choose_spec (H u)).symm.trans
+    ((congrArg (code M) heq).trans (Classical.choose_spec (H v)))
+
+#print axioms preservation
+#print axioms separation
+#print axioms coverage
+#print axioms full_separates
+#print axioms sharpness
+end Monadic
+\end{verbatim}}
+\begin{thebibliography}{999}\bibfont
+\bibitem{seriesI} T. Mladenovski and M. Mladenski. Auditing statement fidelity in the Lean formalizations of RH and Dirichlet GRH. NOVA Q, Paper I, R03-A1, 2026. \url{https://doi.org/10.5281/zenodo.25303885}.
+\bibitem{orig} A. V. Sutherland. Verification files for the Lean proof of the Riemann hypothesis. MIT, 2026. Original-release mirror at revision \texttt{40e56bab}. \url{https://math.mit.edu/~drew/grh/}.
+\bibitem{sernau} L. Sernau and contributors. The generalized Riemann hypothesis for Dirichlet $L$-functions, in Lean 4. Compact and readable projects, 2026. \url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}.
+\bibitem{community} Lean FRO and Mathlib Initiative. Lean verification of the Riemann hypothesis. Joint statement, 21 November 2026. \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\bibitem{mit} A. V. Sutherland. Verification files for the shorter Lean proof of RH and of GRH for Dirichlet $L$-functions. MIT, version of 24 December 2026. \url{https://math.mit.edu/~drew/shortgrh/}. Raw digests, \url{https://math.mit.edu/~drew/shortgrh/exports.sha256}.
+\bibitem{seriesXIX} T. Mladenovski and M. Mladenski. Height certificates and saturation at two for rational points on elliptic curves. Paper XIX, R06.2, 2026. \url{https://doi.org/10.5281/zenodo.25659320}.
+\bibitem{seriesXX} T. Mladenovski and M. Mladenski. Conductor windows and saturation at two for rational points on elliptic curves. Paper XX, R08, 2026. \url{https://doi.org/10.5281/zenodo.25672880}.
+\bibitem{seriesII} T. Mladenovski and M. Mladenski. Auditing rank and leading-coefficient evidence for elliptic curves of conductor below 1,000,000. Paper II, R03, 2026. \url{https://doi.org/10.5281/zenodo.25303922}.
+\bibitem{hyper} M. R. Clarkson and F. B. Schneider. Hyperproperties. \emph{Journal of Computer Security} 18 (2010), 1157--1210. doi:10.3233/JCS-2009-0393.
+\bibitem{anMathlib} Mathlib contributors. \emph{DirichletContinuation}, \emph{RiemannZeta} and \emph{Nonvanishing}. Mathlib.NumberTheory.LSeries. \url{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/DirichletContinuation.html}.
+\bibitem{anRiemann} B. Riemann. Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse. \emph{Monatsberichte der Berliner Akademie}, November 1859, 671--680.
+\bibitem{anTitch} E. C. Titchmarsh. \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown. Clarendon Press, 1986.
+\bibitem{anDLMF} T. M. Apostol. Zeta and related functions. \emph{NIST Digital Library of Mathematical Functions}, Chapter 25, especially sections 25.4, 25.10 and 25.15, equation 25.15.4. \url{https://dlmf.nist.gov/25}.
+\bibitem{anApostol} T. M. Apostol. \emph{Introduction to Analytic Number Theory}. Springer, 1976. doi:10.1007/978-1-4757-5579-4.
+\bibitem{anDavenport} H. Davenport. \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery. Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{anMV} H. L. Montgomery and R. C. Vaughan. \emph{Multiplicative Number Theory I. Classical Theory}. Cambridge University Press, 2007. doi:10.1017/CBO9780511618314.
+\bibitem{anIK} H. Iwaniec and E. Kowalski. \emph{Analytic Number Theory}. American Mathematical Society Colloquium Publications 53, 2004.
+\bibitem{anLabels} LMFDB Collaboration. Dirichlet character labels. \emph{The L-functions and Modular Forms Database}. \url{https://www.lmfdb.org/Character/Dirichlet/Labels}.
+\bibitem{anArb} F. Johansson. Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic. \emph{IEEE Transactions on Computers} 66 (2017), 1281--1292. doi:10.1109/TC.2017.2690633.
+\bibitem{anFLINT} FLINT contributors. Evaluating Dirichlet $L$-functions. \emph{FLINT documentation}, module \texttt{acb\_dirichlet}. \url{https://flintlib.org/doc/acb_dirichlet/l-functions.html}.
+\bibitem{anHurwitz} F. Johansson. Rigorous high-precision computation of the Hurwitz zeta function and its derivatives. \emph{Numerical Algorithms} 69 (2015), 253--270. doi:10.1007/s11075-014-9893-1.
+\bibitem{anMPFI} N. Revol and F. Rouillier. Motivations for an arbitrary precision interval arithmetic and the MPFI library. \emph{Reliable Computing} 11 (2005), 275--290. doi:10.1007/s11155-005-6891-y.
+\bibitem{anMPFR} L. Fousse, G. Hanrot, V. Lef\`evre, P. P\'elissier and P. Zimmermann. MPFR: A multiple-precision binary floating-point library with correct rounding. \emph{ACM Transactions on Mathematical Software} 33 (2007), article 13. doi:10.1145/1236463.1236468.
+\bibitem{anRubinstein} M. Rubinstein. Computational methods and experiments in analytic number theory. In \emph{Recent Perspectives in Random Matrix Theory and Number Theory}, Cambridge University Press, 2005. doi:10.1017/CBO9780511550492.015.
+\bibitem{anCalcium} F. Johansson. Calcium: Computing in exact real and complex fields. In \emph{ISSAC 2021}, ACM, 2021. Author's version, arXiv:2011.01728.
+\bibitem{anMcCurley} K. S. McCurley. Explicit zero-free regions for Dirichlet $L$-functions. \emph{Journal of Number Theory} 19 (1984), 7--32. doi:10.1016/0022-314X(84)90089-1.
+\bibitem{anKadiri} H. Kadiri. Explicit zero-free regions for Dirichlet $L$-functions. \emph{Mathematika} 64 (2018), 445--474. doi:10.1112/S0025579318000037.
+\bibitem{anTuring} A. M. Turing. Some calculations of the Riemann zeta-function. \emph{Proceedings of the London Mathematical Society} (3) 3 (1953), 99--117. doi:10.1112/plms/s3-3.1.99.
+\bibitem{anTrudgian} T. Trudgian. Improvements to Turing's method. \emph{Mathematics of Computation} 80 (2011), 2259--2279. doi:10.1090/S0025-5718-2011-02470-1.
+\bibitem{anBooker} A. R. Booker. Artin's conjecture, Turing's method, and the Riemann hypothesis. \emph{Experimental Mathematics} 15 (2006), 385--407. doi:10.1080/10586458.2006.10128976.
+\bibitem{anBennett} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer. Counting zeros of Dirichlet $L$-functions. \emph{Mathematics of Computation} 90 (2021), 1455--1482. doi:10.1090/mcom/3599.
+\bibitem{anPlatt} D. J. Platt. Numerical computations concerning the GRH. \emph{Mathematics of Computation} 85 (2016), 3009--3027. doi:10.1090/mcom/3077.
+\bibitem{anPT} D. Platt and T. Trudgian. The Riemann hypothesis is true up to $3\cdot10^{12}$. \emph{Bulletin of the London Mathematical Society} 53 (2021), 792--797. doi:10.1112/blms.12460.
+\bibitem{krPCC} G. C. Necula. Proof-carrying code. In \emph{POPL}, 1997, 106--119. doi:10.1145/263699.263712.
+\bibitem{krLean15} L. de Moura, S. Kong, J. Avigad, F. van Doorn and J. von Raumer. The Lean theorem prover (system description). In \emph{CADE-25}, 2015. doi:10.1007/978-3-319-21401-6\_26.
+\bibitem{krLean4} L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. In \emph{CADE-28}, 2021. doi:10.1007/978-3-030-79876-5\_37.
+\bibitem{krMacro} S. Ullrich and L. de Moura. Beyond notations: Hygienic macro expansion for theorem proving languages. \emph{Logical Methods in Computer Science} 18 (2022), no.~2, article 1. doi:10.46298/LMCS-18(2:1)2022.
+\bibitem{krMathlib} The mathlib Community. The Lean mathematical library. In \emph{CPP}, 2020. doi:10.1145/3372885.3373824.
+\bibitem{krInstances} A. Baanen. Use and abuse of instance parameters in the Lean mathematical library. \emph{LIPIcs} 237 (2022), article 4. doi:10.4230/LIPIcs.ITP.2022.4.
+\bibitem{krMeta} G. Ebner, S. Ullrich, J. Roesch, J. Avigad and L. de Moura. A metaprogramming framework for formal verification. \emph{Proc. ACM Program. Lang.} 1 (2017), ICFP, article 34. doi:10.1145/3110278.
+\bibitem{krCC} T. Coquand and G. Huet. The calculus of constructions. \emph{Information and Computation} 76 (1988), 95--120. doi:10.1016/0890-5401(88)90005-3.
+\bibitem{krInd} T. Coquand and C. Paulin. Inductively defined types. In \emph{COLOG-88}, LNCS 417, 1990, 50--66. doi:10.1007/3-540-52335-9\_47.
+\bibitem{krValidate} Lean developers. \emph{The Lean Language Reference}. Sections on the type system, axioms and validating a Lean proof. Online manual, \url{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}.
+\bibitem{krL4L} M. Carneiro. Lean4Lean: Verifying a typechecker for Lean, in Lean. In \emph{TYPES 2025}, LIPIcs 384, 2026, article 2. doi:10.4230/LIPIcs.TYPES.2025.2.
+\bibitem{krHP} R. Harper and R. Pollack. Type checking with universes. \emph{Theoretical Computer Science} 89 (1991), 107--136. doi:10.1016/0304-3975(90)90108-T.
+\bibitem{krUniv} M. Sozeau and N. Tabareau. Universe polymorphism in Coq. In \emph{ITP}, 2014. doi:10.1007/978-3-319-08970-6\_32.
+\bibitem{krFormat} Lean developers. \emph{Lean 4 export format}, specification 3.1.0. \url{https://github.com/leanprover/lean4export/blob/master/format_ndjson.md}.
+\bibitem{krBruijn} N. G. de Bruijn. Lambda calculus notation with nameless dummies, a tool for automatic formula manipulation, with application to the Church--Rosser theorem. \emph{Indagationes Mathematicae (Proceedings)} 75 (1972), 381--392.
+\bibitem{krLocal} A. Chargu\'eraud. The locally nameless representation. \emph{Journal of Automated Reasoning} 49 (2012), 363--408. doi:10.1007/s10817-011-9225-2.
+\bibitem{krEngineering} B. Aydemir, A. Chargu\'eraud, B. C. Pierce, R. Pollack and S. Weirich. Engineering formal metatheory. In \emph{POPL}, 2008, 3--15. doi:10.1145/1328438.1328443.
+\bibitem{krCons} J.-C. Filli\^atre and S. Conchon. Type-safe modular hash-consing. In \emph{ACM Workshop on ML}, 2006, 12--19. doi:10.1145/1159876.1159880.
+\bibitem{krRelease} Lean developers. \emph{Lean 4.35.0 release notes}, 12 October 2026. \url{https://lean-lang.org/doc/reference/latest/releases/v4.35.0/}.
+\bibitem{krCheck} K. Morrison, S. Ullrich and contributors. \emph{LeanChecker.lean}, function \texttt{checkExport}. Lean v4.35.0. The archived copy and the recorded toolchain revision are identified in Section~\ref{sec:kgate}. \url{https://github.com/leanprover/lean4/blob/v4.35.0/src/LeanChecker.lean}.
+\bibitem{krReplay} Lean developers. \emph{lean4checker}. Archived repository and migration instructions for the built-in checker. \url{https://github.com/leanprover/lean4checker}.
+\bibitem{krSafe} GasStationManager and contributors. \emph{SafeVerify}. Implementation and documentation. \url{https://github.com/GasStationManager/SafeVerify}.
+\bibitem{krQED} V. Bajpai and O. Rheinbach. Re-checking the Lean formalization of the Riemann hypothesis --- QED\_LEAF: A release gate for Lean 4 with a proved decision policy. Preprint, 2026. \url{https://arxiv.org/abs/2612.17783}.
+\bibitem{krHOL} J. Harrison. Towards self-verification of HOL Light. In \emph{IJCAR}, 2006. doi:10.1007/11814771\_17.
+\bibitem{krCandle} O. Abrahamsson, M. O. Myreen, R. Kumar and T. Sewell. Candle: A verified implementation of HOL Light. \emph{LIPIcs} 237 (2022), article 3. doi:10.4230/LIPIcs.ITP.2022.3.
+\bibitem{krCoq} M. Sozeau, S. Boulier, Y. Forster, N. Tabareau and T. Winterhalter. Coq Coq Correct! Verification of type checking and erasure for Coq, in Coq. \emph{Proc. ACM Program. Lang.} 4 (2020), POPL, article 8.
+\bibitem{krLeroy} X. Leroy. A formally verified compiler back-end. \emph{Journal of Automated Reasoning} 43 (2009), 363--446. doi:10.1007/s10817-009-9155-4.
+\bibitem{krMonniaux} D. Monniaux and S. Boulm\'e. The trusted computing base of the CompCert verified compiler. In \emph{ESOP}, 2022, 204--233. doi:10.1007/978-3-030-99336-8\_8.
+\bibitem{krOdd} G. Gonthier et al. A machine-checked proof of the odd order theorem. In \emph{ITP}, 2013. doi:10.1007/978-3-642-39634-2\_14.
+\bibitem{krKepler} T. Hales et al. A formal proof of the Kepler conjecture. \emph{Forum of Mathematics, Pi} 5 (2017), e2. doi:10.1017/fmp.2017.1.
+\bibitem{krMini} K. Zheng, J. M. Han and S. Polu. miniF2F: A cross-system benchmark for formal Olympiad-level mathematics. \emph{ICLR}, 2022. \url{https://openreview.net/forum?id=9ZPegFuFTFv}.
+\bibitem{krPutnam} G. Tsoukalas et al. PutnamBench: Evaluating neural theorem-provers on the Putnam Mathematical Competition. \emph{Advances in Neural Information Processing Systems} 37 (2024), Datasets and Benchmarks. doi:10.52202/079017-0368.
+\bibitem{krFault} P. S. Ammanamanchi, S. Bhat and S. Biderman. Faults in our formal benchmarking: Dataset defects and evaluation failures in Lean theorem proving. \emph{PMLR} 306 (2026), 2431--2462. \url{https://proceedings.mlr.press/v306/ammanamanchi26a.html}.
+\bibitem{krPB} P. Jana, K. Kale, A. E. Tanriverdi, C. Song, S. Vishwanath and V. Ganesh. ProofBridge: Auto-formalization of natural language proofs in Lean via joint embeddings. \emph{ICLR}, 2026. \url{https://openreview.net/pdf?id=U2jxHXuOX9}.
+\bibitem{knight} J. C. Knight and N. G. Leveson. An experimental evaluation of the assumption of independence in multiversion programming. \emph{IEEE Transactions on Software Engineering} 12 (1986), 96--109.
+\bibitem{yang} X. Yang, Y. Chen, E. Eide and J. Regehr. Finding and understanding bugs in C compilers. In \emph{PLDI}, 2011, 283--294.
+\bibitem{barr} E. T. Barr, M. Harman, P. McMinn, M. Shahbaz and S. Yoo. The oracle problem in software testing: A survey. \emph{IEEE Transactions on Software Engineering} 41 (2015), 507--525.
+\bibitem{kodkod} E. Torlak and D. Jackson. Kodkod: A relational model finder. In \emph{TACAS}, LNCS 4424, 2007, 632--647.
+\bibitem{biere} A. Biere, A. Cimatti, E. M. Clarke and Y. Zhu. Symbolic model checking without BDDs. In \emph{TACAS}, LNCS 1579, 1999, 193--207.
+\bibitem{dwork} C. Dwork, V. Feldman, M. Hardt, T. Pitassi, O. Reingold and A. Roth. The reusable holdout: Preserving validity in adaptive data analysis. \emph{Science} 349 (2015), 636--638.
+\bibitem{kapoor} S. Kapoor and A. Narayanan. Leakage and the reproducibility crisis in machine-learning-based science. \emph{Patterns} 4 (2023), 100804.
+\bibitem{munafo} M. R. Munaf\`o et al. A manifesto for reproducible science. \emph{Nature Human Behaviour} 1 (2017), 0021.
+\bibitem{chow} C. K. Chow. On optimum recognition error and reject tradeoff. \emph{IEEE Transactions on Information Theory} 16 (1970), 41--46.
+\bibitem{selective} Y. Geifman and R. El-Yaniv. Selective classification for deep neural networks. In \emph{Advances in Neural Information Processing Systems} 30, 2017.
+\bibitem{sokolova} M. Sokolova and G. Lapalme. A systematic analysis of performance measures for classification tasks. \emph{Information Processing and Management} 45 (2009), 427--437.
+\bibitem{dietterich} T. G. Dietterich. Approximate statistical tests for comparing supervised classification learning algorithms. \emph{Neural Computation} 10 (1998), 1895--1923.
+\bibitem{morris} T. P. Morris, I. R. White and M. J. Crowther. Using simulation studies to evaluate statistical methods. \emph{Statistics in Medicine} 38 (2019), 2074--2102.
+\bibitem{demillo} R. A. DeMillo, R. J. Lipton and F. G. Sayward. Hints on test data selection: Help for the practicing programmer. \emph{Computer} 11 (1978), no. 4, 34--41.
+\bibitem{jia} Y. Jia and M. Harman. An analysis and survey of the development of mutation testing. \emph{IEEE Transactions on Software Engineering} 37 (2011), 649--678.
+\bibitem{quick} K. Claessen and J. Hughes. QuickCheck: A lightweight tool for random testing of Haskell programs. In \emph{ICFP}, 2000, 268--279.
+\bibitem{metamorphic} S. Segura, G. Fraser, A. B. S\'anchez and A. Ruiz-Cort\'es. A survey on metamorphic testing. \emph{IEEE Transactions on Software Engineering} 42 (2016), 805--824.
+\bibitem{klee} C. Cadar, D. Dunbar and D. Engler. KLEE: Unassisted and automatic generation of high-coverage tests for complex systems programs. In \emph{OSDI}, 2008, 209--224.
+\bibitem{lgLow} L. L\"owenheim. \"Uber M\"oglichkeiten im Relativkalk\"ul. \emph{Mathematische Annalen} 76 (1915), 447--470.
+\bibitem{lgBeh} H. Behmann. Beitr\"age zur Algebra der Logik, insbesondere zum Entscheidungsproblem. \emph{Mathematische Annalen} 86 (1922), 163--229.
+\bibitem{lgBBJ} G. S. Boolos, J. P. Burgess and R. C. Jeffrey. Monadic and dyadic logic. In \emph{Computability and Logic}, 4th ed., Cambridge University Press, 2002, 270--278. doi:10.1017/CBO9781139164931.022.
+\bibitem{lgBGG} E. B\"orger, E. Gr\"adel and Y. Gurevich. \emph{The Classical Decision Problem}. Springer, 1997.
+\bibitem{lgHarrison} J. Harrison. \emph{Handbook of Practical Logic and Automated Reasoning}. Cambridge University Press, 2009. doi:10.1017/CBO9780511576430.
+\bibitem{lgDell} P. Dellunde. Equality-free logic: The method of diagrams and preservation theorems. \emph{Logic Journal of the IGPL} 7 (1999), 717--732. doi:10.1093/jigpal/7.6.717.
+\bibitem{lgCDJ} E. Casanovas, P. Dellunde and R. Jansana. On elementary equivalence for equality-free logic. \emph{Notre Dame Journal of Formal Logic} 37 (1996), no.~3. doi:10.1305/ndjfl/1039886524.
+\bibitem{lgCarr} F. Carreiro, A. Facchini, Y. Venema and F. Zanasi. Model theory of monadic predicate logic with the infinity quantifier. \emph{Archive for Mathematical Logic} 61 (2022), 465--502. doi:10.1007/s00153-021-00797-0.
+\bibitem{lgEF} H.-D. Ebbinghaus and J. Flum. \emph{Finite Model Theory}, 2nd ed. Springer, 2005. doi:10.1007/3-540-28788-4.
+\bibitem{lgHod} W. Hodges. \emph{Model Theory}. Cambridge University Press, 1993. doi:10.1017/CBO9780511551574.
+\bibitem{lgMark} D. Marker. \emph{Model Theory: An Introduction}. Graduate Texts in Mathematics 217, Springer, 2002. doi:10.1007/b98860.
+\bibitem{lgBad} G. Badia, X. Caicedo and C. Noguera. Maximality of logic without identity. \emph{Journal of Symbolic Logic} 89 (2024), no.~1. doi:10.1017/jsl.2023.2.
+\bibitem{lgFra} R. Fra\"iss\'e. Sur quelques classifications des syst\`emes de relations. \emph{Publications scientifiques de l'Universit\'e d'Alger, S\'erie A} 1 (1954, published 1955), 35--182.
+\bibitem{lgEhr} A. Ehrenfeucht. An application of games to the completeness problem for formalized theories. \emph{Fundamenta Mathematicae} 49 (1961), 129--141. doi:10.4064/fm-49-2-129-141.
+\bibitem{lgLib} L. Libkin. \emph{Elements of Finite Model Theory}. Springer, 2004. doi:10.1007/978-3-662-07003-1.
+\bibitem{lgLew} H. R. Lewis. Complexity results for classes of quantificational formulas. \emph{Journal of Computer and System Sciences} 21 (1980), no.~3. doi:10.1016/0022-0000(80)90027-6.
+\bibitem{lgBry} R. E. Bryant. Graph-based algorithms for Boolean function manipulation. \emph{IEEE Transactions on Computers} C-35 (1986), 677--691.
+\bibitem{lgReg} G. Reger, M. Suda and A. Voronkov. Finding finite models in multi-sorted first-order logic. In \emph{SAT 2016}, Springer, 2016, 323--341.
+\bibitem{lgLam} P. Lammich. Fast and verified UNSAT certificate checking. In \emph{IJCAR 2024}, LNCS 14739, Springer, 2024, 439--457. doi:10.1007/978-3-031-63498-7\_26.
+\bibitem{lgMor} M. Mortimer. On languages with two variables. \emph{Zeitschrift f\"ur mathematische Logik und Grundlagen der Mathematik} 21 (1975), 135--140. doi:10.1002/malq.19750210118.
+\bibitem{lgGKV} E. Gr\"adel, P. G. Kolaitis and M. Y. Vardi. On the decision problem for two-variable first-order logic. \emph{Bulletin of Symbolic Logic} 3 (1997), 53--69. doi:10.2307/421196.
+\bibitem{lgKirst} D. Kirst and D. Larchey-Wendling. Trakhtenbrot's theorem in Coq: Finite model theory through the constructive lens. \emph{Logical Methods in Computer Science} 18 (2022), no.~2, article 17. doi:10.46298/lmcs-18(2:17)2022.
+\end{thebibliography}\end{document}
