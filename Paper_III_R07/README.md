@@ -10,5 +10,6 @@ Paper III, R07 of the NOVA Q / EIT Research Series compares 2,612 rank-two ellip
 
 - [Paper III R07, PDF](Paper_III_R07_250B.pdf)
 - [Computational supplement, ZIP](Paper_III_R07_Code_Proofs.zip)
+- [A3 poster with DOI and QR code, PDF](Paper_III_R07_Hologram.pdf)
 
 Verify this directory with `sha256sum -c SHA256SUMS.txt`. Extract the supplement in a separate directory and run `python3 -B validate.py` from its root. See its README for tool-specific checks and LICENSE.txt for earlier grants.
