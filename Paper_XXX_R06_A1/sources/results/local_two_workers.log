@@ -1,0 +1,302 @@
+PASS manifest 59
+Python 3.12.16 python-flint 0.9.0 FLINT 3.6.0 SymPy 1.14.0
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+RUN lean -DwarningAsError=true -o Core.olean Core.lean
+'Nova.recover_on_image' depends on axioms: [Classical.choice]
+'Nova.obstruct' does not depend on any axioms
+'Nova.commit_consistent' depends on axioms: [propext, Quot.sound]
+'Nova.commute_run' does not depend on any axioms
+'Nova.no_open' depends on axioms: [propext, Quot.sound]
+exit 0
+RUN lean -DwarningAsError=true -o Sphere.olean Sphere.lean
+'Nova.Sphere.B_after_F' does not depend on any axioms
+'Nova.Sphere.F_after_B' does not depend on any axioms
+'Nova.Sphere.F_squared' does not depend on any axioms
+'Nova.Sphere.F_cubed' does not depend on any axioms
+'Nova.Sphere.F_preserves_normSq' depends on axioms: [propext]
+'Nova.Sphere.B_preserves_normSq' depends on axioms: [propext]
+'Nova.Sphere.scalar_collision' does not depend on any axioms
+'Nova.Sphere.no_scalar_decoder' does not depend on any axioms
+'Nova.Sphere.swap_involution' does not depend on any axioms
+'Nova.Sphere.retained_environment' does not depend on any axioms
+'Nova.Sphere.device_collision' does not depend on any axioms
+'Nova.Sphere.no_device_decoder' does not depend on any axioms
+'Nova.Sphere.feedback_inverse' depends on axioms: [propext]
+'Nova.Sphere.feedback_collision' does not depend on any axioms
+exit 0
+RUN lean -DwarningAsError=true -o Nova.olean Nova.lean
+'Nova.blocks' does not depend on any axioms
+'Nova.unique_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.recover' depends on axioms: [propext, Quot.sound]
+'Nova.sign_needed' does not depend on any axioms
+exit 0
+RUN lean -DwarningAsError=true -o Glass.olean Glass.lean
+exit 0
+RUN lean -DwarningAsError=true -o Audit.olean Audit.lean
+'Nova.Glass.report_ok' depends on axioms: [propext, Quot.sound]
+'Nova.Glass.compose' depends on axioms: [propext, Quot.sound]
+'Nova.Glass.cannot_reuse_review' depends on axioms: [propext, Quot.sound]
+'Nova.Glass.reviewed_requires_both' depends on axioms: [propext]
+'Nova.Glass.Tests.all_84_mutations_blocked' does not depend on any axioms
+("technical fixture", true)
+("missing review", false)
+("closing link with mismatched endpoint", false)
+("stale mock review", false)
+("all direct mutations blocked", true)
+exit 0
+RUN lean -DwarningAsError=true -o Temporal.olean Temporal.lean
+'Nova.Temporal.branches_agree' does not depend on any axioms
+'Nova.Temporal.no_factor_decoder' does not depend on any axioms
+'Nova.Temporal.fixed_index_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.hidden_index_collision' does not depend on any axioms
+'Nova.Temporal.saturation_collision' does not depend on any axioms
+'Nova.Temporal.remember_excess' depends on axioms: [propext, Quot.sound]
+'Nova.Temporal.within_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.crossing_gap' depends on axioms: [propext, Quot.sound]
+'Nova.Temporal.crossing_minimum' does not depend on any axioms
+'Nova.Temporal.cleared_gap' does not depend on any axioms
+'Nova.Temporal.all_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.code_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+RUN lean -DwarningAsError=true -o Quantized.olean Quantized.lean
+'Nova.Temporal.Quantized.readout_near' depends on axioms: [propext, Quot.sound]
+'Nova.Temporal.Quantized.near_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.Quantized.readout_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.Quantized.collision14' does not depend on any axioms
+'Nova.Temporal.Quantized.collision_le13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.Quantized.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.Quantized.lookup_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nova.Temporal.Quantized.roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+RUN lean -DwarningAsError=true -o Feedback.olean Feedback.lean
+'Nova.Sphere.Feedback.reverse_propagates' does not depend on any axioms
+'Nova.Sphere.Feedback.necessary' does not depend on any axioms
+'Nova.Sphere.Feedback.cube_return' does not depend on any axioms
+'Nova.Sphere.Feedback.criterion' does not depend on any axioms
+'Nova.Sphere.Feedback.step_iff' does not depend on any axioms
+'Nova.Sphere.Feedback.step_cubed' does not depend on any axioms
+'Nova.Sphere.Feedback.step_has_inverse' depends on axioms: [propext]
+exit 0
+RUN lean -DwarningAsError=true -o Bins.olean Bins.lean
+'Nova.Bins.scan_append' depends on axioms: [propext]
+'Nova.Bins.join' depends on axioms: [propext]
+'Nova.Bins.ordered' depends on axioms: [propext, Quot.sound]
+'Nova.Bins.unique' depends on axioms: [propext, Quot.sound]
+'Nova.Bins.certify' depends on axioms: [propext, Quot.sound]
+exit 0
+RUN lean --run Evaluation.lean
+exit 0
+RUN python -B readings.py evaluation.csv
+PASS: 79992 / 79992 Lean and Fraction readouts 31d6753e3dd776949a39b75e3450c47bcdd011fa207852e8619f2ce92e331387
+exit 0
+RUN python -B traces.py
+PASS: 328 point counts, 164 matching trace pairs
+exit 0
+RUN python -B isogeny.py
+A B C D -5617/48 452681/864 33743/48 -125911/864 row coefficients [(0, 0, -1), (0, -1, 0), (1, 0, 0)] -1
+F,G,L,H,K Poly(6912*X**4 + 1617696*X**2 - 28971584*X + 94652067, X, domain='ZZ') Poly(27648*X**3 - 3235392*X + 14485792, X, domain='ZZ') 6912 1338744647402709778729555193640443418589003776 1672729158828407932954008162280673118190043136
+radius [0.000529636565 +/- 3.43e-13] mid Matrix([[1.42500916, -0.215236597, 0.457365183], [-0.215236597, 1.02240948, -0.422179900], [0.457365183, -0.422179900, 1.56039684]]) rho 0.002118546261044685 shift minors [1.1728906140779145, 0.8571402168625554, 0.834315301817139]
+vectors 80 min 1.020290936476158 diag [[1.424479523773698, 1.4255387969042204], [1.0218798461719416, 1.022939119302464], [1.5598672063097183, 1.5609264794402407]]
+exit 0
+RUN python -B zeros.py
+{"flint": "0.9.0", "libflint": "3.6.0", "total": 10000, "overlap_and_residual_1024": 46, "max_reloaded_radius": "[6.23000e-150 +/- 2.05e-158]"}
+exit 0
+RUN python -B ledger.py ledger
+n,raw,accepted_exact,logs,states,exact_zero,exact_max,union_zero,union_max,raw_zero,raw_max,max_den
+0,1,1,1,1,1,1,1,1,1,1,1
+1,6,3,4,3,1,1,2,2,4,4,4
+2,36,9,13,8,2,2,4,4,17,17,19
+3,216,27,40,22,3,3,7,7,75,75,97
+4,1296,81,121,61,5,5,12,12,338,338,508
+5,7776,243,364,174,8,8,20,20,1541,1541,2683
+6,46656,729,1093,508,13,13,33,33,7069,7069,14209
+7,279936,2187,3280,1497,21,21,54,54,32532,32532,75316
+8,1679616,6561,9841,4430,34,34,88,88,149965,149965,399331
+9,10077696,19683,29524,13142,55,55,143,143,691903,691903,2117473
+10,60466176,59049,88573,39054,89,89,232,232,3193706,3193706,11228332
+11,362797056,177147,265720,116225,144,144,376,376,14745009,14745009,59541067
+12,2176782336,531441,797161,346187,233,233,609,609,68084297,68084297,315732481
+
+d=5 {'words': 7776, 'checks': 38880, 'commits': 19440, 'states': 174, 'logs': 364}
+zero logs ['-', 'Z', 'AB', 'ZZ', 'ABZ', 'ZAB', 'ZZZ', 'ABAB', 'ABZZ', 'ZABZ', 'ZZAB', 'ZZZZ', 'ABABZ', 'ABZAB', 'ABZZZ', 'ZABAB', 'ZABZZ', 'ZZABZ', 'ZZZAB', 'ZZZZZ']
+AB ZZ 0 0
+AB Z 0 0
+Z  0 0
+AZB ZAB -1/13 0
+exit 0
+RUN python -B integrate.py
+disjoint gap clearance 850 35184372088832 6934 4150
+energy 512 [1.72300485630e-13 +/- 4.50e-26] (6934, 4150) [0.503566056849964 +/- 5.17e-17] [0.503481132847161 +/- 3.02e-16]
+energy 1024 [1.72300485630e-13 +/- 4.50e-26] (6934, 4150) [0.503566056849964 +/- 5.17e-17] [0.503481132847161 +/- 3.02e-16]
+Decimal [5.12432073e-81 +/- 1.22e-90]
+first disjoint {'bits': 42, 'ambiguous_neighbors': 0, 'split_intervals': 170}
+synthetic controls 42 denied
+exit 0
+RUN python -B check_endpoints.py fresh
+{
+  "status": "PASS_SCOPED",
+  "python": "3.12.16",
+  "algorithm": "exact alternating Taylor 46/47 on g/4 followed by eighth power with outward integer rounding",
+  "fixed_denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000",
+  "inputs_sha256": {
+    "XXIV/outputs/grid.csv": "af4c795f7818c41c9ac8693ca3fb8e067a3b8e19987e5a53c856402089386d94",
+    "XXX/data/energy.csv": "0aff6e40dd7e68994df34dc2a2e69caf72348693b7f886b84e88f16a7afe0c92",
+    "XXX/data/resolution.json": "9ea7cef02f65d1b7b35f917899de82fc493ff1c211289236e9c099cc7dba9de4",
+    "XXX/data/audit.json": "ae4e11aef5d3eeeb0c5fdefaa3cdcd3d0aba923663d0b98706024d194486598a",
+    "XXX/data/bindings.json": "6b773f0686c3562e8e8ec50ca71d02ceb2a0a764c2b2d566960d78f581913fa1"
+  },
+  "script_sha256": "b344465ea476742fc3473d9b5bb280426ab5e4a5d7fd2c47ce0b6b5ad4d5722d",
+  "rows": 9999,
+  "energy_endpoints_contained_in_stored_balls": 19998,
+  "max_endpoint_width": "0.000000000000000000000000000000000000000000000000000000000000000000000002",
+  "gap_denominator": 35184372088832,
+  "min_gap_units": [
+    850,
+    6934,
+    4150
+  ],
+  "second_gap_units": [
+    2035,
+    7887,
+    6863
+  ],
+  "minimum_energy_separation": {
+    "pair": [
+      6934,
+      4150
+    ],
+    "lower": "0.000000000000172300485629955039340968102223405137972476253581758889755466",
+    "upper": "0.000000000000172300485629955039340968102223405137972476253581758889755468"
+  },
+  "second_energy_separation": {
+    "pair": [
+      7887,
+      6863
+    ],
+    "lower": "0.000000000000412506383430867033730013090604005204451699942040262937196847",
+    "upper": "0.000000000000412506383430867033730013090604005204451699942040262937196849"
+  },
+  "resolution_rows_matched": 57,
+  "collisions_39_to_43": {
+    "39": [
+      [
+        6934,
+        4150,
+        276838363469,
+        276838363469
+      ],
+      [
+        8038,
+        6838,
+        276837027595,
+        276837027595
+      ],
+      [
+        4765,
+        6709,
+        276791679966,
+        276791679966
+      ]
+    ],
+    "40": [
+      [
+        7887,
+        6863,
+        553676715059,
+        553676715059
+      ],
+      [
+        3584,
+        8237,
+        553676685417,
+        553676685417
+      ]
+    ],
+    "41": [
+      [
+        6934,
+        4150,
+        1107353453877,
+        1107353453877
+      ],
+      [
+        7887,
+        6863,
+        1107353430118,
+        1107353430118
+      ]
+    ],
+    "42": [],
+    "43": []
+  },
+  "ambiguous_index_sets_at_41": [
+    [
+      4150,
+      6934
+    ],
+    [
+      6863,
+      7887
+    ]
+  ],
+  "reachable_bins_at_42": 10169,
+  "distinct_bin_sign_readings": 20338,
+  "logical_signed_labels": 19998,
+  "labels_with_two_readings": 340,
+  "all_q_ge_43_from_clearance": true,
+  "uniform_additive_error_at_42": {
+    "critical_infimum_lower": "0.000000000000013200758233846497343112020622606673608530047712631133697260",
+    "critical_infimum_upper": "0.000000000000013200758233846497343112020622606673608530047712631133697261",
+    "limiting_pair": [
+      6934,
+      4150
+    ],
+    "strictly_safe_test_value": "0.000000000000010000000000000000000000000000000000000000000000000000000000",
+    "exact_sign_required": true
+  },
+  "scope": "Conditional on supplied XXIV gap intervals. Physical observations and zero isolation not evaluated."
+}
+exit 0
+RUN python -B check_fields.py
+exit 0
+RUN python -B generate.py codes.csv
+exit 0
+RUN lean -DwarningAsError=true Certificate.lean
+'Nova.Bins.certificate42' depends on axioms: [propext, Quot.sound]
+exit 0
+PASS expected rejection, exit 1: control.lean:5:6: error: tactic 'decide' proved that the proposition
+  scan 0 2214333439729
+      [{ index := 6709, lo := 2214333439725, hi := 2214333439725 },
+        { index := 4765, lo := 2214333439725, hi := 2214333439728 }] =
+    true
+is false
+
+RUN python -B sphere.py
+{'input_sha256': '6678ab6593e38538cf2938a3e71ef29d521b903af7c008d9cab9cc013bf57d52', 'labels': 19998, 'staged_points': 59994, 'norm_values': 1, 'axis_values': 19998, 'largest_axis_class': 3, 'bidirectional_pairs': 59994, 'arb_signed_rotations': {'512': 39996, '1024': 39996}, 'min_squared_chord': [268435456, 135718898258519545], 'D': 32768, 'device_swap': [[0, 0, 0, 0], [0, 1, 1, 0], [1, 0, 0, 1], [1, 1, 1, 1]]}
+{'inv': 14793, 'rot': 45201}
+exit 0
+RUN python -B common.py
+20338 19998 142366
+exit 0
+RUN python -B temporal.py
+exit 0
+RUN python -B sensitivity.py sensitivity.json
+registered 1/16 1/2 41 41 [0, 283, 1] [0, 613, 1]
+registered 1/8 1/2 39 39 [0, 136, 1] [0, 918, 1]
+registered 1/4 1/2 39 39 [0, 136, 1] [0, 1057, 1]
+registered 1/2 1/2 39 39 [0, 89, 1] [0, 714, 1]
+registered 1 0 41 41 [0, 118, 1] [0, 207, 1]
+registered 1 1/4 43 43 [0, 352, 1] [1, 164, 2]
+registered 1 1/2 42 42 [0, 170, 1] [0, 170, 1]
+registered 1 3/4 41 41 [0, 89, 1] [0, 180, 1]
+registered 2 1/2 47 47 [0, 162, 1] [18, 9, 2]
+registered 4 1/2 59 59 [0, 245, 1] [6615, 0, 104]
+uniform 1 1/2 27 27 [0, 0, 1] [0, 195, 1]
+exit 0
+RUN python -B spectral.py inputs spectral --workers 2
+Completed fresh 640-bit FLINT zero run.
+recorded {'first_disjoint': 42, 'intersections_41': [[6934, 4150, 1107353453877], [7887, 6863, 1107353430118]], 'multibin_42': 170}
+refined {'first_disjoint': 42, 'intersections_41': [[6934, 4150, 1107353453877], [7887, 6863, 1107353430118]], 'multibin_42': 0}
+PASS_SCOPED
+exit 0
+PASS_SCOPED full finite replay all selected reference bytes matched

@@ -1,0 +1,2 @@
+'Nova.R05.decode_eq' depends on axioms: [propext]
+'Nova.R05.first42' depends on axioms: [propext, Quot.sound]

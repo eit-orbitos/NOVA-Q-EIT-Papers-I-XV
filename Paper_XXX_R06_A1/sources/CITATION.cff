@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+type: software
+title: "NOVA-Q OS and the seven Millennium Problems"
+version: "R06-A1"
+message: "Please cite this version of the paper and identify the specific code or data used."
+authors:
+  - family-names: Mladenovski
+    given-names: Toni
+    orcid: "https://orcid.org/0009-0009-8343-662X"
+  - family-names: Mladenski
+    given-names: Mihail
+doi: "10.5281/zenodo.25701806"
+url: "https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXX_R06_A1"
+date-released: "2026-12-27"
+preferred-citation:
+  type: article
+  title: "NOVA-Q OS and the seven Millennium Problems"
+  authors:
+    - family-names: Mladenovski
+      given-names: Toni
+      orcid: "https://orcid.org/0009-0009-8343-662X"
+    - family-names: Mladenski
+      given-names: Mihail
+  doi: "10.5281/zenodo.25701806"
+  year: 2026
+  publisher:
+    name: Zenodo

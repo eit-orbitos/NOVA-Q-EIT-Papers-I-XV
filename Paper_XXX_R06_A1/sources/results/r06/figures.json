@@ -1,0 +1,12 @@
+{
+  "matplotlib": "3.10.8",
+  "numpy": "2.3.5",
+  "renders": {
+    "energies.pdf": true,
+    "gain.pdf": true,
+    "resolution.pdf": true,
+    "ring.pdf": true,
+    "sphere.pdf": true,
+    "timing.pdf": true
+  }
+}

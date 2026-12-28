@@ -1,0 +1,15 @@
+RUN lean --version
+version 0
+RUN lean -t0 -DwarningAsError=true -o Bins.olean Bins.lean
+Bins 0
+RUN lean -t0 -DwarningAsError=true -o Certificate.olean Certificate.lean
+Certificate 0
+RUN lean -t0 -DwarningAsError=true -o Witness.olean Witness.lean
+Witness 0
+RUN lean -t0 -DwarningAsError=true -o Threshold.olean Threshold.lean
+Threshold 0
+RUN lean -t0 -DwarningAsError=true Checks.lean
+Checks 0
+RUN lean -t0 -DwarningAsError=true WrongRow.lean
+WrongRow 1
+PASS_SCOPED extra tests

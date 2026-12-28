@@ -1,0 +1,1 @@
+'Nova.Bins.certificate42' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,69 @@
+\clearpage
+\section{Reproducing the computation on two hosts}\label{app:replay}
+\subsection{What was held fixed in the R04 comparison}\label{sec:held}
+
+The R04 comparison used three full runs of the same computational archive on 27 December 2026. Two ran locally and one ran in a private GitHub Codespace. Each began with the same input bytes. Every run regenerated both zero tables and the 46 higher-precision checks. The only planned change was the worker count at 640 bits. The 512-bit routine always used four processes.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule Setting & Local & GitHub Codespaces\\\midrule
+Linux kernel, x86-64 & 6.18.64 & 6.8.0-1073-azure\\
+Lean 4.20.0 commit & \ttf{77cfc4d1a4f6} & \ttf{77cfc4d1a4f6}\\
+CPython and SymPy & 3.12.16 and 1.14.0 & 3.12.16 and 1.14.0\\
+python-flint and FLINT & 0.9.0 and 3.6.0 & 0.9.0 and 3.6.0\\
+Workers at 640 bits & 4, then 2 & 2\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\head{What the logs establish}
+The local default transcript reproduces the saved R04 transcript. The two-worker local and remote transcripts have identical SHA-256 digests. The sole change from the default run is the command-line argument on line 296, with no difference in any calculation. Two earlier attempts to set up the remote software ended before the scientific tests began.
+
+Each full run checked 62 entries in the outer manifest and 59 in the nested manifest. The counts overlap. The driver compared 23 regenerated files and one retained input, \ttf{bindings.json}, with the reference files. All 25 ordinary invocations returned zero, including 11 Lean invocations. A separate Lean control with overlapping ranges failed as required. That failure would have invalidated the run had the diagnostic referred to a different test.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Selected result & Local & Codespaces\\\midrule
+Ordinates per table at 512 and 640 bits & 10,000 & 10,000\\
+Selected 1024-bit indices & 46 & 46\\
+Strict determinant signs in the refined calculation & 59,994 & 59,994\\
+Original rows admitting two readings at 42 bits & 170 & 170\\
+Refined rows admitting two readings at 42 bits & 0 & 0\\
+Matching memory readings at 13 through 16 bits & 79,992 & 79,992\\
+Matching 66-bit floors in the sensitivity study & 159,984 & 159,984\\
+Rejected single-role mutations & 142,366 & 142,366\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Both hosts used FLINT to index the zeros. Agreement tests reproducibility across machines with this software. A shared indexing error could persist. No new observational data or external review decisions entered either run.
+\clearpage
+\subsection{Independent arithmetic and how to inspect the evidence}
+
+\head{Two integer calculations}
+For $x=2g$ and $N=2^{100}$ the inequality $\log(1+u)\le u$ for $u>-1$ gives
+\[
+       (1-x/N)^N\le e^{-x}\le(1+x/N)^{-N}
+       \qquad(0<x<N).
+\]
+The program \ttf{squeeze.py} rounds the two positive bases outward on the $2^{-192}$ grid and squares 100 times, rounding outward after each step. Squaring preserves order on the positive half-line. At every original endpoint the resulting bounds give the same 57-bit floor. The 19,998 endpoints yield 39,996 comparisons at 41 and 42 bits. All 9,999 triples agree with the integers in the Lean source.
+
+The program \ttf{audit_tables.py} instead evaluates outward bounds for $S_{79}$ and $S_{80}$ using integer divisions. It checks 39,996 endpoints across the original and refined tables and repeats the full scan through 56 bits. Both programs ran on both hosts. The two pairs of result files agree byte for byte. Both hosts checked the four exact polynomial bounds in Appendix~\ref{app:four} with Lean 4.20.0 and a separate rational calculation in Python. The import of the data and the analytic remainder estimate remain outside the Lean proof.
+
+\head{A separate sample of ordinates}
+In a separate local experiment with mpmath 1.3.0, we evaluated Hardy's real $Z$ function at both ends of each of the 46 selected printed 512-bit intervals. Each pair had opposite signs at 190 and 225 decimal digits. The displayed values agreed to 14 significant digits across precisions. This numerical diagnostic neither certifies uniqueness in each interval nor verifies every index in the full table.
+
+\head{Reading the accompanying package}
+Run these commands in a clean extraction with Python assertions enabled. For the full run install the packages in \ttf{code/run/requirements.txt}. Lean uses its standard library.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Command & What it checks\\\midrule
+\ttf{python -B verify.py} & File digests, original sources and both sets of local and remote records.\\
+\ttf{python -B verify.py --extra} & Also rebuilds both Lean proof paths and checks both expected rejections.\\
+\ttf{python -B verify.py --full} & Also repeats the R04 computation and both integer checks locally.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The R04 server records in \ttf{r04_evidence} cover the numerical replay and its accompanying proofs. The R05 extension in \ttf{extra} has its own private records in \ttf{r05_evidence}. The local and remote logs are kept separately. No command grants release approval.

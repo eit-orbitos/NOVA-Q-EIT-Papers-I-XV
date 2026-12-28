@@ -1,0 +1,162 @@
+\section{Exact recovery with a finite observation alphabet}
+\label{sec:litfinite}
+
+\subsection{What must a decoder recover?}
+
+A reading may identify a spectral interval while leaving its mark unresolved.
+It may also identify the full marked label while leaving the original real
+energy uncertain. The first step in a recovery claim is therefore to name its
+target. In Shannon's probabilistic theory the source law determines which
+outcomes are common \cite{litShannon}. His zero-error formulation instead asks
+which pairs of inputs can produce a common output \cite{litZero}. The latter
+question is particularly useful for interval data. Bounds on a quantity give
+no reason to treat its possible values as equally likely.
+
+Let \(X\) be a finite set of labels, let \(B(x)\) be the nonempty set of
+readings allowed for \(x\), and let \(f\) specify the requested answer.
+For each reachable \(y\), form
+\[
+     F(y)=\{f(x):x\in X,\ y\in B(x)\}.
+\]
+A decoder that always returns the requested answer exists exactly when every
+\(F(y)\) has one element. Necessity follows by applying the decoder to a
+shared reading. Conversely, choose the sole element of each \(F(y)\) and
+reject unreachable readings. This is the one-use version of a distinction
+central to coding for computation \cite{litCompute}. Many source states can
+share an output as long as they agree on the function being computed.
+
+Consider the two marks attached to one spectral index. Their sets of energy
+readings coincide. If the target is the pair, every attainable energy for
+that index gives a two-label obstruction, even with exact real arithmetic.
+For a probabilistic interpretation, put equal mass on those two labels and
+select the same admissible reading in each case. The reading carries zero
+mutual information about the mark. Any subsequent operation using only the
+reading and independent randomness has success probability at most one
+half, in agreement with the data processing inequality \cite{litCover}.
+This example constructs a distribution to exhibit a failure. It leaves the
+actual frequency of the two marks unspecified.
+
+\subsection{The cost of a supplementary symbol}
+
+Join two labels by an edge if they share a reading and require different
+answers. Suppose an encoder knows the label and can send one supplementary
+symbol. The decoder knows the reading. Adjacent vertices must receive
+different symbols. Conversely a proper coloring makes the requested answer
+unique among labels compatible with both the reading and the color.
+The smallest alphabet therefore has size equal to the chromatic number.
+This is the one-shot side information argument of Witsenhausen
+\cite{litWitsenhausen,litKoulgi}. Selecting a subset of mutually
+distinguishable inputs, as in zero-error channel coding
+\cite{litZero,litLovasz}, would allow the sender to discard labels.
+Here every label must remain available.
+
+For the marked experiment write \(i=0,\ldots,9998\), one less than the
+spectral row number in Section~7 of Paper~XXX R03, and \(b\in\{0,1\}\).
+Let \(B_i(q)\) denote the inclusive integer interval of possible energy
+bins at precision \(q\). Its maximum depth is
+\[
+ d_q=\max_{z\in\mathbb{Z}}\#\{i:z\in B_i(q)\}.
+\]
+The minimum supplementary alphabet for recovering \((i,b)\) from the bin
+has exactly \(2d_q\) symbols. To see the lower bound, choose a bin of maximum
+depth. Each incident index contributes both marks, and all these labels are
+mutually confusable. For the upper bound, make two copies of every integer
+interval and process them by increasing left endpoint. Reuse a color only
+when the previous interval of that color ends strictly before the new left
+endpoint. At that endpoint at most \(2d_q-1\) previous copies remain active,
+so one color is always available. This is the interval graph coloring
+argument \cite{litGolumbic}. With the sign already known, the same argument
+on one copy gives \(d_q\) symbols.
+
+The published adjacent intersections yield a concrete comparison. At 41
+fractional bits the two colliding pairs involve four different rows.
+Three intervals containing one bin would force two adjacent intersections
+with a common middle row, since the energy intervals are ordered and rounding
+is monotone. Thus \(d_{41}=2\). At 42 bits the disjoint sets give \(d_{42}=1\).
+A label-aware encoder can therefore supplement the energy bin with two bits
+at the first precision or one bit at the second. This assumes that both
+parties have the interval table and agree on the coloring. An instrument
+that records only the sign has no access to the extra color needed at 41
+bits. The calculation measures the cost of side information under an
+explicit observation rule.
+
+\subsection{Resolution, distortion and storage}
+
+The block coding theorems of Slepian and Wolf \cite{litSW} permit a
+vanishing probability of error for correlated sources. Wyner and Ziv
+\cite{litWZ} study a distortion constraint with side information at the
+decoder. Both settings require extra choices before they can predict a
+cost here. Even two labels that collide very rarely violate the requirement
+that every admissible reading decode correctly. Conversely, replacing two
+nearby energies by one value can incur very little squared error.
+The classical scalar quantizer designs of Max and Lloyd
+\cite{litMax,litLloyd} illustrate why this latter objective leads to a
+different choice of thresholds.
+
+For the uniform quantizer \(R_q(t)=\lfloor 2^qt+1/2\rfloor\), the cell of
+integer \(z\) includes its left endpoint and excludes its right endpoint.
+This boundary convention matters when an enclosure meets a threshold
+\cite{litQuant}. For example, the exact values \(7/16\) and \(9/16\) fall
+in different cells at \(q=0\) and in the same cell at \(q=1\).
+Consequently a collision at one precision cannot establish that every
+coarser precision fails. Checking all smaller precisions addresses precisely
+this gap in a minimality claim.
+
+Once a label is known, \(2i+b\) assigns it an address in a set of size
+\(19\,998\). A fixed binary word needs 15 bits since
+\(2^{14}<19\,998\leq 2^{15}\). A grid on \([0,1]\) with \(q\) fractional
+bits has \(2^q+1\) points including both endpoints. The similar counts
+conceal different obligations. A binary address requires a shared
+enumeration. A rounded memory value must also place every allowed label in
+a distinct cell under the specified update.
+
+\subsection{Logical reversal and retained records}
+
+Reversible computation studies how a transition can preserve enough of
+its input for an inverse to exist \cite{litBennett,litFredkin}.
+A decoder that merges two admissible readings of the same label illustrates
+the distinction between label recovery and reversal of a machine step.
+The label suffices for a second lookup of its allowed readings. To reproduce
+the particular reading used in the first lookup, the machine also needs
+its position in that set. When there are at most two choices, one bit of
+local history suffices. For singleton sets its value can be fixed.
+
+Bennett's analysis of reversible simulation makes the time and storage
+costs of retaining or recomputing history explicit \cite{litTradeoffs}.
+Here reversal also depends on retaining the particular version of the
+lookup table. Changing that table can change the meaning of an otherwise
+unchanged word. Landauer's analysis concerns the physical implementation
+of logically irreversible operations \cite{litLandauer}. A count of
+address bits or of merged readings supplies no temperature, reset protocol
+or measurement of heat.
+
+\subsection{What each verification method establishes}
+
+A proof assistant can check the decoding implication with the disjointness
+of sets as a hypothesis. In Lean the kernel checks the proof against its
+declared definitions and assumptions \cite{litLean,litLean4}. Applying
+that implication to a particular file additionally requires a faithful
+translation of the file and evidence for the hypothesis. The formal
+Kepler project illustrates how a large computation can be divided into
+explicit mathematical obligations \cite{litHales}. For this experiment
+a useful boundary is the ordered pair of integer endpoints for each row.
+
+Interval arithmetic propagates bounds through the real-valued calculation
+\cite{litIA,litArb}. If both extremes of a valid enclosure round to one
+integer, monotonicity certifies that decision. If they differ, a narrower
+enclosure or a separate argument may be needed. Correct rounding of an
+individual operation \cite{litMPFR} alone gives no bound on the accumulated
+error in a composite expression. A proof of the error bound, as illustrated
+by Gappa \cite{litGappa}, and a second calculation using rational inequalities
+address different sources of uncertainty.
+
+A reader should be able to regenerate the interval table, compare individual
+endpoint decisions and locate the first disagreement. This is the practical
+reason to distribute inputs, commands, versions and intermediate results
+together \cite{litSchwab,litPeng,litSandve}. Repeating the same library call
+at greater precision tests sensitivity to precision. A different algorithm on
+the same data can detect an implementation error shared by the first two
+runs. Both still depend on the original choice of inputs. Terminology varies
+across fields \cite{litGoodman}. Following the National Academies
+\cite{litNASEM}, we reserve replication with new data for a study that
+obtains a separate body of observations.

@@ -1,0 +1,61 @@
+{
+  "decoder": [
+    4150,
+    6934,
+    6863,
+    7887,
+    46,
+    46,
+    0,
+    0
+  ],
+  "dependencies": {
+    "cover": [],
+    "decode_eq": [
+      "propext"
+    ],
+    "exceptions": [],
+    "first42": [
+      "propext",
+      "Quot.sound"
+    ],
+    "noDecoder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "taylorA": [],
+    "taylorB": [],
+    "taylorC": [],
+    "taylorD": []
+  },
+  "different_lines": 0,
+  "identical_direct_artifacts": [
+    "direct.log",
+    "direct/version.log",
+    "direct/Bins.log",
+    "direct/Certificate.log",
+    "direct/Witness.log",
+    "direct/Threshold.log",
+    "direct/Checks.log",
+    "direct/WrongRow.log",
+    "direct/summary.json"
+  ],
+  "identical_lines": 29,
+  "input_pins_verified": 12,
+  "limit": "Same Lean build on two hosts. Conditional first42. No new Arb computation.",
+  "negative_control_exits_per_host": {
+    "WrongFloor": 1,
+    "WrongRow": 1
+  },
+  "official_three_way_sha256": "2671aba0668397b3bfba6c6a36ab66cd4974cf0fe20588989bc0b05620067d95",
+  "source_sha256": {
+    "Bins.lean": "ae98384db31bcd54ff9abca3c31c18a6438e1103ee0caac4de5f025bba639c67",
+    "Certificate.lean": "d87b7edbb078e8d6ae2d3f8c250639b5e409a7f28bc65acb91f065569840db02",
+    "Checks.lean": "c2f3a5e832f65f3a9704c030aadf21d30e4dc2cbf1ba9d85e12648c46478e9b5",
+    "Threshold.lean": "6f92e52b449e8b928bb292c0daa4fac063c092e5b943d653b9fae7237118f9fb",
+    "Witness.lean": "5f1a9265ffc845ef95d7313928e6c095ffd9514296ec856060a4352b7ae18610",
+    "WrongRow.lean": "a8d4ce7a2b0dc85ecbe256c575631e83019e1b6a6160e68a1449d9fc11c0a64c",
+    "lean-toolchain": "b1a88ff98b9eb4f96aaf762f9d1ef0e692c9e52a80c51bbb58f3686a6f01571f"
+  },
+  "status": "PASS_SCOPED"
+}

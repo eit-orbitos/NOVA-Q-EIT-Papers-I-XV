@@ -1,0 +1,12 @@
+{
+  "compiler": "Tectonic 0.17.0",
+  "renderer": "1.26.6",
+  "matched_pages": 62,
+  "fields": [
+    "page text",
+    "link targets and rectangles",
+    "outline",
+    "page renders at 96 dpi"
+  ],
+  "compiler_warnings": []
+}

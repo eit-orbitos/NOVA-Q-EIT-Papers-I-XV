@@ -1,0 +1,28 @@
+{
+  "method": "integer Bernoulli squeeze, t=1, registered grid, half-up",
+  "scope": "grid to integer bins only",
+  "input_sha256": {
+    "grid.csv": "af4c795f7818c41c9ac8693ca3fb8e067a3b8e19987e5a53c856402089386d94",
+    "codes.csv": "6678ab6593e38538cf2938a3e71ef29d521b903af7c008d9cab9cc013bf57d52",
+    "Certificate.lean": "d87b7edbb078e8d6ae2d3f8c250639b5e409a7f28bc65acb91f065569840db02"
+  },
+  "intervals": 9999,
+  "q41_and_q42_endpoints_compared": 39996,
+  "matched_lean_literal_rows": 9999,
+  "colliding_bins_at_41": {
+    "1107353453877": [
+      4150,
+      6934
+    ],
+    "1107353430118": [
+      6863,
+      7887
+    ]
+  },
+  "first_disjoint": 42,
+  "last_tested": 56,
+  "no_collisions_from_first": true,
+  "split_at_42": 170,
+  "possible_unsigned_at_42": 10169,
+  "status": "PASS_SCOPED"
+}

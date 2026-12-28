@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}\def\paperid{XXX}
+\usepackage{nova}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ttf}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\head}[1]{\par\medskip{\noindent\color{teal}\bfseries\sffamily #1\par}\nobreak\smallskip}
+\newcommand{\displayfig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=.98\linewidth]{#1}\par\smallskip\raggedright\small{\bfseries\color{teal}Figure #2.} #3\end{minipage}\par\medskip}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.13}
+\linespread{1.13}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+\hypersetup{pdftitle={NOVA-Q OS and the seven Millennium Problems}}
+\novaTitle{NOVA-Q OS and the seven Millennium Problems}{Finite recovery, reversible memory and the limits of a seven-role model}
+
+\head{Abstract}
+Can a sequence of mathematical models return two labels exactly after a measurement has lost information? We study a spectral index and an independent mark on an elliptic curve. A four-level matrix converts each of 9,999 spacings between consecutive zeta zeros into a decay rate. A periodic shear carries the rate in its kinetic energy and the mark in an oriented flux. At time one, nearest rounding first distinguishes all indices at 42 fractional bits. Energy alone loses the sign at every precision.
+
+A second computation narrows all spectral enclosures. The original 170 intervals with two possible readings at 42 bits become single-reading intervals, while the separation threshold stays at 42. Changing the observation time lowers the first separating precision to 39 bits at three tested times. An equally spaced control on the same gap range needs 27 bits.
+
+We prove a direction criterion for reversible feedback on three-cycles and a sharp 15-bit threshold for the memory update. Two hosts reproduced the numerical results. In separate local and GitHub Codespaces builds, Lean 4.20.0 verified that four specified rows yield a collision at every nonnegative integer precision below 42 bits. The result depends on the supplied spectral bounds. It implies no relation among the truth values of the Millennium Problems and gives no experimental evidence for a physical device or general intelligence.
+
+\head{Reading the results}
+The 42-bit energy measurement, the 15-bit address and the 15 fractional bits in the memory update answer different questions. Appendix~\ref{app:four} proves the lower bound. Appendix~\ref{app:replay} compares the runs. Appendix~\ref{app:modules} gives both Lean modules.
+
+\medskip\noindent{\small\textbf{Keywords.} Zero-error decoding, interval arithmetic, elliptic curves, spectral gaps, periodic shear, formal verification. \quad \textbf{MSC 2020.} 94A17, 68Q60, 65G20.}
+\par\smallskip\noindent{\small\textbf{DOI.}\enspace\doilink\par}
+{\small\noindent\textbf{Rights.}\enspace\href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0} for the manuscript and original figures. The authors' original \mbox{software} uses the \href{https://polyformproject.org/licenses/noncommercial/1.0.0}{PolyForm Noncommercial License 1.0.0}. Third-party terms remain in force.\par}
+\clearpage
+\begingroup
+\renewcommand{\contentsname}{Contents}
+\setlength{\parskip}{0pt}\linespread{1.02}\selectfont
+\renewcommand{\numberline}[1]{\makebox[2.3em][l]{#1}}
+\tableofcontents
+\endgroup
+\medskip
+\head{Version and scope}
+R03 is the earlier public version \cite{prior}. R06-A1 retains the R04 numerical comparison and the R05 proof sources. Both hosts also compiled the two R05 Lean modules in separate clean directories. The simulated review decisions do not constitute human approval.
+\clearpage
+\section{A ring is a requirement on the return map}
+Consider an archive that receives an elliptic curve with marked rational points. The archive computes a spectral record and passes it to a simulator. The simulator returns a velocity field and a scalar energy. A downstream process must decide whether the original marked subgroup crossed a specified height cap. If the two possible inputs yield exactly the same energy, an arbitrarily accurate reading is still insufficient. A useful design must determine where the distinction disappeared.
+
+We call this a return problem. It makes sense for an ordinary deterministic program and can be tested before a hardware architecture is selected. A proposed return map may be required to reproduce an entire input, one decision, a distribution, or a sequence of future readouts. Each requirement gives a different design problem.
+
+The NOVA Q / EIT programme associates seven mathematical domains with this question. The association is a way to organize experiments. A successful transition between two chosen finite models is not an implication between their underlying Millennium Problems. The three-dimensional Poincaré conjecture is a theorem, proved through the Ricci-flow programme. It enters as a source of established mathematics \cite{poin}. The six remaining questions have distinct hypotheses and conclusions \cite{clay}.
+
+\displayfig{ring}{1}{Reading order of the seven mathematical roles. Arrows indicate a comparison or a proposed transfer of records. The dashed return requires sufficient retained data. The archive and operating-system specification are shared across roles.}
+
+\subsection{What is integrated}
+Each companion manuscript supplies either a mathematical statement, data for a new computation, or a diagnostic that rules out an inference. The integrated experiment has an explicit input pair $(i,b)$. The integer $i$ indexes a spectral gap and the bit $b$ distinguishes two marked subgroups in a single isogeny class. We use $b$ as a sign in a fluid field. This is a deliberate encoding choice. We do not derive the mark from the zeta zeros. Indeed Paper XXIII shows why the mark cannot in general be recovered from an elliptic $L$-function.
+
+A finite matrix turns the spacing into a decay parameter. A periodic shear gives an exact solution with that decay. A flux integral carries the sign in a cohomology class. The observation is quantized, decoded and given a finite serial number. We then test which of these operations remain valid after dropping a field. The input to the topological control is a separate family of spherical manifolds. It tests whether the kind of local observation used in the shear example can identify its ambient domain.
+
+\subsection{Main claim}
+\begin{theorem}[Finite return]\label{thm:ring}
+Use the 9,999 labeled intervals of Paper XXIV and the two marked rows at 500938 of Paper XXIII. Form the shear and the marked section of Section~\ref{sec:shear}. At time one the following statements hold.
+\begin{enumerate}
+\item The rounded energy, with the specified convention and 42 fractional bits, determines the spectral index for every value allowed by the supplied intervals.
+\item The energy alone, even unrounded, cannot determine the marked sign for a fixed index. The oriented flux through one specified section supplies the missing distinction.
+\item The pair of decoded labels has a fixed-length binary representation of 15 bits. No fixed-length binary code with fewer bits is injective on all 19,998 labeled states.
+\end{enumerate}
+\end{theorem}
+The 15-bit count excludes the codebook, interval table and work needed to produce a reading. The 42-bit figure concerns the resolution of a particular observed quantity. Comparing them as if they were two costs for the same storage operation would be misleading.
+
+\section{Seven domains, six engineering layers}
+The project classification groups Hodge and Poincaré under topological interconnection. We keep distinct mathematical roles for them and a shared engineering layer. Thus there are seven input roles and six target layers. The scheduling and archive components have access to all roles.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}p{.24\linewidth}X@{}}
+\toprule Domain & Proposed layer & Quantity checked here\\\midrule
+BSD & Algebraic storage & Discriminator for marked subgroups with equal analytic data.\\
+Riemann hypothesis & Index and archive & Ordered finite zero intervals and the labels of consecutive gaps.\\
+Yang--Mills & Quantum model & Eigenvalue intervals of a specified finite matrix.\\
+Navier--Stokes & Transport and heat & Exact decay, kinetic energy and an oriented flux.\\
+Poincaré & Interconnection & Obstruction to recognizing the three-sphere by local flow measurements.\\
+Hodge & Interconnection & Restriction of an explicit divisor class to a real three-torus.\\
+P versus NP & Processing & Whether a stored summary suffices for a fixed verification query.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+A finite verification result remains attached to its object. For example the spectral test attests a property of a matrix, and the thermal test below is a bound in a lumped model. Neither attests an operating device. The distinction matters even if both checks use the same interval library.
+
+\subsection{Evidence recovered from the project archive}
+The earlier ALCHEMY master index V1, retained privately, records seven candidate modules. Its own validation file reports zero structural errors and six missing-file warnings at the time of that inventory. The index marks canonical verification as false. Both files remain in the private archive. They establish prior organization of the domains. They do not certify that every executable was present.
+
+The reproducibility package selects the two marked curves, the zero table and the spectral register needed for this paper. It also includes the divisor restriction, the recorded measurements and the finite replay schedule. We distinguish these inputs from earlier project modules. For example, the spherical quotient in Section 6.3 can be studied without the missing Poincaré educational executable. Its results provide no test of that earlier program.
+
+\section{Definitions and their mathematical limits}
+The labels below identify the definitions used across the series. Several underlying objects, including Gram matrices, Jacobians, convolution and pair potentials, are classical. The labels identify their uses here. They do not assert historical priority over the underlying mathematics.
+
+\head{DEF-NOVAQ-01 \quad Robust Gram certificate}
+For a symmetric matrix enclosure $G$ with center $A$, choose $\rho$ so that $|v^{\top}(G-A)v|\le\rho\Vert v\Vert^2$ for every $v$. A proof of $A-\rho I\succ0$ proves positivity for every matrix in the enclosure. If a dictionary has columns with Gram matrix $G$, its linear synthesis is injective. The assignment of records to coefficient vectors can still be many-to-one. The certificate applies at the specified stage.
+
+\head{DEF-NOVAQ-02 \quad Lennard--Jones diagnostic}
+At $\epsilon,\sigma,r>0$ take $V(r)=4\epsilon[(\sigma/r)^{12}-(\sigma/r)^6]$. With $x=(\sigma/r)^6$ this is $4\epsilon(x-1/2)^2-\epsilon$. Its minimum is $-\epsilon$ at $r=2^{1/6}\sigma$. A curve of repulsion values and a tested Hamiltonian are different objects. To describe an oscillator one needs dynamics, such as a mass and equation of motion with prescribed initial conditions. No such dynamics for zeta zeros is inferred from this diagnostic \cite{jones,jones2}.
+
+\head{DEF-NOVAQ-03 \quad Differentiable transfer}
+A smooth map $F$ has derivative $DF_x$. Its determinant is defined for a square derivative in oriented coordinates. Nonvanishing gives local invertibility under the inverse function theorem. A global inverse requires further conditions. For example $(x,y)\mapsto(e^x\cos y,e^x\sin y)$ has positive determinant everywhere and identifies every $y$ with $y+2\pi$. A determinant of one can also coexist with arbitrarily large stretching, as in $\operatorname{diag}(a,1/a)$.
+
+\head{DEF-NOVAQ-04 \quad Knight graph}
+On a specified grid connect cells at coordinate increments $(\pm1,\pm2)$ or $(\pm2,\pm1)$. Record the boundary convention, allowed nodes and edge costs. A geodesic is a minimum-cost path in this declared graph. A proposal using such moves has no automatic guarantee of reaching a target, minimizing a continuous action, or taking polynomial time in another input description. The term orchestrated chaos is a motivation for testing a move rule. It has no independent mathematical role in the proofs here.
+
+\head{DEF-NOVAQ-05 \quad EIT balance}
+Given two real-valued functions $E,I$ on the same state domain and a fixed conversion coefficient $\kappa$, define the residual
+\[
+ \mathcal R(x,y)=(E(y)-E(x))+\kappa(I(y)-I(x)).
+\]
+Zero residual on every transition implies a conserved quantity by telescoping. An independently measured information quantity and declared units are required to interpret the identity as a physical law. Defining $I=(C-E)/\kappa$ makes it true by construction for $\kappa\ne0$. That choice has no empirical predictive content. We give a direct test of a different choice in Section~\ref{sec:balance}.
+
+\head{DEF-NOVAQ-06 \quad Computation record}
+A record declares its input identifier, source version, conventions, precision, procedure, output, evidence and status. An external digest of an archive permits a byte comparison to that reference. It does not establish that an equation is correct, that a timestamp was independently witnessed or that a person approved the work. A successful arithmetic comparison must not promote an unrun hardware test.
+
+\head{DEF-NOVAQ-07 \quad Holographic observation}
+A typed composition $X\to A\to H\to\Z^{\N}$ sends an input through an algebraic record to a geometry and an indexed arithmetic output. The geometry may be a finite array. An inverse is required only after naming the quantity to be recovered. Paper XXVIII \cite{p28} tests the project reference convolution implementation and finds an exact ambiguity for a supplied decision. NOVAQ-PvsNP-1 remains a proposal, with a counterexample to sufficiency of its geometric tests for that representation. The complexity question requires a statement about families of inputs and resource bounds \cite{cook}.
+
+\head{DEF-NOVAQ-08 \quad Nonlinear present-time kernel}
+Let $s$ be the working state, $e$ a proposed event, $c(s,e)$ a check and $T(s,e)$ a deterministic update that may be nonlinear. Let $h$ be a finite list of committed events. A transition is
+\[
+  (s,h)\longmapsto
+  \begin{cases}(T(s,e),h\mathbin{+\!\!+}[e]),& c(s,e)=1,\\
+                (s,h),& c(s,e)=0 .
+  \end{cases}
+\]
+The word present denotes the available state. Linear order denotes the sequence of committed records. Rejected attempts require a separate audit stream if their chronology matters. This is a computational model. A nonlinear state update still has a runtime and physical hardware still needs synchronization.
+
+\section{A composition theorem for the operating-system model}
+Let $X_0,\ldots,X_k$ be finite nonempty sets of admissible records. Write $f_j:X_{j-1}\to X_j$ for a transfer and $F_j=f_j\circ\cdots\circ f_1$. The output requested at the end is $q:X_0\to Z$. A transfer may include a side record. In that case the side record must appear in its actual codomain and be available to later transfers.
+
+\begin{proposition}[Exact return criterion]\label{prop:return}
+A decoder on the final reachable records can return $q(x)$ for every input $x$ exactly when $q$ is constant on every fiber of $F_k$. Equivalently there exist functions $q_j$ on the reachable parts of $X_j$ with $q_0=q$ and
+\[
+                  q_{j-1}=q_j\circ f_j
+\]
+there. For a return of the entire input, all transfers must be injective on their respective reachable domains.
+\end{proposition}
+\begin{proof}
+A final decoder defines $q_j$ by composing the decoder with the remaining transfers. Conversely the commuting identities telescope. To construct a decoder from the fiber condition, use the common value of $q$ on the preimages of a reached record. If two reachable records at any stage are merged, take original inputs reaching each of them. They are distinct but have the same final record. Hence full recovery fails. If every stage is injective on reached records, the composition is injective there and admits an inverse on its image.
+\end{proof}
+
+For a finite graph of modules a return along one path does not imply consistency along another. A sufficient test is to choose a common payload $Z$ and check the commuting identity on each directed edge, restricted to states reached under the allowed transitions. Every path then preserves the payload by induction. An untested edge makes every conclusion depending on it conditional. The seven mathematical problems do not come equipped with such maps merely by appearing in the same graph.
+
+\subsection{Intervals instead of single outputs}
+A numerical instrument may return any member of a nonempty set $B(x)$. Define robust recovery to require $d(b)=q(x)$ for every $b\in B(x)$. This is possible exactly when
+\[
+              q(x)\ne q(y)\ \Longrightarrow\ B(x)\cap B(y)=\varnothing .
+\]
+If the intersection is nonempty the common reading would need two decisions. If the condition holds, all inputs consistent with a reading have the same answer. An unsupported reading can be left undecided.
+
+For real closed intervals sorted by their lower endpoints and distinct target labels, it is enough to check adjacent intervals. A strict gap to the next interval implies a strict gap to every later one. With repeated labels one must take care. Adjacent tests that ignore equal labels can miss an earlier wide interval extending into a different label. Our finite experiment has one interval per spectral index before attaching the sign.
+
+\subsection{Replay and semantics}
+Let $\operatorname{run}(s_0,h)$ denote repeated application of $T$ from a fixed initial state. If the current state equals this replay, the property is preserved by DEF-NOVAQ-08. Acceptance appends exactly the update used by the state. Rejection changes neither entry. This proves the invariant by induction. It assumes deterministic evaluation, a fixed version and all necessary auxiliary inputs, including seeds or recorded choices.
+
+The converse fails. A repeated present state need not determine which path reached it. The shared five-proposal control in Papers XXVIII and XXIX \cite{p28,p29} has 7,776 raw words, 364 different committed histories and 174 final state values. All 38,880 single-step comparisons match reconstruction. The counts already show why a successful replay in one direction cannot certify a unique reverse reconstruction.
+
+\section{From elliptic marks to a finite spectral experiment}
+\subsection{The retained mark}
+The two equations in Paper XXIII \cite{p23} have left side $y^2+xy+y$ and right side $x^3+x^2+ax+b$ with respective coefficient pairs $(-117,475)$ and $(703,147)$. For clarity label the two records $b=0,1$, independently of this temporary use of $b$ as an equation coefficient. Their common conductor label is 500938. With the source subgroup generated by $(5,4),(7,4),(11,20)$, an explicit degree-three isogeny carries the marked list to a signed permutation of $(3/4,201/8),(7,70),(87,810)$ on the second curve.
+
+In the short coordinates $X=x+5/12$, $Y=y+(x+1)/2$, the map has first component
+\[
+             R(X)=X-164/(X-41/12)+656/(X-41/12)^2.
+\]
+Its second component is $R'(X)Y$. The accompanying certificate checks the polynomial identity after clearing denominators and verifies that the free lists correspond by a signed permutation. The two curves are isogenous over $\Q$ and have the same $L$-function. Under the full canonical $x$-height convention the isogeny multiplies the heights by three. In the source lattice the last successive height is less than $8/5$, while the first nonzero image height exceeds three. The cap $500938^{1/20}$ is between $8/5$ and two.
+
+Consequently $b$ can be taken to mean the result of this height test. We retain it as $\varepsilon=2b-1$. The sign has no origin in the local Euler factors. The integrations below require explicit data about both the marked subgroup and the spectral register. Their Cartesian product is part of the experimental design.
+
+\subsection{The spectral index}
+Let $\gamma_1,\ldots,\gamma_{10000}$ be the positive ordinates in the indexed table. Paper XXIII generated these values with 512-bit ball arithmetic and repeated a specified 46-index subset at 1024 bits. The design does not assume a property of all zeta zeros. Let $i=1,\ldots,9999$ and set
+\[
+ s_i=\frac{\gamma_{i+1}-\gamma_i}{2\pi}
+                 \log\frac{\gamma_i}{2\pi},\qquad x_i=\frac{3/50}{1+s_i^6}.
+\]
+All spacings in this register are positive. The response is bounded and strictly decreasing. Its exponent is a modeling choice inspired by the inverse sixth power in DEF-NOVAQ-02. A change of normalization changes the resulting codebook.
+
+The finite calculator of Paper XXIV \cite{p24} uses
+\[
+ D=\operatorname{diag}(0,0.85,1.35,2.1),\qquad
+ R=\frac1{10}
+ \begin{pmatrix}
+ 0&10&3&0\\10&0&7&2\\3&7&0&8\\0&2&8&0
+ \end{pmatrix}.
+\]
+Here $R$ is a matrix, unrelated to the rational map above. In increasing order of eigenvalues define
+\[
+       g_i=\tfrac52\big(\lambda_2(D+x_iR)-\lambda_1(D+x_iR)\big).
+\]
+The finite calculation supplies rational intervals $[a_i/d,b_i/d]$ with $d=2^{45}$ and $b_i-a_i=20$. We take these as input enclosures. The published mathematical problem of a four-dimensional Yang--Mills theory requires an independent construction of the field theory and a positive mass gap for its physical spectrum \cite{ym}. A spectral difference of a four by four matrix has no such implication.
+
+\subsection{Validity of the join}
+The two inputs are bound by different checks. For the arithmetic branch we select the two height rows, compare the complete stored good-prime signatures, and require the signed image matrix to have the indicated rows. For the spectral branch we compare the recorded SHA-256 of the ordinate file with the bytes used by the subsequent spacing calculation. We require each index once, the specified denominator and width, and strict separation after sorting. The smallest clearance of consecutive spectral intervals is $850/2^{45}$, between indices 6934 and 4150 in order of increasing gap.
+
+These checks would reject an incorrectly paired data file or an incomplete interval table. They do not prove the analytic interpretation of the upstream enclosures. A second mathematical evaluation of the transfer is given below. The data are composed through declared numerical contracts, with a source and uncertainty for each input.
+
+\section{A transport channel with an exact solution}\label{sec:shear}
+Use the flat unit torus $\R^3/\Z^3$ with coordinates $(x,y,z)$ and the standard orientation. For $g$ in the interval for $i$, and $\varepsilon\in\{-1,1\}$, put
+\[
+ \nu=\frac{g}{4\pi^2},\qquad
+ u_{g,\varepsilon}(t,x,y,z)=\big(e^{-gt}\sin(2\pi y),0,\varepsilon\big).
+\]
+The coefficient $\nu$ is chosen for each input. This is a one-mode realization of a prescribed decay rate. In particular this construction does not solve the fixed-viscosity three-mode matching problem of Paper XXV \cite{p25}. That paper gives an obstruction to a simultaneous exact match for the stated finite spectrum.
+
+\begin{lemma}[Shear, energy and flux]\label{lem:fluid}
+The field solves the unforced incompressible Navier--Stokes equations for $t\ge0$ with constant pressure. Its kinetic energy and half the squared $L^2$-norm of its curl are
+\[
+ E_g(t)=\tfrac12+\tfrac14e^{-2gt},
+ \qquad Z_g(t)=\pi^2 e^{-2gt}.
+\]
+The flux through the oriented section $z=0$ is $\varepsilon$.
+\end{lemma}
+\begin{proof}
+The first component is independent of $x$, the second vanishes and the third is constant. Hence the divergence is zero. In the convection term the only derivatives multiplied by nonzero components are $\partial_x$ and $\partial_z$, which annihilate the field. The Laplacian of the sine profile equals $-4\pi^2$ times itself. The first component of $\nu\Delta u$ is therefore its time derivative and the remaining components vanish.
+
+The normalized integral of $\sin^2(2\pi y)$ equals $1/2$, giving the kinetic formula. The curl has last component $-2\pi e^{-gt}\cos(2\pi y)$ and two zero components. Integrating its square gives the second formula. The third velocity component integrates to $\varepsilon$ on the section of unit area.
+\end{proof}
+
+The energy and the vorticity are independent of the sign. Such agreement is exact at every time, so an arbitrarily fine time series of these observables still cannot recover the sign. In fact even the full vorticity field is insensitive to the added constant. The section has to be oriented if the desired information is its sign.
+
+\subsection{The role of the Jacobian}
+The material map from a point $(x_0,y_0,z_0)$ is
+\[
+ \left(x_0+\frac{1-e^{-gt}}{g}\sin(2\pi y_0),\
+ y_0,\ z_0+\varepsilon t\right)\pmod{\Z^3}.
+\]
+Differentiating gives an upper triangular matrix with unit diagonal. Its inverse simply subtracts the first displacement and the translation in $z$. Thus both volume preservation and global invertibility are verified directly. At every integer time the $z$-translation is zero on the torus for both signs. Sampling only the positions at such times loses the sign even when every initial point is known.
+
+This gives another precise failure of a generic Jacobian claim. A perfectly regular material map can be observationally ambiguous. The continuous trajectory, its oriented lift or the flux integral contains information absent from integer-time snapshots. In more general flows volume preservation by itself gives no bound on the largest derivative or on vorticity, and hence no general regularity theorem \cite{ns}.
+
+\subsection{A cohomology class with an explicit algebraic lift}
+Contracting the volume form with $u$ gives
+\[
+ \beta=e^{-gt}\sin(2\pi y)\,dy\wedge dz+\varepsilon\,dx\wedge dy.
+\]
+At fixed $t$ the first term is the differential of $-e^{-gt}\cos(2\pi y)\,dz/(2\pi)$. The second term has the nonzero period $\varepsilon$ on the specified section. Thus the de Rham class is exactly $\varepsilon[dx\wedge dy]$.
+
+Let $C=\mathbb C/(\Z+i\Z)$ and embed the torus into $C^2$ by $(x,y,z)\mapsto(x+iy,z)$. The divisor $\{0\}\times C$ has cohomology class the pullback from the first factor of its normalized area class. Restriction to the embedded torus gives $[dx\wedge dy]$. A signed multiple therefore lifts the required class. A negative coefficient is allowed for a signed algebraic cycle and makes no claim about effectivity. The square elliptic curve here is a convenient auxiliary choice, distinct from the two input curves.
+
+This explicit divisor uses a classical case of the theory of algebraic cycles. It does not resolve the higher-codimension Hodge conjecture \cite{hodge}. The companion study of the marked atlas in Paper XXVII \cite{p27} treats other slopes, complex structures and primitive embeddings. The calculation here deliberately uses a single period so its sign can be reconstructed without any untested recognition procedure.
+
+\subsection{What changes on a three-sphere}
+For $S^3$ the second real cohomology group is zero. Every closed two-form has zero period on every closed oriented section. Consequently the two nonzero period labels in the torus construction cannot be transported by the same cohomology rule into a three-sphere. A change of topology requires either a new observation or a separately retained mark.
+
+The Poincaré theorem applies to a closed, connected, simply connected three-manifold. It does not promote a volume-preserving torus flow to a sphere. In Paper XXVI \cite{p26} a spherical quotient by a group of order 120 gives a distinct control. The supplied multiplication table has 120 elements and every element is represented among commutators. The quotient can have the homology of a three-sphere while retaining nontrivial fundamental group. The local flow and the global quotient are tested by different evidence. A separate atlas computation in Paper XXVII constructs the boundary of a particular convex four-polytope by 30 inequalities. Its radial sphere argument is geometric. The elliptic product used for divisor classes is a different four-dimensional space.
+
+\section{A finite decoder with a measured precision threshold}
+\subsection{Monotone transfer}
+At time one use $E(g)=1/2+e^{-2g}/4$. Differentiation gives $E'(g)=-e^{-2g}/2$. The exact energy interval for the $i$th input enclosure is
+\[
+ I_i=[E(b_i/d),E(a_i/d)].
+\]
+For any increasing pair $g_1<g_2$ inside $[g_-,g_+]$, the mean value theorem yields
+\[
+ \tfrac12e^{-2g_+}(g_2-g_1)\le E(g_1)-E(g_2)
+       \le\tfrac12 e^{-2g_-}(g_2-g_1).
+\]
+A disjoint input list therefore gives disjoint output intervals in reverse order. The lower constant becomes small at large time or large rates. At time zero all readings agree. Taking a limit after perfect measurements need not preserve their finite distinguishability.
+
+\displayfig{energies}{2}{The 9,999 ordered intervals after the shear transformation. The plot uses rounded lower endpoints. The right panel presents a descriptive histogram. All separations in the proof use full endpoints.}
+
+The observed energy range is approximately $[0.50348113284716,0.50356605684997]$. The least positive clearance is
+\[
+ 1.72300485629955\cdot10^{-13}
+\]
+to the shown digits, again between 6934 and 4150. The next smallest is about $4.12506\cdot10^{-13}$ between 7887 and 6863. A decimal display with a small number of digits can hide these distinctions.
+
+\subsection{Rounding as a set-valued measurement}
+Fix a nonnegative integer $q$ and let $K=2^q$. Round at half units upward. Write the integer bin as $R_q(E)=\lfloor KE+1/2\rfloor$. For an interval $I_i=[L_i,U_i]$ the set of attainable integer observations is
+\[
+ \mathcal B_i(q)=
+ [\lfloor KL_i+1/2\rfloor,\lfloor KU_i+1/2\rfloor]\cap\Z .
+\]
+All intermediate integers occur because the scalar quantizer has unit jumps. Two labels can be distinguished for every allowed input if and only if their sets of bins are disjoint. It is quite possible for one label to have two admissible readings without either reading being shared with another label.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule Fractional bits & Adjacent intersections & Multi-bin inputs\\\midrule
+20&9909&0\\25&7435&0\\30&1394&1\\35&70&1\\
+36&34&4\\37&19&5\\38&7&17\\39&3&23\\40&2&63\\
+41&2&89\\42&0&170\\43&0&344\\44&0&687\\
+45&0&1425\\46&0&2853\\47&0&5631\\48&0&9999\\\bottomrule
+\end{tabular}
+\end{center}
+The first column measures resolution in dimensionless energy units. The second counts adjacent pairs after ordering and does not count every pair in a larger colliding group. The third counts the distinct input intervals containing readings from more than one bin.
+
+\begin{proposition}[Resolution on the recorded intervals]\label{prop:q}
+For this register the first nonnegative integer precision for which all bin sets are pairwise disjoint is $q=42$. Every $q\ge43$ also separates the sets.
+\end{proposition}
+\begin{proof}
+We check $q=0,\ldots,42$ directly by comparing consecutive endpoint bins. All smaller values have an intersection. At 41 bits the pairs $(6934,4150)$ and $(7887,6863)$ respectively share bins 1107353453877 and 1107353430118. At 42 bits there are no intersections. The next paragraph details a rational verification of the necessary floor decisions. For $q\ge43$ the bin width is at most $2^{-43}$, strictly smaller than the minimum interval clearance. Two readings that far apart cannot be in the same bin.
+\end{proof}
+
+A collision under nearest rounding can disappear at a coarser precision because midpoint thresholds move. The scan therefore checks each precision separately. Appendix~\ref{app:four} gives a shorter witness for the lower bound using only two pairs. The result concerns this register and rounding rule.
+
+\displayfig{resolution}{3}{Different numerical questions give opposite trends. A vertical marker identifies 42 bits. Counts are increased by one for the logarithmic axes so that zero is visible.}
+
+\subsection{Independent rational verification}
+For each positive endpoint $g$ put $x=g/4$. The input satisfies $0<x<1$. With $p_k(x)=\sum_{j=0}^k(-x)^j/j!$ the alternating-series bound gives
+\[
+          0<p_{47}(x)\le e^{-x}\le p_{46}(x).
+\]
+Raise these two bounds to power eight to enclose $e^{-2g}$. The rational checker uses integer arithmetic and outward rounding of intermediate quantities. If the two enclosing integers obtained by applying the floor test to a lower and upper bound agree, that integer is the required bin. An endpoint too close to certify would force an undecided outcome for the affected test.
+
+The original single-host run compared 512- and 1024-bit Arb enclosures with an 80-digit decimal calculation \cite{litArb}. The discrepancy was below $5.13\cdot10^{-81}$. Both the local and GitHub Codespaces replays confirmed all 19,998 endpoint bounds and all 57 resolution rows through $q=56$. Both used FLINT. Appendix~\ref{app:replay} describes the separate integer checks.
+
+\subsection{Robustness to additional measurement error}
+Consider adjacent input energies, the smaller ending at $B$ and the larger starting at $A>B$. Permit an additive error bounded by $\eta$ before rounding. For a common integer bin $z$ the infimum error at which the two expanded intervals could reach this bin is
+\[
+ \eta_z=\max\left(0,A-\frac{z+1/2}{K},\frac{z-1/2}{K}-B\right).
+\]
+A bin has a half-open boundary, so an infimum need not be attained. The two affine terms have opposite slopes. A minimum over integers is attained by checking the nearest integers on either side of $K(A+B)/2$. This follows by monotonicity on the two sides of their intersection.
+
+The smallest such threshold over all adjacent intervals at $q=42$ is approximately $1.32007582338\cdot10^{-14}$. Thus an extra error at most $10^{-14}$ still permits identification of every index. This is a numerical tolerance in the specified model with exact sign observation. It says nothing about real thermal drift, a laboratory clock or any device's readout fidelity.
+
+\subsection{Returning the two labels}
+At $q=42$ exactly 10,169 distinct bins are occupied. Multiplying by the two possible signs gives 20,338 possible readings. There are 19,998 labels, of which 340 have two admissible readings. On the reachable readings, select the unique interval matching the energy bin. Read $b=(1+\varepsilon)/2$ and emit
+\[
+        c=2(i-1)+b,\qquad
+        i=1+\lfloor c/2\rfloor,\quad b=c\bmod2 .
+\]
+The integer range is $0$ to 19,997. Since $2^{14}<19998\le2^{15}$ the code uses the minimum fixed length for these decoded pairs. A reading outside all admissible bins must be rejected. A code at or above 19,998 must also be rejected. No code is intended to reconstruct the actual real-valued energy, the original experimental files or arbitrary new curves.
+
+\begin{proof}[Completion of Theorem~\ref{thm:ring}]
+Proposition~\ref{prop:q} proves the first assertion. Lemma~\ref{lem:fluid} gives equality of energies and inequality of oriented fluxes for the two signs, proving necessity and sufficiency of a distinguishing symbol. The displayed integer map is a bijection onto its range. Counting proves the last assertion.
+\end{proof}
+
+\subsection{A record that changes status between 41 and 42 bits}
+
+Consider an input carrying the second mark, so $\varepsilon=+1$. Suppose the instrument reports the bin $1107353453877$ at $q=41$. The candidate pairs are then $(4150,1)$ and $(6934,1)$. Both give the same oriented flux. No rule using only the two recorded observables can choose between them. An implementation should preserve the ambiguous reading and request a new measurement. Multiplying the saved integer by two cannot supply the missing evidence.
+
+The original gap intervals permit a reproducible test of that decision. For each row below divide the two integers by $2^{45}$ to obtain the lower and upper gap endpoints. The last column lists the possible bin at the finer resolution.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$i$ & $a_i$ & $b_i$ & $\mathcal B_i(42)$\\
+\midrule
+4150 & 74766834257890 & 74766834257910 & 2214706907754\\
+6934 & 74766834257020 & 74766834257040 & 2214706907755\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, monotonicity sends the first row into the following outward decimal enclosure for the energy at time one,
+\[
+  [0.50356604964549261,\ 0.50356604964549667].
+\]
+At 42 fractional bits both ends give $2214706907754$. The second row gives the next integer. If the new observation is the latter, the decoded pair is $(6934,1)$ and the committed integer is $2\cdot6933+1=13867$. Euclidean division by two returns the original pair. Reversing the orientation without changing the readout would instead yield $13866$. The geometry of the observation must therefore include the orientation convention in its versioned metadata.
+
+\head{A check on what the archive forgets}
+Index 46 exposes a different failure. Its two possible finer readings are $2214705993255$ and $2214705993256$. Either one, accompanied by a positive sign, commits as $91$. Dividing $91$ by two recovers index 46 and the positive sign, but no function of $91$ alone can return the original bin in both cases. For exact replay of the instrument one may add a field choosing the lower or upper bin precisely on the split rows. For replay of the logical labels this field is redundant.
+
+The rows can be located by index in \ttf{data/energy.csv} under \ttf{inputs/XXX} and independently in \ttf{review/result/codes.csv}. The first file is sorted by gap. A join by row position would silently give a different experiment.
+
+\section{Energy, information and physical claims}\label{sec:balance}
+\subsection{An explicit test of the proposed balance}
+Take a uniformly sampled marked pair from the 19,998 possible inputs and let $I$ be the Shannon entropy in bits of the recovered pair \cite{litShannon}. At any positive time before rounding, the energy is strictly decreasing as a function of $g$. With the sign supplied separately, every index is recoverable from the exact energy on these separated intervals. Thus $I=\log_2 19998$ at every positive time. Choosing the same representative $g_i$ in each interval throughout the experiment, the mean kinetic energy satisfies
+\[
+ \frac{d}{dt}\mathbf E[E_g(t)]=-\frac1{9999}\sum_i\frac{g_i}{2}e^{-2g_it}<0.
+\]
+For this explicit information observable and any constant $\kappa$, the sum of mean kinetic energy and $\kappa I$ is strictly decreasing. At fixed $i$, observing only the energy also discards the one bit of a uniformly random sign. No sequence of refinements of that scalar reading can recover it.
+
+This refutes an unrestricted balance law for this choice of information. A physical theory might define another information variable, include an environment or count exported heat. Such a model must specify those terms independently and test the residual proposed in DEF-NOVAQ-05. Recoverability and conservation of energy are logically distinct requirements.
+
+\subsection{A correct energy identity}
+For the same exact fields a conventional balance is available. The viscous dissipation rate is $\nu\int|\nabla u|^2=g e^{-2gt}/2$. Direct integration gives
+\[
+ E_g(t)+\int_0^t \nu\int_{\mathbb T^3}|\nabla u(\tau)|^2\,dV\,d\tau
+       = E_g(0)=\tfrac34 .
+\]
+The sign carries the same kinetic energy in either direction and the decaying part contributes the entire dissipated amount. This identity is a check on the adopted units and the dynamics. The additional term is computed from the velocity gradient, without using an information score to define a missing energy term.
+
+\subsection{A positive gap with loss of phase}
+For an explicit quantum control let the Hamiltonian be $\operatorname{diag}(0,\Delta)$ with $\Delta>0$. Write $Z=\operatorname{diag}(1,-1)$ and take the channel
+\[
+ \mathcal C_p(\rho)=(1-p)\rho+pZ\rho Z,\qquad 0\le p\le1.
+\]
+It is a convex mixture of two unitary evolutions, preserves the diagonal populations and hence preserves the mean energy. For input vectors $|+\rangle$ and $|-\rangle$ with equal magnitudes and opposite relative signs, the two output density matrices are
+\[
+          \frac12\begin{pmatrix}1&\pm(1-2p)\\\pm(1-2p)&1\end{pmatrix}.
+\]
+At $p=1/2$ the outputs agree for every positive value of $\Delta$. A gap by itself cannot rule out this channel. This is a two-state countermodel to a proposed general implication, without any identification of $\Delta$ with a four-dimensional gauge-theory gap.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule $p$ & Contrast & Purity & $\Pr(+\mid +)$ & $\Pr(+\mid -)$\\\midrule
+$0$&$1$&$1$&$1$&$0$\\
+$1/8$&$3/4$&$25/32$&$7/8$&$1/8$\\
+$1/4$&$1/2$&$5/8$&$3/4$&$1/4$\\
+$1/2$&$0$&$1/2$&$1/2$&$1/2$\\
+$1$&$-1$&$1$&$0$&$1$\\\bottomrule
+\end{tabular}
+\end{center}
+Purity equals $(1+(1-2p)^2)/2$. An exact matrix calculation for the two inputs at all five probabilities agrees with a separate scalar calculation and Arb evaluation. At $p=1$ the relative phase reverses deterministically. Purity alone would miss this change. A technology claim needs a channel model, experimental parameters, code, controls and a measured logical error rate \cite{nc,preskill}. The model fixes an elementary channel. A microscopic theory would also have to specify the environment and the observables through which decoherence appears \cite{zurek}.
+
+\subsection{Why smoothness cannot certify thermal scalability}
+Consider the simplest lumped-temperature model with fixed heat capacity $C>0$, cooling coefficient $h>0$, ambient temperature $T_a$ and constant applied power $P\ge0$,
+\[
+ C\,\dot T=P-h(T-T_a),\qquad T(0)=T_a .
+\]
+Then $T(t)=T_a+(P/h)(1-e^{-ht/C})$ is smooth for all $t$. For every prescribed limit $T_{\max}>T_a$, choosing $P>h(T_{\max}-T_a)$ produces a crossing in finite time. Solving for that time gives
+\[
+       -\frac{C}{h}\log\left(1-\frac{h(T_{\max}-T_a)}P\right).
+\]
+This elementary example separates existence of a smooth evolution from an engineering operating limit. It does not model a particular device. Claims of room-temperature operation, absence of thermal failure or unbounded scale remain untested.
+
+Thermodynamic erasure experiments offer a useful comparison. A colloidal memory \cite{r3ber} and a feedback trap \cite{r3jun} specify a physical system, an initial distribution and a protocol. Finite-time analyses make the duration and allowed controls explicit \cite{r3proes}. In the present calculation a changing number of readable labels specifies none of these. We cannot assign a heat cost in joules to an ambiguous bin without adding a physical model.
+
+\section{A proposed kernel for auditable transitions}
+\subsection{Data paths and decisions}
+The operational proposal has a working-state path and an ordered record path. A task specifies the question and the input type. A producer computes a candidate observation with evidence. A checker either validates that observation under the named assumptions or marks the task incomplete or contradicted. The update stores the accepted payload and a reference to the evidence. If a future query needs more than that payload, it must name a source from which the omitted data can be reconstructed.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}
+\toprule Step & Accepted content & Example of withholding\\\midrule
+Input & Two marked rows and a versioned grid & Missing sign convention or mismatched grid.\\
+Measurement & Directed energy bounds in specified units & A denominator or width different from the contract.\\
+Classification & A unique index and an oriented flux & Shared bin, unknown orientation or unreachable reading.\\
+Record & Code, calibration identity and evidence reference & Unrecognized version or code outside the assigned range.\\
+Replay & Same labels under the same conventions & Missing external table or incompatible semantics.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The refusal path retains the last committed state. In an implementation under human supervision the rejected proposal and its reason may also have to be kept for review. The working state and the record of unsuccessful attempts are different objects. A rule that records commits only must not claim to reproduce the total number or chronological order of failed attempts.
+
+\subsection{The seven-role decision check}
+The formal module declares seven distinct problem constructors and a function into six layers. A receipt is complete for the synthetic logical control if its role list has no duplicates, contains every role and has only positive checks. For the valid positive control, the seven entries are deliberately assigned passing values. This tests the predicate. It is not the status of seven scientific conjectures or seven historically registered executables.
+
+For each role the test removes the entry, appends a duplicate, replaces it with the next role, or replaces its result by one of three nonpositive values. This gives $7\cdot6=42$ altered lists. All are denied. The Lean model combines all nonfinal cases requiring review into an open or failed check, and proves that missing and nonpassing entries obstruct acceptance. It also verifies that only the two topology roles share the topology layer.
+
+These tests address membership and status. They do not decide which source claims merit a passing value. In particular, external authorization, the unchanged Article 6C controls and the scientific judgment of a human reviewer cannot be supplied by filling seven Boolean fields. No internal test can authorize the release of a research record.
+
+\subsection{What the hardware proposal would have to specify}
+A processing implementation needs a finite instruction representation, an explicit scheduler and a cost model including memory movement and verification. A storage implementation needs bounds on retained state and a recovery test after loss of a source. A physical interconnect needs measured tolerances and a fault model. The mathematical sign test used above assumes the orientation is known. A real sensor with a vanishing calibration or inverted orientation would require another observable.
+
+The implementation evaluates a finite table. It contains no self-modification mechanism or autonomous external actions. An ASI use case is a proposed context for a future implementation. No level of intelligence, quantum advantage or hardware performance follows from the formal return criterion. The executable deliverable is a finite, read-only scientific calculation with local outputs.
+
+\section{One reconstruction task for all seven domains}\label{sec:sphere}
+
+Take one request $(i,b)$ and any admissible measurement of that request. Can a system transform this measurement in either direction and still return the requested pair? We use precisely this question to evaluate all seven contributions. It differs from asking whether one Millennium conjecture implies another. No logical reduction between conjectures is assumed.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule Role & Required evidence for the same request\\\midrule
+BSD & The chosen marked curve from the height comparison at conductor 500938 fixes $b$.\\
+Riemann & The ordinates numbered $i,i+1$ give the normalized spacing and coupling.\\
+Yang--Mills model & Two eigenvalue brackets give the gap interval for that coupling.\\
+Navier--Stokes & The shear gives a set of admissible energy bins and vertical velocity $2b-1$.\\
+Topology & The period vector in the ordered basis $dy\,dz,dz\,dx,dx\,dy$ is $(0,0,2b-1)$. The sphere is a separate control.\\
+Hodge & The first column of the restriction matrix in Paper XXVII maps the signed divisor coefficient to that period vector.\\
+P versus NP & A finite witness contains the decoded integer. Check its range and its inverse against the request.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+The common verifier \ttf{common.py} starts with the two marks and all 10,000 stored ordinates. It evaluates 39,996 determinants directly by 1024-bit ball matrices, independently of the expanded polynomial in Paper XXIV. It recomputes the endpoint bins and compares them to the rational calculation. It constructs a lookup table from readings to indices before consulting the target pair. The request is used for checking the return. Giving it to the decoder as an input would trivialize the experiment.
+
+The verifier then reads the $(1,1)$ rectangular example of Paper XXVII and checks its restriction matrix. The normalized first column is $(0,0,1)^T$. Hence the signed period survives the lift and restriction. This is elementary cohomology on a selected complex torus. Neither a generic algebraicity test nor a classification of three-manifolds is performed on the rows.
+
+\subsection{A closed sphere and three phases}
+We adopt a precise reading of the project's three-phase analogy. The state space is the unit sphere $S^2\subset\R^3$. Its dimension is two. The three coordinates are channels for representing the state. This sphere must be distinguished from the three-sphere of Paper XXVI. Define the two directions of transformation by
+\[
+  F(x,y,z)=(z,x,y),\qquad B(x,y,z)=(y,z,x).
+\]
+We use EIT for the forward direction $F$ and TIE for the return direction $B$ in this model. The notation denotes inverse operations. It does not denote a quotient of physical quantities.
+
+\begin{proposition}[Three-phase transport]
+$B=F^2=F^{-1}$, $F^3=1$ and both maps preserve $Q=x^2+y^2+z^2$. Every embedded subspace and its image under either map are homeomorphic. There is a continuous rotation carrying one to the other.
+\end{proposition}
+\begin{proof}
+Permutation gives the identities. With $n=(1,1,1)/\sqrt3$ the rotation
+\[
+ R_\theta p=p\cos\theta+(n\times p)\sin\theta+
+                  n(n\cdot p)(1-\cos\theta)
+\]
+has $R_{2\pi/3}=F$ and $R_{-2\pi/3}=B$. Restrict the continuous family of rotations and their inverses to the transported subspace. In particular, closed curves remain closed and incidences are preserved.
+\end{proof}
+
+\displayfig{sphere}{4}{A balanced orbit on the unit sphere and its three coordinate signals. The marked points are separated by one third of a turn. The reverse direction traverses the same orbit.}
+
+On $x+y+z=0$ the coordinates oscillate with equal amplitude and relative phase $120^\circ$. Elsewhere each has an additional common offset. The two poles are fixed. The analogy with three-phase current concerns geometry. No electrical current or power is inferred from these dimensionless coordinates.
+
+\subsection{Putting the entire register on the sphere}
+Let $D_0=32768$. Map each valid integer $c$ to the point
+\[
+ p_c=\frac{(D_0^2-c^2,\,2D_0c,\,0)}{D_0^2+c^2}.
+\]
+Expanding squares gives $Q(p_c)=1$. On this arc the inverse is $c=D_0y/(1+x)$. Its denominator is positive. For $c>0$ the unique zero coordinate identifies the stage up to our convention, while for $c=0$ the unique nonzero coordinate does so. Thus the three stages of all 19,998 words give 59,994 distinct points. A decoder at a known stage first undoes the rotation. A decoder of exact untagged points can try all three stages and check arc membership. If measurements are noisy the stage test needs its own tolerance.
+
+The chord distance between two initial points follows by taking their dot product,
+\[
+ \|p_c-p_e\|=\frac{2D_0|c-e|}
+      {\sqrt{(D_0^2+c^2)(D_0^2+e^2)}}.
+\]
+The closest pair has the two largest distinct indices, 19,996 and 19,997, since these maximize the denominator and attain unit difference. Their distance exceeds $1/25000$. At a known common stage, a position error of norm less than $1/50000$ permits at most one matching center with that tolerance. This bound concerns the discrete decoding of the position. No tolerance for an arbitrary feedback threshold follows from it.
+
+\subsection{Who selects the next transformation?}
+The NOVA-Q OS proposal places the controller inside the evolving system. In an ASI design it would receive information about the current state and choose an action. The following test replaces that prospective controller by a specified rule $a:S^2\to\{+1,-1\}$. Set $U(p)=F^{a(p)}p$. The action uses a measurement of the state. A separate external sequence of choices is unnecessary.
+
+\begin{proposition}[Reversible internal feedback]
+If $a(Fp)=a(p)$ everywhere, then $U^3=1$ and $U^{-1}(p)=F^{-a(p)}p$. An invariant norm alone does not imply this conclusion.
+\end{proposition}
+\begin{proof}
+The choice is the same at all three points of each orbit. Thus iterating $U$ adds exponents with the same sign. For the converse obstruction choose $+1$ when $x>0$ and $-1$ otherwise. Both $(1,0,0)$ and $(0,0,1)$ then go to $(0,1,0)$. Both operations preserve the norm. The initial states cannot be distinguished after the step.
+\end{proof}
+
+Our rule chooses $+1$ if all coordinates are nonnegative and $4(x+y+z)\ge5$, and $-1$ otherwise. This is a nonlinear, permutation-invariant decision. It is discontinuous on parts of its switching boundary. The proposition concerns a bijection there, without asserting continuous transport across the boundary. Each fixed branch is a rotation. A genuine adaptive controller with hidden memory would have to include that memory in the state and justify its own inverse.
+
+\head{Results for the same records}
+Exact rational evaluations selected 45,201 forward and 14,793 reverse actions across the staged points. Both inverse identities and the three-step return held on every point. At each of 512 and 1024 bits, 39,996 signed rotations computed trigonometrically enclosed the exact permuted coordinates. All 20,338 reachable signed readings in \ttf{data/common.csv} returned their requested pair. For each reading one field was altered in turn for each role. All 142,366 altered requests were rejected with the original target held fixed. These are seven specific controls per reading. They do not cover all possible failures.
+
+The Lean module \ttf{Sphere.lean} establishes the integer coordinate identities, the feedback inverse under its stated hypothesis, and explicit collisions. The rational sphere calculation keeps a common denominator fixed under a permutation. The analytic rotation, the finite table and the control experiment have separate checks. No ASI was trained or evaluated.
+
+\subsection{The dynamic universe as a research hypothesis}
+\head{Proposed interpretation of EIT/TIE as a theory of everything}
+The project's final proposal views the universe as the totality of dynamically transforming forms of energy and information. What is observed as information depends on which features of the physical state a receiver can distinguish. In the strong version of the proposal, all evolution is internal, no external clock is needed, and the complete state retains all distinctions through transformations. We call this the EIT/TIE hypothesis. These clauses are assumptions to investigate. A universal dynamical law connecting them has not been derived.
+
+The example of looking at the sky clarifies the distinction. A spectrum carries evidence about the emitting or absorbing material \cite{sky}. With two spectral channels the signals $(E,0)$ and $(0,E)$ have the same total radiant energy $E>0$. A detector resolving the channels distinguishes the signals. A detector measuring only their sum does not. Likewise $Q=1$ on every point in our experiment. The full position carries the label. A constant observable carries zero Shannon information about a randomly selected label \cite{litShannon}. Preservation of the complete state, a conserved scalar and accessibility to an observer are three separate requirements.
+
+Even an exactly reversible universe permits loss of a local record. The swap $(d,e)\mapsto(e,d)$ of a device bit and an environment bit preserves the pair up to permutation. At fixed $e$, the device output is independent of its former bit. The former bit resides in the environment. Reversibility of the whole gives no guarantee of persistence of a particular device, observer or controlling intelligence.
+
+\head{What could precede the first state?}
+The rule $p_{k+1}=Fp_k$ preserves $Q$ both for $k\in\mathbb N$ and for $k\in\mathbb Z$. Only the former ordered history has a first index. Even when the inverse exists, the choice to include every earlier index is additional structure. A cycle without a distinguished origin admits relative succession. A theory without an external clock must still explain how internal observers order their records.
+
+Spatial extent is a separate choice. Multiplying a round metric by $a(t)^2$ changes distances by $a(t)$ while retaining compact spatial sections at every finite positive scale. Kinematically, both $a(t)=1$ and $a(t)=e^t$ are compatible with the same abstract register. In relativistic cosmology a homogeneous perfect fluid obeys $d(\rho a^3)=-p\,d(a^3)$ in units with light speed one \cite{tong}. Radiation with $p=\rho/3$ gives $\rho a^3\propto a^{-1}$. A constant total energy for the entire universe cannot simply be imported from the rotation model. The physical history before inflation, global spatial topology and unbounded future expansion each require additional evidence \cite{nasa,planck}.
+
+\input{insert}
+\input{related}
+\input{context}
+\input{independent}
+\input{controls}
+\input{checks}
+\clearpage
+\section{Verification and open questions}
+\subsection{Claims checked by different methods}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
+\toprule Claim & Evidence and remaining assumption\\\midrule
+Measured gap list & 9,999 pairs of integer endpoints from XXIV. The order and width are checked here. Section~\ref{sec:audit} also checks narrow brackets by determinant signs.\\
+Transport & Direct analytic differentiation and a symbolic check for both signs, with an explicit viscosity chosen for each $g$.\\
+Energy channel & Both hosts verified 19,998 endpoints with Arb and rational bounds. The two FLINT runs share a library. The integer checks use the supplied brackets.\\
+Resolution & A 42-bit Lean certificate, four witnesses below 42 bits (Appendix~\ref{app:four}) and the clearance proof above 42. The offset study runs through 64 bits.\\
+Sign and index & Product enumeration, integer decoding and abstract Lean lemmas. The orientation and codebook remain required.\\
+Physical control & Ten density matrices and a symbolic thermal example. No device was measured.\\
+Archive & Direct enumeration and propagation of exact state counts. No external service or physical ledger was deployed.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The two hosts reproduced the R04 computation. In a separate check, both hosts compiled the R05 extension and produced identical 29-line transcripts. The theorem \ttf{first42} assumes that the four specified readings are admissible at each lower precision and that all admissible 42-bit readings are covered by the certified rows for their indices. CSV conversion, spectral bounds, elliptic heights and differential equations require separate checks. No theorem here connects the truth values of the seven problems.
+
+\subsection{A programme of subsequent work}
+The separate research programme lists twenty questions for each domain. Its 140 entries are proposed investigations. They are not a list of established results or a series of approved articles. A useful order for the next studies is to address the assumptions that currently limit the strongest joint result.
+
+\begin{enumerate}
+\item Test a new marked isogeny family and state whether a determinant correction, an image basis or an independent mark suffices. Keep subgroup claims separate from claims about generators of the full group.
+\item Specify a new spectral window before examining its responses. Test new non-zeta inputs before the matrix stage and compare fixed-parameter fluid models. Section~\ref{sec:sensitivity} controls the gap locations after the matrix stage. This distinguishes conditioning of a chosen measurement from an arithmetic law.
+\item Require any physical proposal to specify units, control conditions and independent observables. A model with a nonzero spectral gap can still lose phase.
+\item For every enlarged history space identify exactly which queries must survive. Record the number of side symbols, the generation cost and the assumptions under which replay is possible.
+\end{enumerate}
+
+\subsection{Conclusion}
+A finite return around several mathematical representations can be proved when the retained quantity and the permitted errors are fixed. In the worked example, a scalar of sufficient precision recovers the spectral index while the oriented flux carries one indispensable bit. A projection that loses this bit cannot be repaired by processing its output more accurately.
+
+This provides a way to assess future EIT transfers. An exact equality needs an explicit domain, a transformation and a stated invariant. A numerical claim needs controlled errors, and a physical claim needs direct measurements. The eight papers supply different parts of that evidence. The finite return of Theorem~\ref{thm:ring} extends to the sphere under orbit-invariant feedback. Theorem~\ref{thm:direction} shows precisely when the chosen two-direction rule can be inverted. The EIT/TIE proposal treats the universe as a system of internal transformations. A test of this wider idea must predict an independent observable beyond the coding identities.
+
+For a human reviewer, the version of a rule is part of the evidence. Here a change of the ceiling alters 29 outputs, while a restriction of the codebook makes the memory reversible. Neither automatic internal consistency nor an intact record is sufficient authority for release. Article 6C remains unchanged.
+
+\head{Relation to Paper XXXI}
+Paper XXXI \cite{p31} extends the seven-role model from R03 \cite{prior}. For each role, its archive records a proof, an enclosure and a replay, giving 21 entries. Section~\ref{sec:glass-contract} asks when an edit invalidates a review. Appendix~\ref{app:four} asks which indices a measurement can distinguish.
+
+\head{Materials and use of AI}
+The supplement includes the R04 code and data, both R05 Lean modules and the two-host logs. Appendix~\ref{app:replay} gives the commands. Section 12 states the parameters taken from six internal documents outside the package.
+
+\noindent\textbf{Use of AI.} ChatGPT assisted with drafting, mathematical checks, programming, formal proofs, figures and reference organization.
+
+\head{Author declarations}
+
+\noindent\textbf{Author contributions.} Toni Mladenovski and Mihail Mladenski jointly developed the model, checked the results and revised the manuscript.
+
+\noindent\textbf{Funding.} The authors funded this work themselves and received no external grant.
+
+\noindent\textbf{Competing interests.} The authors declare no competing interests.
+
+\clearpage
+\appendix
+\input{witnesses}
+\input{reproduction}
+\input{listing}
+\input{modules}
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup
+\small\linespread{1.05}\selectfont
+\begin{thebibliography}{100}
+\setlength{\itemsep}{5pt}\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+\input{references}
+\end{thebibliography}
+\endgroup
+\end{document}

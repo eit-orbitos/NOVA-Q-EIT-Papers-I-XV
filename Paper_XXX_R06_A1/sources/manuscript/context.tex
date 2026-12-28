@@ -1,0 +1,44 @@
+\section{What the spectrum, the flow and the flux can distinguish}
+
+\subsection{Two different questions about separation}
+
+Why can a matrix with four well separated eigenvalues demand such fine precision at the detector? The eigenvalues belong to a single matrix. The detector has to distinguish gaps from thousands of different matrices. The following bounds make that distinction quantitative for the family in Paper~XXX, Section~5.2.
+
+Put \(A(x)=D+xR\), where \(0\leq x\leq 3/50\). The absolute row sums of $R$ are $1.3$, $1.9$, $1.8$ and $1.0$. The Ger\v{s}gorin discs centered on the diagonal entries have respective radius bounds of $0.078$, $0.114$, $0.108$ and $0.060$. Their real projections lie in
+\[
+ [-0.078,0.078],\quad [0.736,0.964],\quad
+ [1.242,1.458],\quad [2.040,2.160].
+\]
+The discs are disjoint. The counting theorem for separated discs places exactly one eigenvalue in each, and symmetry makes them real \cite{pdeVarga}. Thus the first two eigenvalues differ by at least \(0.658\) throughout this parameter range. The scaled gap \(g(x)\) is at least \(1.645\). This check uses only the stated matrix entries and the range of \(x\). It is independent of the origin of the spacing data.
+
+Hermitian perturbation theory supplies a second check \cite{pdeBhatia,pdeKato}. Symmetry bounds the spectral norm of \(R\) by its maximum absolute row sum. Weyl's inequality then bounds the displacement of each ordered eigenvalue by \(1.9|x-x'|\). Applying the triangle inequality to their difference and multiplying by \(5/2\) yields
+\[
+ |g(x)-g(x')|\leq 9.5|x-x'|.
+\]
+This is an upper bound. It allows two different inputs to yield extremely close gaps. Verified eigensolvers address the separate question of enclosing a computed spectrum with explicit error bounds \cite{pdeRump}. A reader checking the original experiment should also compare the upper endpoint for each gap with the lower endpoint of its next neighbour after sorting. The single-matrix bound above cannot certify the clearance between those rows.
+
+\subsection{What dissipates in the periodic shear}
+
+The choice of viscosity explains how the matrix gap enters the flow. The Fourier mode \(\sin(2\pi y)\) has Laplacian eigenvalue \(-4\pi^2\) on the unit torus. Setting \(\nu=g/(4\pi^2)\) gives precisely the prescribed decay. Requiring one viscosity and the same mode for every input would give all rows the same decay rate. Consequently the calculation tests transmission through a family of flows with a parameter selected for each row.
+
+The usual energy method for smooth periodic solutions \cite{pdeCF,pdeMB} gives a direct diagnostic for the normalization. With the half-norm conventions of Lemma~6.1,
+\[
+ \frac{dE_g}{dt}=-\frac{g}{2}e^{-2gt}=-2\nu Z_g(t),
+ \qquad \frac{dZ_g}{dt}=-2gZ_g(t).
+\]
+The constant vertical velocity contributes \(1/2\) to the energy and zero to the enstrophy. It also contributes zero to the dissipation. Either sign therefore gives the same entire energy trace. This ambiguity survives differentiation and changes in the sampling schedule.
+
+To see why the enstrophy decreases so simply, observe that the vorticity points along the vertical axis and the velocity has zero vertical derivative. The vortex stretching term vanishes. Ayala and Protas study the quite different optimization problem of instantaneous enstrophy growth over three-dimensional velocity fields \cite{pdeAP}. The selected mode here explores only a restricted family. Its decay gives no upper bound on growth in that larger class.
+
+The word shear can also suggest enhanced dissipation. Bedrossian and Coti Zelati study how a shear advects a diffusing scalar \cite{pdeBCZ}. Wei, Zhang and Zhao analyze disturbances around Kolmogorov flow \cite{pdeWZZ}. In three-dimensional Couette flow the size and regularity of a disturbance enter the stability question explicitly \cite{pdeBGM}. Here the advective derivative of the chosen velocity vanishes identically. Testing sensitivity to perturbations of a velocity field would require specifying their norm and evolution. Varying the scalar \(g\) in an interval only tests uncertainty within the exact family.
+
+\subsection{One signed period and the choice of space}
+
+A reader can recover the missing bit by integrating the flux form over the oriented section \(z=0\). In the de Rham description \cite{pdeBT}, the sinusoidal contribution has the global primitive
+\(-e^{-gt}\cos(2\pi y)\,dz/(2\pi)\) at fixed time. Its integral over any closed two-cycle vanishes by Stokes' theorem. The other contribution is \(\varepsilon\,dx\wedge dy\). On the unit section its integral is \(\varepsilon\). Reversing the orientation reverses the answer, so encoder and decoder must agree on that convention.
+
+The lift in Section~6.2 can be checked by projection. Let \(C\) be the square elliptic curve and let \(p_1:C\times C\to C\) be the first projection. The divisor \(\{0\}\times C\) is the inverse image of a point. Its class is the pullback of the integral area class of total mass one \cite{pdeBL,pdeHuy}. Restricting along \((x,y,z)\mapsto(x+iy,z)\) gives precisely \([dx\wedge dy]\). Multiplying this cycle by \(-1\) reverses its coefficient. The model thus supplies an explicit divisor in codimension one. The distinction between divisor classes and the general problem for higher codimension is central to interpreting this example \cite{pdeVoisinI,pdeVoisinII}.
+
+The same experiment on \(S^3\) loses its period because \(H^2(S^3;\mathbb R)=0\). Vanishing second real cohomology alone cannot establish simple connectivity. Even a homology sphere can retain a nontrivial fundamental group \cite{pdeHatcher}. This is why the quotient control in Section~6.3 and the coordinate rotation on \(S^2\) in Section~10 answer different questions. The former concerns global topology. The latter checks the return of a finite set of labels.
+
+The Poincar\'e theorem enters here as established background. Perelman's entropy and extinction papers address geometric evolution under Ricci flow \cite{pdeEntropy,pdeExtinction}. Kleiner and Lott explain the geometric estimates \cite{pdeKL}. For the detailed account by Morgan and Tian, the correction to Section~19.2 should be read alongside the original treatment \cite{pdeMT,pdeMTCorr}. The flux calculation requires only the cohomology of the specified spaces. Neither the numerical energy decay nor the temporal entropy update in the memory experiment is a Ricci flow argument.

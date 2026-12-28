@@ -1,0 +1,9 @@
+PASS three printed examples match Checks.lean
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+PASS Witness matches the archived source after whitespace normalization
+PASS Threshold matches the archived source after whitespace normalization
+PASS Bins exit 0, diagnostics match the remote log e5c59094e94f874f1bc38848590f16aeef96ca7f436c2bc2e85ef49aca76b57d
+PASS Certificate exit 0, diagnostics match the remote log a0689176464f7056cb908e6064a65d1b54baf09910796328c6170cb4a31d00df
+PASS Witness exit 0, diagnostics match the remote log 8c097a3d1f4b0944d0e94875ab55f5c910f6c7c8fde5fce0b5ce28fed6a8d1af
+PASS Threshold exit 0, diagnostics match the remote log 074ca29d128b2e9b12c6db0a4f86b2a29d6b37af712e87f74c7b1b714cb8d955
+PASS_SCOPED both complete typeset source files compile

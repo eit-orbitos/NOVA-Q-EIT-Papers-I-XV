@@ -1,0 +1,51 @@
+\subsection{A formal check on the seven transitions}
+\label{sec:glass-contract}
+
+The Lean 4.20.0 module \texttt{Nova.Glass} distinguishes an internally
+consistent record from a record reviewed by a person. The seven source
+roles follow the order BSD, RH, Yang--Mills, Navier--Stokes, topology,
+Hodge and finite witness. Write $s(r)$ for the next role, with the final
+edge returning to BSD. A physical relay need not create a new logical
+role. Each claim names the source, run, rule version, input $i_r$ and
+output $o_r$. Three reports bind to that same claim. One points to a
+proof, one to an interval enclosure and one to a replay.
+
+Let $V_{r,k}$ mean that the report of kind $k$ exists, matches the
+claim, names a nonzero artifact reference and records a verified
+outcome. With source and run identities checked separately, technical
+acceptance requires
+\[
+  \bigwedge_{r}\left(o_r=i_{s(r)}\ \land\
+   \bigwedge_{k\in\{\mathrm{proof},\mathrm{enclosure},\mathrm{replay}\}}V_{r,k}
+  \right).
+\]
+An unknown result blocks the whole check. Even seven individually
+complete rows can fail if the final output refers to a different record
+from the initial input.
+
+\textbf{Conditional composition.}
+Fix an invariant $P(r,i)$ about a record in its role. Suppose each
+domain supplies its own proof that the three valid reports and
+$P(r,i_r)$ imply $P(s(r),o_r)$. Under technical acceptance,
+$P(r,i_r)$ then propagates for every finite number of transitions.
+The theorem \texttt{compose} proceeds by induction, substituting
+$o_r=i_{s(r)}$ after each local implication. The hypothesis
+\texttt{LocalSound} isolates the mathematical work still owed by the
+domains. Returning to the same role after seven steps alone implies
+nothing about the truth of that hypothesis.
+
+\textbf{Scope of review.}
+The review predicate additionally requires a reviewer reference,
+affirmative consent and the exact ordered record of claims and reports.
+Lean proves that this representation is injective. Changing even one
+artifact reference invalidates the old review. Human consent cannot
+override a failed technical check. The module treats identifiers and
+status reports as inputs. Authentication, running Arb and checking the
+referenced proofs remain external obligations.
+
+In the synthetic trial, four changes at each of 21 report positions
+removed the report, set its status to unknown or rejected, or substituted
+a different claim. All 84 variants failed. Separate checks rejected a
+broken closing edge and reuse of a prior mock review. These fixtures
+confer no publication authority. The requirements of Article 6C
+remain unchanged.

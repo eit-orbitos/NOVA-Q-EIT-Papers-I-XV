@@ -1,0 +1,156 @@
+\section{When the precision threshold changes}\label{sec:sensitivity}
+
+\subsection{Changing one feature of the measurement}
+
+Section 7 fixes the observation time, rounding convention and input intervals simultaneously. A reader might ask whether the value 42 is an invariant of the matrix family. We test that interpretation by altering one condition at a time. For the registered inputs we set
+\[
+ E_t(g)=\tfrac12+\tfrac14e^{-2tg},\qquad
+ R_{q,\alpha}(E)=\lfloor 2^qE+\alpha\rfloor .
+\]
+Here $\alpha$ denotes an offset measured in fractions of a cell. It is unrelated to the entropy parameter of Section 12. We vary~$t$~at $\alpha=1/2$, then vary~$\alpha$~at $t=1$. A third control replaces the gap locations while preserving their span, widths and number. These are deterministic sensitivity experiments on the original inputs. No held-out set was used.
+
+\head{Two evaluations of 159,984 endpoints}
+For positive rational $g,t$ in this experiment, put $x=tg/16$. Each input satisfies $0<x<1$. We use
+\[
+ e^{-2tg}=(e^{-x})^{32},\qquad
+ P_{49}(x)<e^{-x}<P_{48}(x),\qquad
+ P_j(x)=\sum_{n=0}^{j}\frac{(-x)^n}{n!}.
+\]
+We evaluate both sums by integer recurrences. After outward rounding to multiples of $10^{-60}$ the bounds are positive. We raise both to the 32nd power using integers, shift and scale, and require the floors of $2^{66}E_t$ to agree. The second implementation uses Arb at 240 bits and must give that same unique integer. Each of the seven times and the uniform control contributes 19,998 endpoints. Changes of offset reuse the already certified values.
+
+If $m=\lfloor2^{66}E_t\rfloor$ and $\alpha=j/4$, then for $0\le q\le64$
+\[
+ R_{q,\alpha}(E_t)=
+ \left\lfloor\frac{m+j\,2^{64-q}}{2^{66-q}}\right\rfloor.
+\]
+Indeed, the missing part of $2^{66}E_t$ lies in $[0,1)$ and the numerator on the right is integral. Adding any such remainder cannot carry the numerator past the next integral multiple of the denominator. This gives all 65 precision tests from one certified floor per endpoint.
+
+\subsection{Time dependence}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ & First $q$ & Split at first $q$ & Overlaps at 42 & Depth at 42\\
+\midrule
+$1/16$ & 41 & 283 & 0 & 1\\
+$1/8$ & 39 & 136 & 0 & 1\\
+$1/4$ & 39 & 136 & 0 & 1\\
+$1/2$ & 39 & 89 & 0 & 1\\
+$1$ & 42 & 170 & 0 & 1\\
+$2$ & 47 & 162 & 18 & 2\\
+$4$ & 59 & 245 & 6,615 & 104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In this table an overlap counts one intersecting pair of adjacent bin sets. Depth is the largest number of unsigned intervals sharing a single bin. The first separating precision is obtained by enumeration. For these seven rows there are no new intersections after the first separating precision through 64 bits.
+
+The sensitivity to a small change in the decay rate is
+\[
+ \left|\frac{\partial E_t}{\partial g}\right|
+       =\frac{t}{2}e^{-2gt}.
+\]
+For fixed positive $g$ its time derivative has the sign of $1-2gt$. Thus the slope is greatest at $t=1/(2g)$, near $0.235$ on this register. This calculation explains why intermediate times can improve separation. A maximizing derivative at one rate does not optimize the floor decisions for a whole interval table. Three of the tested times attained 39 bits. No minimization over continuous time is asserted.
+
+\displayfig{timing}{5}{The first precision separating all 9,999 registered rows changes with time and cell offset. The highlighted measurement is the reference choice in Section 7. The time points are spaced by factors of two.}
+
+\subsection{Changing the quantizer and the spacing distribution}
+
+At $t=1$ the offsets $0,1/4,1/2,3/4$ first separate at $41,43,42,41$ fractional bits respectively. At offset $1/4$ exactly one adjacent overlap remains at 42 bits. This is a change to the quantizer across the whole real line. Merely changing what happens at exact ties would have no effect on any certified endpoint here.
+
+Now order the registered intervals by lower endpoint and let $a_{\min},a_{\max}$ be the extreme lower numerators. For $j=0,\ldots,9998$ place a control interval of width $20/2^{45}$ at the lower endpoint
+\[
+ \frac{a_{\min}+j(a_{\max}-a_{\min})/9998}{2^{45}}.
+\]
+The first and last intervals are unchanged. The 9,997 interior lower endpoints are placed at equal increments. At time one with half-up rounding this control first separates at 27 fractional bits. No row is split at that precision. At 42 bits it still separates, with 195 split rows.
+
+This control acts at the gap input to the shear. It bypasses the zeta and matrix stages. It establishes that the span, width and cardinality of this collection alone cannot explain the measured 42-bit threshold. A claim distinguishing different ensembles of zero spacings would call for separate ensembles and a predeclared statistical comparison.
+
+\subsection{Side information measured from the same table}
+
+The depth in Section~\ref{sec:litfinite} can be measured without enumerating every integer of a high-resolution bin interval. Order the intervals by increasing energy. The left and right endpoints remain nondecreasing after rounding. At each new left endpoint, discard all earlier intervals with smaller right endpoint. Every remaining interval contains the new left endpoint. Since depth can increase only when an interval starts, the largest count observed by this procedure is the exact depth.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & Adjacent overlaps & $d_q$ & Side symbols $2d_q$ & Side bits\\\midrule
+0 & 9,998 & 9,999 & 19,998 & 15\\
+20 & 9,909 & 1,235 & 2,470 & 12\\
+25 & 7,435 & 138 & 276 & 9\\
+30 & 1,394 & 11 & 22 & 5\\
+35 & 70 & 3 & 6 & 3\\
+41 & 2 & 2 & 4 & 2\\
+42 & 0 & 1 & 2 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+
+These counts use $t=1$ and the original half-up rule. With an encoder that knows the complete label, $\lceil\log_2(2d_q)\rceil$ additional bits suffice and are necessary for a fixed-length side message. At 30 bits, for example, 1,394 local intersections require only 22 side symbols because at most 11 unsigned rows meet at any one reading. The encoder in the original experiment has only the sign available. The one-bit column is feasible with that restriction, while longer side messages would require a different instrument.
+
+\section{Feedback and memory after rounding}\label{sec:newproofs}
+
+\subsection{A converse on every three-cycle}
+
+Proposition 10.2 gives a sufficient condition. The converse is useful when designing a controller. A failure of orbit invariance forces an actual merger.
+
+\begin{theorem}[Direction criterion]\label{thm:direction}
+Let $F:X\to X$ be any map with $F^3=\mathrm{id}$. Choose a function $a:X\to\{+1,-1\}$ and set $U(x)=F^{a(x)}x$. Then $U$ is injective exactly when $a(Fx)=a(x)$ for every $x$. In this case $U^3=\mathrm{id}$.
+\end{theorem}
+\begin{proof}
+The relation $F^3=\mathrm{id}$ makes each orbit a fixed point or a three-cycle. At a fixed point the condition holds automatically. If both directions occur on a three-cycle, some consecutive pair $p,Fp$ has directions $-1,+1$ in that order. Its two images are $F^2p$ and $F(Fp)$, which coincide. The two points are distinct, so $U$ fails to be injective. Conversely, on each orbit with a constant direction the update is a fixed power of $F$ and its third iterate is the identity. In particular it has an inverse.
+\end{proof}
+
+The Lean theorem \ttf{Nova.Sphere.Feedback.criterion} is polymorphic in the state type. It requires only the third-iterate identity and a Boolean direction. The specialization \ttf{step_iff} uses the coordinate permutation of Section 10. The proof can therefore be reused for a different three-cycle without relying on a metric. An update that also changes a hidden controller state would need a criterion on the combined state.
+
+\subsection{The exact memory decoder}
+
+Write $N=19997$, $M=9998$, $D=199960N$ and $n_c=c(199960-\lfloor c/2\rfloor)$. The integer returned by the memory instrument at precision $k$ is
+\[
+ r_k(c)=\left\lfloor\frac{2^{k+1}n_c+D}{2D}\right\rfloor.
+\]
+For a grid value $r$ allow either nearest answer at a tie by defining the relation
+\[
+             |2^{k+1}n_c-2Dr|\le D .
+\]
+The rounding rule above satisfies this relation. Its interpretation is a distance of at most half a grid step.
+
+\begin{theorem}[Rounded threshold and inverse]\label{thm:threshold}
+For every nonnegative integer $k$, $r_k$ is injective on $\{0,\ldots,N\}$ if and only if $k\ge15$. At every such precision a lookup on the reachable readings returns exactly the pair $(\lfloor c/2\rfloor,c\bmod2)$. A lookup outside the range returns no label.
+\end{theorem}
+\begin{proof}
+For $a<b$ the integer difference $n_b-n_a$ is at least 169967 by Theorem~\ref{thm:memory}. At $k\ge15$ this implies $2^{k+1}(n_b-n_a)>2D$. The two closed half-cell inequalities therefore force every nearest reading at $a$ to be smaller than every nearest reading at $b$. At $k=14$ the two inputs 2 and 3 both give 2. For $k\le13$ the two inputs 0 and 1 both give 0. This proves both directions. For the inverse, search the first $m$ labels from largest to smallest. Induction on $m$ shows that a return of $c$ is equivalent to $c<m$ and $r_k(c)=r$. The base case is empty. The step tests $m-1$ and invokes uniqueness if a match occurs. Taking $m=N+1$ proves the lookup claim.
+\end{proof}
+
+The Lean file \ttf{Quantized.lean} proves the ordering, threshold, finite lookup specification and round trip. Its evaluation program also emits all $4\cdot19998=79992$ readouts at 13, 14, 15 and 16 bits. A separate implementation forms the product using exact rational fractions before rounding. All 79,992 values match. The computational comparison checks the translation of the formula. The theorem covers every $k\ge15$, including untested precisions.
+
+\subsection{What changes with the memory coefficient?}
+
+Keep the same codebook and set $Y_c(\beta)=c(1-\beta\lfloor c/2\rfloor/M)/N$. For $\beta\ge0$ the two consecutive increments, after multiplying by $N$, are
+\[
+ 1-\beta i/M,\qquad 1-\beta(3i+2)/M.
+\]
+The first comes from $2i$ to $2i+1$ and the second from $2i+1$ to $2i+2$. The last crossing has $i=M-1$. It gives the smallest increment of either type. Strict increase on this finite codebook is equivalent to $\beta<M/(3M-1)$. A sufficient inequality for strict ordering of the rounded outputs, with either convention for ties, is
+\[
+               2^k\{M-\beta(3M-1)\}>MN .
+\]
+This bound follows by requiring the least increment to exceed one full cell. It may be conservative for a particular alignment.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\beta$ & Negative steps & Exact values & 15 bits & 16 bits & 17 bits\\\midrule
+0 & 0 & 19,998 & 19,998 & 19,998 & 19,998\\
+$1/20$ & 0 & 19,998 & 19,998 & 19,998 & 19,998\\
+$1/8$ & 0 & 19,998 & 19,998 & 19,998 & 19,998\\
+$1/6$ & 0 & 19,998 & 19,779 & 19,998 & 19,998\\
+$1/5$ & 0 & 19,998 & 19,352 & 19,998 & 19,998\\
+$1/4$ & 0 & 19,998 & 18,611 & 19,934 & 19,998\\
+$1/3$ & 0 & 19,998 & 16,977 & 18,478 & 19,226\\
+$1/2$ & 3,333 & 19,998 & 13,103 & 15,297 & 17,100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\displayfig{gain}{6}{Each bar gives the number of labels minus the number of distinct rounded memory words. A zero bar means all 19,998 labels remain distinguishable. A cell with three labels contributes two to this difference.}
+
+At $\beta=1/2$ there are 3,333 decreasing steps, yet direct integer comparison finds 19,998 different exact values. A nonmonotone list can still be injective. A binary search assuming increasing values would have no justification there. At $\beta=1/3$ strict ordering survives but a 15-bit reading loses 3,021 distinctions. The two examples separate three tests that a memory designer must specify independently, namely monotonicity, injectivity at full precision and injectivity after quantization.
+

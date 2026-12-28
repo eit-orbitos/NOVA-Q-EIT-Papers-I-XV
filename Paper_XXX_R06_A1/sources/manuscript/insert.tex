@@ -1,0 +1,138 @@
+\section{Transparent Glass-Box ASI}\label{sec:transparent}
+
+A person reviewing the proposed controller needs more than an answer and a confidence score. Suppose the system says that both the index and the mark have returned. The reviewer should be able to identify the original interval, inspect the orientation, recompute the integer code, read the hypotheses of its inverse and reproduce the decision after changing one input. We use the term \emph{transparent} for that capacity. The term ASI names an intended application. The object implemented here is a finite validator.
+
+\subsection{One run, seven accountable transitions}
+For the joint task, let a state include the active codebook, the input pair, its observation and the evidence already available. A transition records which fields were actually read. When comparing the last output with the first input we compare the designated observable, here the ordered pair $(i,b)$. The full record can grow without ever returning byte for byte to its initial form. Equating a state containing an extended log with the initial log would make even a correct replay fail.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.205\linewidth}XX@{}}
+\toprule Source role & What the reviewer inspects & What stops acceptance\\\midrule
+BSD & Curve mark at conductor 500938, chosen height cap and interval. & Only the shared $L$-function remains.\\
+Riemann & Indexed endpoints and the ordered difference for the requested gap. & Either endpoint lacks its index.\\
+Yang--Mills model & Finite spectral interval and its declared normalization. & A finite spacing is promoted to a field-theoretic mass gap.\\
+Navier--Stokes model & Energy enclosure for the chosen shear and the rounding rule. & A bin has two candidate indices.\\
+Topology & The oriented flux carried by the specified section. & Reversing orientation goes undetected.\\
+Hodge model & Signed coefficient in the selected divisor basis. & The basis or the sign is unavailable.\\
+Finite witness & Integer address and inverse lookup in the same table. & The wrong table is loaded or the pair fails to return.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A table entry has three evidence obligations, making 21 positions in the proposed review record. A mathematical implication may be proved while the file containing its input is unavailable. Conversely an interval may have an impeccable numerical history while the implication for which it is used is false. We keep proof, enclosure and replay as separate obligations. On exact discrete steps the enclosure can be a singleton. For the stricter request for a Lean statement and an Arb record at every transition, each must be supplied and bound to the live inputs. A proof about a generic positive interval alone does not meet this requirement.
+
+\input{module}
+
+\subsection{A decision that a reviewer can reproduce}
+Take the first two observations in the common file. The spacing has endpoints numbered 1 and 2, so its zero-based address is $i=0$. The energy bin in both cases is 2,214,535,131,335. Its unique index follows from separation of the bin sets. The location in that table still leaves two possible marks. The signed divisor coefficient $d$ supplies $b=(1+d)/2$. Thus the first two addresses are 0 and 1. Dropping the sign changes the set of possible answers from a singleton to a pair. The reviewer can reproduce the ambiguity without evaluating an $L$-function.
+
+Suppose instead the coefficient was copied from a different run. A value of $+1$ passes the sign test but can still produce the wrong answer. The run and source bindings in the evidence rule address this problem. A second person's examination of the precise source is meaningful even after a successful automated comparison. If the person disputes the sign, the source record remains unchanged and any corrected decision belongs to a new run. Under the present policy even an affirmative internal review is distinct from an instruction to release.
+
+The common experiment checks 20,338 observations. The original seven single-role fault tests rejected 142,366 cases. The 84 synthetic record mutations test a different object, the validator. Neither number counts independently authenticated external certificates. The production record for the complete ring is incomplete. In particular no signed human review or independently checked chain of all 21 application reports accompanies this study. No operator can infer permission to publish from these counts.
+
+\section{Temporal equations in the EIT/TIE documents}
+\label{sec:transcription}
+The project specification calls EIT \emph{Energy Information Transformation} and TIE \emph{Information Transform to Energy}. It identifies a candidate programme for a theory of everything. Its rule separating software results from scientific promotion matters here. We use formulas found in the project documents and state separately what follows from the chosen test inputs. Neither a change of units nor an invertible finite code implies a universal identity of energy and information.
+
+\subsection{Sources and version choices}
+The local source register contains the temporal model V1.0, the entropy extension V1.2 and the 5D interface V1.3. It also contains the ToE candidate specification, the EUREKA model and a source reconciliation note. The file named V0.2 draft of the specification retains an internal V0.1 heading. Its transfer block is unfrozen. We preserve both identifiers. We do not attribute a first-publication date to the formulas. The sources are identifiable by filename and full SHA-256 in the private source directory.
+
+The earlier V1.0 text uses the readable quantity $I_{\rm read}=\eta\Theta\Lambda I_{\rm raw}$ and a present term $A(t)\Delta E(t)I_{\rm read}$. Subsequent versions introduce $D_R$. Using the later formula in place of the earlier term would need an identification of $D_R$ with $\Delta E I_{\rm raw}$ or an independent calibration. We impose neither silently.
+
+\head{The V1.3 operator panel, section 16.3}
+Write $m_-=M(t-1)$, $m=M(t)$, $A=A(t)$, $s=\mathrm{SN}$ and $\lambda=\Lambda$. Here $s$ is the model's normalized entropy coordinate. It is distinct from a Shannon entropy measured in bits. With the panel's parameter $\Phi$, the display equations become
+\begin{align*}
+ T_{\rm EIT}&=\Delta E\, I\,\Theta\lambda,
+ &K_{\rm TIE}&=\pi\Phi, &D_{\rm EIT}&=D_R K_{\rm TIE},\\
+ \eta&=\exp(-\alpha s), &T_{\rm past}&=m_-\Theta,\\
+ T_{\rm present}&= A D_R\Theta\lambda\eta,
+ &T_{\rm future}&=(m_-+A)D_R\lambda\eta .
+\end{align*}
+The total is $T_{\rm past}+T_{\rm present}+T_{\rm future}$. The two lines for state evolution in the same panel read
+\[
+ M_{13}'=m(1-\beta s),\qquad s_{13}'=s+\delta T_{\rm present}.
+\]
+This is a transcription of a symbolic interface. The panel alone does not define time in seconds. In particular it supplies no equation identifying $T_{\rm EIT}$ with the sum for every admissible input.
+
+\head{An observable difference from V1.2}
+The entropy extension uses a previous memory argument and a ceiling,
+\[
+ M_{12}'=m_-(1-\beta s),\qquad
+ s_{12}'=\min\{1,s+\delta T_{\rm present}\}.
+\]
+If $m_-=m$ and $s+\delta T_{\rm present}\le1$, the two updates coincide. For $0\le s\le1$ and $0\le\beta<1$, equality of the updated memories conversely forces $m_-=m$, by division by a strictly positive factor. Equality of entropy outputs forces the sum to be at most one. We therefore have a necessary and sufficient one-step agreement test. At $\beta s=1$ the memory converse fails. For the unbounded update an iteration leaving the declared entropy domain needs a new policy. We only perform a single step.
+
+\subsection{Two places where a reverse transformation can fail}
+A product such as $T_{\rm EIT}$ identifies one nonzero factor when the others are fixed and nonzero. For two free positive factors it does not identify their ordered pair. For example $(\Delta E,I)=(1,2)$ and $(2,1)$ have the same product. This ambiguity survives an exact measurement. Similarly with $\beta=1/20$, the input pairs $(s,m)=(0,19)$ and $(1,20)$ have the same updated memory 19. Fixing $s$ makes the inverse $m=M'/(1-\beta s)$ available again. An archive needs either that context or a restriction on admissible pairs.
+
+Clipping introduces another loss. Put $u=s+\delta T_{\rm present}$. At $s=0.99$ and $\delta=0.01$ the examples $T_{\rm present}=1,2$ give raw sums 1 and 1.01 and the same clipped output. These are examples on the unrestricted panel, outside the narrower activity schedule used below. Recording
+\[
+          (v,e)=(\min\{1,u\},\max\{0,u-1\})
+          \quad\Longrightarrow\quad u=v+e
+\]
+recovers the raw value by splitting at $u=1$. A single flag can say that clipping occurred. Without a known finite codebook it cannot in general say by how much. The excess reconstructs $u$ alone. It does not uniquely determine its two summands.
+
+\subsection{A codebook tied to the joint seven-role experiment}
+We now specify a new test using every allowed reading in the joint table. We first check the unchanged SHA-256 of the original file, the curve mark, gap endpoints, ordering of the spectral bounds, positive bin, signed vertical component, topological orientation, divisor sign and integer witness. This checks the interfaces in the saved table. The separate baseline replay regenerates the original experiment. Merging duplicate labels yields exactly the pairs
+\[
+ 0\le i\le9998,\quad b\in\{0,1\},\qquad c=2i+b.
+\]
+Here $i$ is one less than the one-based spectral row in Section 7. To isolate the two entropy rules choose the same current and previous memory. The schedule below is our stress test, independent of the calibration of any device,
+\[
+ m_-=m=\frac{c}{19997},\qquad s=\frac i{9998},\qquad
+ A=\frac{1+b}{2},\qquad D_R=\tfrac12,\qquad \Theta=\lambda=1.
+\]
+We use $\alpha=1$, $\beta=1/20$ and $\delta=1/100$ from the V1.2 example. The index encodes a point of a test grid, with no inference that zeta spacings physically measure entropy. The memory output is
+\[
+ Y_c=\frac{c(199960-\lfloor c/2\rfloor)}{19997\cdot199960}.
+\]
+
+\begin{theorem}[Recovering both coordinates after the memory update]\label{thm:memory}
+On this schedule the least separation of distinct $Y_c$ is
+$169967/(19997\cdot199960)$. Rounding to the nearest multiple of $2^{-15}$ preserves all labels. No grid of this kind with fewer fractional bits can distinguish them on $[0,1]$.
+\end{theorem}
+\begin{proof}
+Multiply by the positive common denominator. From $2i$ to $2i+1$ the increment is $199960-i\ge189962$. From $2i+1$ to $2i+2$ it is
+\[
+  (2i+2)(199959-i)-(2i+1)(199960-i)=199960-3i-2.
+\]
+Here $i\le9997$ and equality at $i=9997$ gives the smallest increment 169967. All increments are positive, so summing successive increments gives the global separation. The inequality
+$169967\cdot32768>19997\cdot199960$ shows that two values cannot occupy the same nearest-rounding cell, even if its endpoints are included. A 14-bit fractional grid on $[0,1]$ has at most $2^{14}+1=16385$ possible outputs. The smaller grids have fewer.
+\end{proof}
+
+The theorem uses the dependence of $s$ on $c$. It would be incorrect to apply it to independent unknown memories and entropy levels. It is also distinct from the 42-bit precision required to read the original shear energy. The present 15-bit test starts after that measurement has already been decoded. It cannot recover a sign that the earlier apparatus failed to record.
+
+\subsection{Independent interval and integer tests}
+The computation compares the memory output with the cleared integer expression, then rounds with ties upward. It also compares the total with $m+(m/2+A)\eta$ and checks the sign of $s+A\eta/200-1$. The two precisions use the same Arb library. An independent arithmetic check uses successive alternating Taylor sums for $\exp(-s)$ on $[0,1]$. Terms through degrees 21 and 20 give lower and upper bounds respectively because the term magnitudes decrease to zero. Their rational comparison with the threshold is strict in every row.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Quantity & First result & Cross-check\\\midrule
+Distinct words, 13 fractional bits & 7,783 & integer count\\
+Distinct words, 14 fractional bits & 15,566 & integer count\\
+Distinct words, 15 fractional bits & 19,998 & both Arb runs\\
+Distinct words, 16 fractional bits & 19,998 & integer count\\\midrule
+Raw sum $>1$ for $b=0$ & 10 & $9989\le i\le9998$\\
+Raw sum $>1$ for $b=1$ & 19 & $9980\le i\le9998$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Arb at 512 and 1024 bits and the rational signs agree on all 29 exceedances. Those 29 cases refer to distinct labels, with each label counted once. These are precisely the points where an implementation choosing a version silently would change the entropy output. The memory value still separates them. Thus the correct answer to a question about information loss depends on which output the recipient receives.
+
+\head{What the formal source checks}
+The file \ttf{proofs/Temporal.lean} translates the panel with explicit operations supplied by the caller. It distinguishes the two memory arguments. Its exact integer theorems include a product collision, recovery at a known entropy index, reconstruction with the excess, and the lower bound on all distinct memory numerators. The exponential in the definitions is an argument. The Lean kernel does not prove the transcendental library or the table of interval decisions. The program \ttf{experiments/temporal.py} and its JSON record supply the finite comparison.
+
+\subsection{Where the controller enters the EUREKA proposal}
+The supplied EUREKA V0.1 note, sections 4 and 5, distinguishes formation of a representation, an action, an observed consequence and a memory update. In the note's notation the proposed sequence is
+\begin{align*}
+ S_n&=A_{\rm NS}(u_n), &R_n&=\operatorname{Recognize}(S_n,M_n,\tau),\\
+ I_n&=I(S_n,E_n), &J_n&=\Phi_{\rm 3P}(M_n,R_n,N_-,P_t,N_+,I_n,E_n),\\
+ H_{n+1}&=R_{\rm 3D}(J_n,G_n,\Theta_n), &A_{n+1}&=A_{\rm act}(H_{n+1}),\\
+ C_{n+1}&=O(A_{n+1},\mathrm{Env}_n),&
+ M_{n+1}&=E_M(H_{n+1},C_{n+1},\mathrm{Prov}_{n+1}).
+\end{align*}
+The three phase labels in $\Phi_{\rm 3P}$ are project variables. They have no computational-complexity classification by definition. This is a proposed functional decomposition. We do not assign outputs to unspecified recognition or action operators.
+
+For a concrete implementation the reviewer would record a target before the action, a reference condition and a measurement procedure. The proposed energy budget $\sum_i a_i E_i+E_{\rm transform}\le E_{\rm available}$ needs compatible units and independent measurements. The reconstruction error can already be tested on our pair using the discrete metric. It is zero for all decoded memory words on the 15-bit grid, and positive for at least one input under every deterministic 14-bit decoder. This conclusion gives no physical energy measurement, ASI evaluation or evidence of universal self-direction.
+
+\head{Private source register}
+The original revision archive retains the six internal documents and their checksums. They are outside the computational supplement. The temporal mathematics V1.0, entropy extension V1.2, holographic interface V1.3 and EUREKA V0.1 documents specify the inputs to this section. The ToE master draft and the EUREKA reconciliation note document the status and provenance limits. A checksum of the present copy does not date an earlier idea. The numerical replay reads the specified table and does not need access to the private project notes.

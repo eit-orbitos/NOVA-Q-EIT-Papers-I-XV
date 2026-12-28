@@ -1,0 +1,63 @@
+\section{Four rows determine the lower bound}\label{app:four}
+\subsection{Why two pairs suffice}
+
+The full scan in Proposition~\ref{prop:q} counts collisions at each precision. To show that no decoder works below 42 bits, it suffices to exhibit one collision at each of those precisions. Four rows do this for the entire range. They also explain why inspecting 41 bits alone would leave a gap in the argument.
+
+Use the refined energy intervals at $t=1$. Each row below has a single value $n_i=\lfloor 2^{57}E_i\rfloor$ throughout that interval. The next page derives the four integers from the spectral brackets. Row numbers start at one.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Index $i$ & $n_i$ & $R_{41}(E_i)$ & $R_{42}(E_i)$\\\midrule
+4150 & 72571515953276205 & 1107353453877 & 2214706907754\\
+6934 & 72571515953301664 & 1107353453877 & 2214706907755\\\midrule
+6863 & 72571514396182052 & 1107353430118 & 2214706860235\\
+7887 & 72571514396242066 & 1107353430118 & 2214706860237\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{lemma}[Half-up rounding from a single integer]\label{lem:halfup}
+For $0\le q\le56$, put $d=2^{56-q}$. If $n=\lfloor 2^{57}E\rfloor$, then
+\[
+ R_q(E)=\left\lfloor\frac{\lfloor n/d\rfloor+1}{2}\right\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+Write $2^{57}E=n+\theta$ with $0\le\theta<1$. The remainder of $n$ on division by $d$ is at most $d-1$, so adding $\theta$ cannot change the quotient floor. Thus $\lfloor 2^{q+1}E\rfloor=\lfloor n/d\rfloor$. Writing $2^{q+1}E$ as this integer plus a fraction in $[0,1)$ proves the formula, including equality at the half step.
+\end{proof}
+
+\head{The exceptional precisions}
+Let $J(u,v)$ be the set of integers $0\le q<42$ for which the two rows $u,v$ have \emph{different} readings. Substitution in Lemma~\ref{lem:halfup} gives
+\[
+ J(4150,6934)=\{40\},\qquad J(6863,7887)=\{39\}.
+\]
+For example, the first pair separates at 40 bits into $553676726938$ and $553676726939$, then coincides again at 41 bits. At 40 bits the second pair shares $553676715059$. The Lean theorem \ttf{exceptions} checks both sets by exact division for all 42 precisions.
+
+Because the two exceptional sets are disjoint, at least one pair collides at each lower precision. Giving the two members of this pair the same sign makes the obstruction persist even with a separate sign channel. A decoder cannot assign two different indices to that one observation.
+\clearpage
+\subsection{Certifying the four integers and composing the proof}
+
+Let $a,b$ be the two signed integer centers in Section~\ref{sec:audit}, let $\Delta=b-a$, and put $D=2^{160}$. For each row $x=2g$ lies between $x_-=5(\Delta-2)/D$ and $x_+=5(\Delta+2)/D$. Define $S_k(x)=\sum_{j=0}^{k}(-x)^j/j!$. The Taylor remainder at positive $x$ has sign $(-1)^{k+1}$. Since the exponential here decreases with $x$,
+\[
+ S_{79}(x_+)\le e^{-x}\le S_{80}(x_-).
+\]
+For the energy $E=(2+e^{-x})/4$ it therefore suffices to check
+\[
+ 4n_i\le 2^{57}(2+S_{79}(x_+)),\quad
+ 2^{57}(2+S_{80}(x_-))<4(n_i+1).
+\]
+The strict upper inequality excludes the next floor, even at a boundary.
+
+\head{Exact integer evaluation}
+At $x=m/D$, write $S_j=(P_j-N_j)/H_j$. Start at $(1,0,1)$. For $j\ge1$ multiply all three entries by $jD$, then add $m^j$ to the positive numerator for even $j$ or to the negative numerator for odd $j$. Induction gives $H_j=j!D^j$ and the claimed sum. All denominators are positive. This recurrence checks the two displayed inequalities by cross multiplication using only natural numbers. The four Lean declarations \ttf{taylorA} through \ttf{taylorD} perform these comparisons by kernel reduction. A separate rational evaluation uses Horner's rule.
+
+\begin{theorem}[First precision for an observation relation]\label{thm:fourrows}
+For $q,i,z\in\mathbb{N}$, let $F(q,i,z)$ mean that index $i$ can yield integer $z$ at precision $q$. Suppose that for every $q<42$ the four readings in Lemma~\ref{lem:halfup} for the listed rows are admitted by $F$. Suppose every reading admitted at $q=42$ belongs to the certified range with its own index. Then 42 is the first precision for which some function of $z$ returns $i$ for every admitted observation.
+\end{theorem}
+\begin{proof}
+At 42 bits, scan the certified list and return the index of the first containing range. Use zero on unused bins. The second hypothesis gives existence on every admitted reading. The disjointness statement \ttf{certificate42} gives uniqueness. At each smaller precision the first hypothesis supplies a colliding pair by the exceptional-set \mbox{calculation}. A decoder would have to assign two distinct indices to the same reading.
+\end{proof}
+
+The Lean theorem \ttf{Nova.R05.first42} has exactly these two input hypotheses. The refined readings are admissible in the wider register by containment. The checker also tests the 42-bit inclusion for all 9,999 refined rows. Reading the CSV, validating the spectral brackets and applying the real Taylor bound remain outside Lean.
+
+\head{A falsifiable test of the integer bounds}
+On each host, the verifier increased the integer floor $n_{4150}$ by one in a temporary copy. The new lower bound is $4(n_{4150}+1)$, strictly above the scaled polynomial on the right of the first inequality. Lean rejected the altered lower bound on both hosts. The original sources and data remained unchanged.

@@ -1,0 +1,7 @@
+'Nova.R05.taylorA' does not depend on any axioms
+'Nova.R05.taylorB' does not depend on any axioms
+'Nova.R05.taylorC' does not depend on any axioms
+'Nova.R05.taylorD' does not depend on any axioms
+'Nova.R05.cover' does not depend on any axioms
+'Nova.R05.exceptions' does not depend on any axioms
+'Nova.R05.noDecoder' depends on axioms: [propext, Quot.sound]

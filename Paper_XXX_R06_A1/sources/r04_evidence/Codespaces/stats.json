@@ -1,0 +1,61 @@
+{
+  "scope": "conditional on the input root brackets; pure Python integer bounds",
+  "endpoint_enclosures": 39996,
+  "recorded": {
+    "first_disjoint": 42,
+    "precisions_checked": 57,
+    "collisions_41": [
+      [
+        4150,
+        6934,
+        1107353453877
+      ],
+      [
+        6863,
+        7887,
+        1107353430118
+      ]
+    ],
+    "split_rows_42": 170,
+    "unsigned_42": 10169,
+    "signed_42": 20338,
+    "unique_labels": 19998
+  },
+  "refined": {
+    "first_disjoint": 42,
+    "precisions_checked": 57,
+    "collisions_41": [
+      [
+        4150,
+        6934,
+        1107353453877
+      ],
+      [
+        6863,
+        7887,
+        1107353430118
+      ]
+    ],
+    "split_rows_42": 0,
+    "unsigned_42": 9999,
+    "signed_42": 19998,
+    "unique_labels": 19998
+  },
+  "memory": {
+    "first_injective": 15,
+    "distinct_13_to_16": [
+      7783,
+      15566,
+      19998,
+      19998
+    ],
+    "minimum_gap": [
+      169967,
+      3998600120
+    ],
+    "at_label": 19995,
+    "readouts": 79992,
+    "sha256": "31d6753e3dd776949a39b75e3450c47bcdd011fa207852e8619f2ce92e331387"
+  },
+  "status": "PASS_SCOPED"
+}

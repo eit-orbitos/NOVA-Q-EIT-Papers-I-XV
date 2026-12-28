@@ -1,0 +1,93 @@
+\section{Rechecking the two independent inputs}\label{sec:audit}
+\subsection{Where the arithmetic mark comes from}
+
+The distinction in Section 5 is deliberately external to the spectral data. The original work of Birch and Swinnerton-Dyer relates point counts and arithmetic invariants \cite{bsd}. The conjecture concerns a curve and its arithmetic \cite{wilesbsd}. A marked list of points adds a choice that the common $L$-function cannot specify. Even for isogenous curves, one must keep track of which invariants a map preserves \cite{dok}. We give enough detail to reproduce this distinction without an external elliptic-curve database.
+
+For each of the two displayed models and each prime $5\le p<1000$ coprime to $500938$, count the roots in $y$ at each $x$ using the quadratic discriminant
+\[
+ (x+1)^2+4(x^3+x^2+ax+b).
+\]
+A zero gives one root, a nonzero square gives two, and a nonsquare gives none. Include one point at infinity. All 328 point counts yield the supplied traces via $a_p=p+1-\#E(\mathbb F_p)$. The 164 pairs of traces coincide. The range was fixed by the input table. Agreement on a finite set of primes alone would leave equality of the full functions open.
+
+\head{An algebraic check of the map}
+Use $X=x+5/12$, $Y=y+(x+1)/2$ on both models. In these coordinates the two cubics are $f(X)=X^3+AX+B$ and $h(X)=X^3+CX+D$ with
+\[
+ (A,B)=(-5617/48,452681/864),\qquad
+ (C,D)=(33743/48,-125911/864).
+\]
+Direct cancellation gives $f(X)R'(X)^2=h(R(X))$. The numerator of $R$ after clearing its denominator has degree three and is nonzero at the double pole. Both coordinate maps to the projective line via $X$ have degree two. The degree of the induced map is consequently three. It sends the origin at infinity to the origin. The standard extension and isogeny theorems for nonsingular projective curves now apply \cite{silverman}. In the stated order the three generators map to $-T_3,-T_2,T_1$, where $T_j$ are the listed target points. This signed permutation has determinant~\mbox{$-1$}. The transposition contributes $-1$ and the two sign changes contribute $+1$. The height comparison concerns these generated subgroups only.
+
+\subsection{Bounding the heights without a numerical rank decision}
+
+The canonical height in this calculation uses the full logarithmic $x$-height limit. In the convention with a factor of one half both sides of a comparison must be rescaled. The quadratic structure comes from canonical heights \cite{neron,silverman}. Height algorithms and bounds on the difference from naive heights provide complementary ways of controlling the truncation \cite{silverman88,silverman90,cps,ms}. The following finite certificate makes the convention and the tail error explicit.
+
+Let $F,G$ be the homogeneous quartics obtained by homogenizing
+\[
+ 6912(X^4-2AX^2-8BX+A^2),\qquad 6912\cdot4 f(X)
+\]
+to degree four. They represent the duplication map. For a coprime integer pair $(u,v)$ set $M=\max(|u|,|v|)$. The coefficient arrays in the supplement give two identities of degree seven,
+\[
+ P_1F+Q_1G=Hu^7,\qquad P_2F+Q_2G=Hv^7,
+\]
+where the multipliers are homogeneous cubics and $H$ is a positive integer. The program verifies both identities coefficient by coefficient. Let $K$ bound $H$, the two sums of absolute coefficients of the quartics taken separately, and the sum for each pair of multipliers. The common factor of the evaluated quartics divides $H$, by coprimality. Before reduction the larger coordinate has magnitude at least $HM^4/K$ and at most $KM^4$. After reduction its logarithm differs from $4\log M$ by at most $\log K$. Summing the geometric tail after $d$ duplications gives
+\[
+ \left|\widehat h_x(P)-4^{-d}h_x([2^d]P)\right|
+       \le \frac{\log K}{3\cdot 4^d}.
+\]
+All six evaluations needed for the three diagonal terms and the three pair sums use $d=8$. The tail radius is below $0.000530$.
+
+\head{How the finite enumeration closes the bound}
+Polarization gives a Gram enclosure. Let $A_0$ be its midpoint and $\rho$ the largest row sum of its entrywise radii. The three leading principal minors of $A_0-(\rho+1/4)I$ are strictly positive. Thus any coefficient vector $v$ has height greater than $\|v\|^2/4$ when $v\ne0$. For $\|v\|^2\ge7$ this already exceeds $8/5$. The remaining 80 integer vectors have minimum certified lower bound
+\[
+ 560910874185/549755813888 > 1.
+\]
+The three diagonal upper bounds are respectively below $1.426,1.023,1.561$. The marked source therefore contains three independent vectors below $8/5$, whereas each nonzero image vector has height above three by degree scaling. Since $8/5<500938^{1/20}<2$, the cap distinguishes the two marks. This reasoning uses neither a saturation assumption nor a rank assertion for the full Mordell--Weil group.
+
+The program takes the equations, points and conductor label as inputs. Readers consulting tables should preserve model and point conventions when comparing identifiers \cite{cremona,lmfdbpaper}. A trace table indexed by a different model would need an explicit identification. No new calculation of a global conductor or proof of the Birch and Swinnerton-Dyer conjecture is needed for the decoder.
+
+\subsection{From indexed zeros to a second set of gap intervals}
+
+The Riemann hypothesis concerns all nontrivial zeros \cite{bombieri}. A table of ordinates raises two different numerical questions. Do the intervals contain zeros, and do their indices count the intended zeros without omissions? Turing's method and refinements address counting \cite{turing,trudgian}. Historical zero computations document the importance of checking close or exceptional configurations \cite{lehmer,brent,brent2}. The correction to the 1982 study is recorded with that citation. Modern isolation and finite-height verification give a wider context for numerical work \cite{platt,pt}. Our claim concerns exactly the records used below.
+
+Spacing statistics, including pair correlation \cite{mont} and consecutive-spacing measurements \cite{odlyzko}, ask different questions from those answered by a sum over zeros \cite{bg,dp2}. Reordering a finite list preserves a symmetric sum while generally changing consecutive differences. This is why the replay compares by index before taking the spacing, and sorts by gap only after it computes each response.
+
+The baseline uses batches of 100 zeros at 512 bits and repeats 46 selected indices at 1024 bits. A separate run requests 40 batches of 250 at 640 bits using the indexed FLINT routine \cite{flintzeros}. At 768-bit comparison precision each of the 10,000 new ordinate balls is strictly inside the corresponding printed 512-bit decimal interval. The comparisons also verify order and positivity. Both runs use FLINT. A defect shared by its indexing routines could survive the comparison.
+
+\subsection{Certifying a root without trusting a numerical proposal}
+
+Write $A_*=2^{160}$. At 320-bit precision we use eight Newton iterations on the characteristic polynomial, starting at 0 and $17/20$, to propose two centers $a/A_*$ and $b/A_*$. The proposals could have been made by a nonrigorous solver. The acceptance test uses the six increasing points
+\[
+ \frac{a-1}{A_*},\ \frac{a+1}{A_*},\
+ \frac{b-1}{A_*},\ \frac{b+1}{A_*},\
+ \frac{17}{10},\ \frac{23}{10}.
+\]
+For the determinant of $D+x_iR-yI$ at these points the required signs, in order, are
+\[
+                 +,\quad -,\quad -,\quad +,\quad -,\quad + .
+\]
+Four disjoint open intervals have changes of sign. The determinant is a polynomial of degree four in $y$. It follows by the intermediate value theorem and degree count that each of the four intervals contains exactly one simple root. In particular, the first two brackets isolate precisely the required eigenvalues. This avoids inferring certification from the residual of a root finder alone \cite{higham}.
+
+Every one of the 59,994 sign tests was strict. The resulting 19,998 narrow root brackets lie strictly inside their earlier brackets. Their propagated gap interval has endpoints
+\[
+ \frac{5(b-a-2)}{2A_*},\qquad\frac{5(b-a+2)}{2A_*}.
+\]
+Its width is $10/2^{160}$, compared with $20/2^{45}$ in the registered table. The distinction between these two uncertainty sets explains an apparent change in the count of possible observations.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+At time one, half-up rounding & Registered & Refined\\\midrule
+Indices & 9,999 & 9,999\\
+Adjacent collisions at 41 bits & 2 & 2\\
+First separating precision & 42 & 42\\
+Rows with two readings at 42 bits & 170 & 0\\
+Unsigned readings at 42 bits & 10,169 & 9,999\\
+Signed readings at 42 bits & 20,338 & 19,998\\
+Recoverable marked labels & 19,998 & 19,998\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the refined table both ends of each energy interval have the same floor after multiplication by $2^{57}$. Thus the endpoints also agree after half-up rounding at every precision from 0 to 56. They can still collide with endpoints of another row. The two collisions at 41 bits are the same pairs in both tables. In particular, the 170 split rows quantify the uncertainty admitted in the original contract. They give no estimate of the frequency of errors in an instrument. For reproducibility the common table in the supplement retains the original, wider bounds.
+

@@ -1,0 +1,42 @@
+{
+  "input_sha256": "c5991ef59c825342007935bb9ffef90a025ef8aacb31d8e777654cd60ea20fe0",
+  "codes": 19998,
+  "observations": 20338,
+  "gap_num": 169967,
+  "gap_den": 3998600120,
+  "at": 19995,
+  "distinct": {
+    "13": 7783,
+    "14": 15566,
+    "15": 19998,
+    "16": 19998
+  },
+  "clipped": {
+    "512": [
+      {
+        "count": 10,
+        "first": 9989,
+        "last": 9998
+      },
+      {
+        "count": 19,
+        "first": 9980,
+        "last": 9998
+      }
+    ],
+    "1024": [
+      {
+        "count": 10,
+        "first": 9989,
+        "last": 9998
+      },
+      {
+        "count": 19,
+        "first": 9980,
+        "last": 9998
+      }
+    ]
+  },
+  "qualification": "FINITE TEST ONLY",
+  "release": "HOLD"
+}

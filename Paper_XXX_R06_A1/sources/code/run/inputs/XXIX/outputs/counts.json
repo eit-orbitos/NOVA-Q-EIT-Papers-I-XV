@@ -1,0 +1,36 @@
+{
+  "d5": {
+    "words": 7776,
+    "checks": 38880,
+    "commits": 19440,
+    "states": 174,
+    "logs": 364
+  },
+  "direct_accepted_levels": 10,
+  "direct_accepted_words": 29524,
+  "matching_ordered_suffixes": 1093,
+  "max_depth": 12,
+  "five_step_zero_fiber": [
+    "-",
+    "Z",
+    "AB",
+    "ZZ",
+    "ABZ",
+    "ZAB",
+    "ZZZ",
+    "ABAB",
+    "ABZZ",
+    "ZABZ",
+    "ZZAB",
+    "ZZZZ",
+    "ABABZ",
+    "ABZAB",
+    "ABZZZ",
+    "ZABAB",
+    "ZABZZ",
+    "ZZABZ",
+    "ZZZAB",
+    "ZZZZZ"
+  ],
+  "decision": "PASS_FINITE_LEDGER"
+}

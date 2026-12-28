@@ -1,0 +1,18 @@
+Nova.R05.taylorA : bounds a
+Nova.R05.taylorB : bounds b
+Nova.R05.taylorC : bounds c
+Nova.R05.taylorD : bounds d
+Nova.R05.cover : ((List.range 42).all fun q => same a b q || same c d q) = true
+Nova.R05.exceptions :
+  List.filter (fun q => !same a b q) (List.range 42) = [40] ∧ List.filter (fun q => !same c d q) (List.range 42) = [39]
+Nova.R05.noDecoder {q : Nat} (small : q < 42) (decoder : Nat → Nat) :
+  ¬(decodes decoder q a ∧ decodes decoder q b ∧ decodes decoder q c ∧ decodes decoder q d)
+Nova.R05.decode_eq {xs : List Row} (uniqueRow : UniqueReadings xs) (r : Row) (hr : r ∈ xs) (z : Nat) (h : Reads r z) :
+  decode xs z = r.index
+Nova.R05.first42 (F : Relation)
+  (four : ∀ (q : Nat), q < 42 → ∀ (s : Sample), s ∈ [Nova.R05.a, b, c, d] → F q s.index (bin s.floor57 q))
+  (covered : ∀ (i z : Nat), F 42 i z → ∃ r, r ∈ table42 ∧ r.index = i ∧ Reads r z) :
+  Decodable F 42 ∧ ∀ (q : Nat), q < 42 → ¬Decodable F q
+'Nova.R05.first42' depends on axioms: [propext, Quot.sound]
+'Nova.R05.decode_eq' depends on axioms: [propext]
+[4150, 6934, 6863, 7887, 46, 46, 0, 0]

@@ -1,0 +1,123 @@
+{
+  "algorithm": "exact alternating Taylor 46/47 on g/4 followed by eighth power with outward integer rounding",
+  "all_q_ge_43_from_clearance": true,
+  "ambiguous_index_sets_at_41": [
+    [
+      4150,
+      6934
+    ],
+    [
+      6863,
+      7887
+    ]
+  ],
+  "collisions_39_to_43": {
+    "39": [
+      [
+        6934,
+        4150,
+        276838363469,
+        276838363469
+      ],
+      [
+        8038,
+        6838,
+        276837027595,
+        276837027595
+      ],
+      [
+        4765,
+        6709,
+        276791679966,
+        276791679966
+      ]
+    ],
+    "40": [
+      [
+        7887,
+        6863,
+        553676715059,
+        553676715059
+      ],
+      [
+        3584,
+        8237,
+        553676685417,
+        553676685417
+      ]
+    ],
+    "41": [
+      [
+        6934,
+        4150,
+        1107353453877,
+        1107353453877
+      ],
+      [
+        7887,
+        6863,
+        1107353430118,
+        1107353430118
+      ]
+    ],
+    "42": [],
+    "43": []
+  },
+  "distinct_bin_sign_readings": 20338,
+  "energy_endpoints_contained_in_stored_balls": 19998,
+  "fixed_denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gap_denominator": 35184372088832,
+  "inputs_sha256": {
+    "XXIV/outputs/grid.csv": "af4c795f7818c41c9ac8693ca3fb8e067a3b8e19987e5a53c856402089386d94",
+    "XXX/data/audit.json": "ae4e11aef5d3eeeb0c5fdefaa3cdcd3d0aba923663d0b98706024d194486598a",
+    "XXX/data/bindings.json": "6b773f0686c3562e8e8ec50ca71d02ceb2a0a764c2b2d566960d78f581913fa1",
+    "XXX/data/energy.csv": "0aff6e40dd7e68994df34dc2a2e69caf72348693b7f886b84e88f16a7afe0c92",
+    "XXX/data/resolution.json": "9ea7cef02f65d1b7b35f917899de82fc493ff1c211289236e9c099cc7dba9de4"
+  },
+  "labels_with_two_readings": 340,
+  "logical_signed_labels": 19998,
+  "max_endpoint_width": "0.000000000000000000000000000000000000000000000000000000000000000000000002",
+  "min_gap_units": [
+    850,
+    6934,
+    4150
+  ],
+  "minimum_energy_separation": {
+    "lower": "0.000000000000172300485629955039340968102223405137972476253581758889755466",
+    "pair": [
+      6934,
+      4150
+    ],
+    "upper": "0.000000000000172300485629955039340968102223405137972476253581758889755468"
+  },
+  "python": "3.12.16",
+  "reachable_bins_at_42": 10169,
+  "resolution_rows_matched": 57,
+  "rows": 9999,
+  "scope": "Conditional on supplied XXIV gap intervals. Physical observations and zero isolation not evaluated.",
+  "script_sha256": "b344465ea476742fc3473d9b5bb280426ab5e4a5d7fd2c47ce0b6b5ad4d5722d",
+  "second_energy_separation": {
+    "lower": "0.000000000000412506383430867033730013090604005204451699942040262937196847",
+    "pair": [
+      7887,
+      6863
+    ],
+    "upper": "0.000000000000412506383430867033730013090604005204451699942040262937196849"
+  },
+  "second_gap_units": [
+    2035,
+    7887,
+    6863
+  ],
+  "status": "PASS_SCOPED",
+  "uniform_additive_error_at_42": {
+    "critical_infimum_lower": "0.000000000000013200758233846497343112020622606673608530047712631133697260",
+    "critical_infimum_upper": "0.000000000000013200758233846497343112020622606673608530047712631133697261",
+    "exact_sign_required": true,
+    "limiting_pair": [
+      6934,
+      4150
+    ],
+    "strictly_safe_test_value": "0.000000000000010000000000000000000000000000000000000000000000000000000000"
+  }
+}

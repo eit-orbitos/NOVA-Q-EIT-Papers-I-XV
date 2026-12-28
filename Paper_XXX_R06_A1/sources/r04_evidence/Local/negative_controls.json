@@ -1,0 +1,26 @@
+[
+  {
+    "control": "Single byte change in a copy of codes.csv",
+    "code": 1,
+    "reported": "ValueError: Manifest differs",
+    "expected_rejection": true
+  },
+  {
+    "control": "Direct call to the generator with the changed CSV",
+    "code": 1,
+    "reported": "ValueError: unexpected codes.csv digest",
+    "expected_rejection": true
+  },
+  {
+    "control": "Run with Python assertions disabled",
+    "code": 1,
+    "reported": "Enable assertions for all processes.",
+    "expected_rejection": true
+  },
+  {
+    "control": "Invalid first readout for label zero",
+    "code": 1,
+    "reported": "AssertionError",
+    "expected_rejection": true
+  }
+]

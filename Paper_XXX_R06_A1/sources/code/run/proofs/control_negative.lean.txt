@@ -1,0 +1,5 @@
+import Bins
+open Nova.Bins
+example : Verified 0 2214333439729 2
+  [⟨6709, 2214333439725, 2214333439725⟩, ⟨4765, 2214333439725, 2214333439728⟩] :=
+  ⟨by decide +kernel, by decide +kernel⟩

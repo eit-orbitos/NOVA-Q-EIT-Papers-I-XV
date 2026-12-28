@@ -1,0 +1,5 @@
+'Nova.Bins.scan_append' depends on axioms: [propext]
+'Nova.Bins.join' depends on axioms: [propext]
+'Nova.Bins.ordered' depends on axioms: [propext, Quot.sound]
+'Nova.Bins.unique' depends on axioms: [propext, Quot.sound]
+'Nova.Bins.certify' depends on axioms: [propext, Quot.sound]

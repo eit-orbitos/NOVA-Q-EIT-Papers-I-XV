@@ -1,0 +1,10 @@
+{
+ "trace_exact": true,
+ "reversed_rejected": true,
+ "symbol_collision": true,
+ "words": 7776,
+ "checks": 38880,
+ "commits": 19440,
+ "states": 174,
+ "logs": 364
+}

@@ -1,0 +1,29 @@
+R05 original triples and refined containment at q=42: 9999
+R05 verified a 4150 72571515953276205 1107353453877 2214706907754
+R05 verified b 6934 72571515953301664 1107353453877 2214706907755
+R05 verified c 6863 72571514396182052 1107353430118 2214706860235
+R05 verified d 7887 72571514396242066 1107353430118 2214706860237
+R05 exceptions for the two pairs: [40] [39] => 42/42 lower precisions obstructed
+Lean (version 4.20.0, x86_64-unknown-linux-gnu, commit 77cfc4d1a4f6, Release)
+Bins.lean 0
+'Nova.Bins.scan_append' depends on axioms: [propext]
+'Nova.Bins.join' depends on axioms: [propext]
+'Nova.Bins.ordered' depends on axioms: [propext, Quot.sound]
+'Nova.Bins.unique' depends on axioms: [propext, Quot.sound]
+'Nova.Bins.certify' depends on axioms: [propext, Quot.sound]
+Certificate.lean 0
+'Nova.Bins.certificate42' depends on axioms: [propext, Quot.sound]
+Witness.lean 0
+'Nova.R05.taylorA' does not depend on any axioms
+'Nova.R05.taylorB' does not depend on any axioms
+'Nova.R05.taylorC' does not depend on any axioms
+'Nova.R05.taylorD' does not depend on any axioms
+'Nova.R05.cover' does not depend on any axioms
+'Nova.R05.exceptions' does not depend on any axioms
+'Nova.R05.noDecoder' depends on axioms: [propext, Quot.sound]
+Threshold.lean 0
+'Nova.R05.decode_eq' depends on axioms: [propext]
+'Nova.R05.first42' depends on axioms: [propext, Quot.sound]
+Expected rejection, first floor +1. Exit 1
+WrongFloor.lean:53:2: error: tactic 'decide' proved that the proposition
+PASS_SCOPED R05 integer comparisons, threshold implications and negative control

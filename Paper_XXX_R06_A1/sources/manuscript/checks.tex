@@ -1,0 +1,57 @@
+\section{From the interval file to a checked statement}\label{sec:bridge}
+\subsection{The precise boundary of the proof}
+
+The R03 lemma \ttf{unique_index} assumes separation. The certificate added in R04 checks that property for 9,999 concrete integer ranges. R06 combines this certificate with the R05 witnesses in Appendix~\ref{app:four}. The analytic input and the transcription into Lean remain separate obligations.
+
+The certificate starts with the two integer columns \ttf{low_42} and \ttf{high_42} and the one-based index in \ttf{codes.csv}. Python verifies the file digest, requires the indices to be $1,\ldots,9999$ in order, and sorts the triples by the two endpoints and then index. The generated Lean list is retained in \ttf{Certificate.lean}. On replay the generator receives the newly computed CSV. Its output must be byte-identical to that source.
+
+For a list $L$ of triples let $\operatorname{scan}(a,b,L)$ require that the first low endpoint is at least $a$, that every interval is nonempty, that each next low is at least the previous high plus one, and that the last high is strictly below $b$. The empty scan checks $a\le b$. The predicate $\operatorname{Verified}(a,b,n,L)$ additionally requires length $n$.
+
+\begin{lemma}[Concatenation]
+If $\operatorname{Verified}(a,b,n,L)$ and $\operatorname{Verified}(b,c,m,R)$ hold, then $\operatorname{Verified}(a,c,n+m,L\mathbin{+\!\!+}R)$ holds.
+\end{lemma}
+\begin{proof}
+Induct on $L$. For the empty list, the lower bound $a\le b$ weakens the first bound of the right scan. For a head with upper endpoint $u$, keep the head tests and apply induction to the tail with lower bound $u+1$. The length equality follows by addition of list lengths.
+\end{proof}
+
+There are 104 full blocks of 96 rows and a final block of 15 rows. Each block is checked by kernel reduction and joined by the lemma. The theorem \ttf{Nova.Bins.certificate42} states the length, nonemptiness of all rows, strict pairwise separation and uniqueness of any row containing a given integer. Its printed dependencies are \ttf{propext} and \ttf{Quot.sound}. The generator checks the enumeration of row identifiers. The Lean conclusion concerns the list actually embedded in the source.
+
+\head{A negative control}
+Replacing the next lower bound by the preceding high endpoint creates a shared integer, even if the intervals have no overlap of positive real length. The two-row test with shared bin $2214333439725$ fails exactly at the scan. The replay accepts this outcome only when the failed proposition concerns that check. The unchanged positive certificate is compiled separately.
+
+\head{From disjointness to a decoder}
+The decoder in \ttf{Threshold.lean} returns zero on an empty list. On a nonempty list it returns the first row index if the integer is between its endpoints, including equality. Otherwise it continues on the tail. Zero is available as a failure value because the actual row identifiers begin at one.
+
+\begin{lemma}[Correctness on an admitted integer]
+If at most one row of $L$ contains each integer, $r\in L$ and $z$ belongs to the range of $r$, then the decoder on $L,z$ returns the index of $r$.
+\end{lemma}
+\begin{proof}
+Induct on the list. The empty case contradicts membership. If the first row contains $z$, uniqueness makes it equal to $r$. Otherwise $r$ must lie in the tail, where uniqueness still holds. The induction hypothesis gives the answer for the recursive call.
+\end{proof}
+The proof \ttf{decode_eq} uses this argument even when the list is unsorted. Sorting enters the separate proof of uniqueness. Appendix~\ref{app:four} uses both lemmas.
+\clearpage
+\subsection{An audit path through the supplement}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.285\linewidth}X@{}}
+\toprule Item & What a reviewer can reproduce\\\midrule
+Arithmetic input & Recompute the two lists of point counts, the signed permutation of the marks and the height certificate with exact fractions and Arb.\\
+Spectral table & Rebuild the zero lists and the six determinant signs for each matrix. Compare the registered and refined intervals by index.\\
+Energy file & Evaluate all endpoints by Arb and independently bracket them by alternating rational sums. Verify all 57 original resolution records.\\
+Closed integer ranges & Regenerate the triples from the new CSV. Compile the 105 blocks and their concatenation. Run the overlapping-pair control.\\
+Labels and rotations & Compare all 20,338 allowed signed readings and check the 59,994 staged sphere points. Keep the coordinate orientation fixed.\\
+Temporal update & Evaluate the clipped and unclipped entropy updates and the memory map. Compare 79,992 Lean outputs against exact fractions.\\
+Controller & Check the conditional composition theorem, 84 simulated report mutations and the failure of a stale review.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+Both hosts used CPython 3.12.16, python-flint 0.9.0, FLINT 3.6.0, SymPy 1.14.0 and Lean 4.20.0. The three R04 comparison runs regenerated the zero tables. None used \ttf{--reuse-zeros}. In \ttf{code/run}, the command \ttf{python -B replay.py --workers 2} reproduces the settings used in GitHub Codespaces.
+
+At 640 bits the default local run used four workers. Only the worker count on line 296 of the 302-line log differed from the server log. With two workers locally, the logs matched byte for byte. The two hosts used the same zero routine. Appendix~\ref{app:replay} distinguishes this experiment from the two-host Lean check of R05.
+
+\subsection{A reproducible example of lost history}
+
+The replay in Section 4.2 uses three accepted symbols $A,B,Z$ with increments $1/2,-1/3,0$. Three further symbols are rejected because of a zero denominator, an open review or an explicit failure. Each accepted update maps $s$ to $v/(1+|v|)$ with $v=s+\text{increment}$. Start at zero. One $A$ produces $1/3$, so $AB$ returns zero, as do $Z$ and the empty history. Yet $AZB$ ends at $-1/13$ and $ZAB$ ends at zero. Recording counts alone can lose information about order.
+
+Direct enumeration over the $6^5$ raw words gives 38,880 checks of intermediate states and 19,440 accepted updates. A second program path propagates multiplicities of reduced rational numerator--denominator pairs. At depth five the two paths agree on the full distribution. The zero state has 1,541 raw histories, 20 different committed histories of length at most five and eight committed histories of length exactly five. These different counts answer different recovery questions. A replay of a committed event stream can certify the endpoint while leaving the raw proposals ambiguous.
+

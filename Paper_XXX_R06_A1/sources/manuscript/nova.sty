@@ -1,0 +1,56 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{nova}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage[a4paper,inner=29mm,outer=27mm,top=28mm,bottom=28mm,headheight=16pt]{geometry}
+\RequirePackage{booktabs,array,tabularx,graphicx,xcolor,fancyhdr,hyperref}
+\RequirePackage[no-math]{fontspec}
+\setmainfont{DejaVu Serif}[Scale=0.91]
+\setsansfont{DejaVu Sans}[Scale=0.89]
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
+\definecolor{ink}{HTML}{172E48}
+\definecolor{teal}{HTML}{006763}
+\definecolor{slate}{HTML}{405571}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\linespread{1.07}
+\setlength{\emergencystretch}{2em}
+\newcommand{\paperdoi}{10.5281/zenodo.25701806}
+\newcommand{\doilink}{\href{https://doi.org/\paperdoi}{\paperdoi}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries\small NOVA Q\enspace/\enspace EIT}
+\fancyhead[R]{\color{ink}\small\sffamily BRIDGE SERIES\enspace / \enspace \paperid\enspace / \enspace R06-A1}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}\textbf{PREPRINT}\enspace\textperiodcentered\enspace\doilink}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\newcommand{\novaTitle}[2]{\noindent{\sffamily\small\bfseries\color{teal}NOVA Q\enspace\textperiodcentered\enspace EIT NETWORKS LLC\enspace/\enspace PAPER \paperid\par}
+\vspace{.65em}{\LARGE\raggedright\bfseries\color{ink}#1\par}\vspace{.45em}
+{\large\raggedright\itshape\color{slate}#2\par}\vspace{.6em}
+{\sffamily\small\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\textbf{Toni Mladenovski} & \textbf{Mihail Mladenski}\\[-1pt]
+\href{mailto:info@eitnetworks.org}{info@eitnetworks.org} &
+\href{mailto:mmladenski077@gmail.com}{mmladenski077@gmail.com}\\
+\end{tabular*}\par}
+{\footnotesize\noindent Corresponding author\enspace\textperiodcentered\enspace Toni Mladenovski\enspace\textperiodcentered\enspace\href{https://orcid.org/0009-0009-8343-662X}{ORCID 0009-0009-8343-662X}\par}
+{\footnotesize\noindent Independent research\enspace\textperiodcentered\enspace New Jersey, USA\par}
+{\small\sffamily\noindent 27 December 2026\enspace\textperiodcentered\enspace Revision R06-A1\enspace\textperiodcentered\enspace Preprint\par}
+\vspace{.45em}{\color{teal}\hrule}\vspace{.6em}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\RequirePackage{titlesec}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\color{ink}\sffamily\normalsize\bfseries}{\color{teal}\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{18pt plus 2pt minus 2pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\setcounter{tocdepth}{1}
+\setlength{\headheight}{17pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\hypersetup{pdfauthor={Toni Mladenovski and Mihail Mladenski},pdfsubject={Paper XXX R06-A1. Preprint. Finite recovery and two-host verification of the 42-bit precision threshold. DOI 10.5281/zenodo.25701806.},bookmarksnumbered=true}

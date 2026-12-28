@@ -1,0 +1,15 @@
+{
+ "rows": 9999,
+ "marked": 19998,
+ "state_checks": 42,
+ "min_gap_units": 850,
+ "denominator": 35184372088832,
+ "energy_clearance": "[1.723004856299550393409681022e-13 +/- 2.35e-41]",
+ "indices": [
+  6934,
+  4150
+ ],
+ "first_resolution": 42,
+ "physical": "NOT_RUN",
+ "release": "HOLD"
+}

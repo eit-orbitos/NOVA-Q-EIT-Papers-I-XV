@@ -1,0 +1,36 @@
+{
+  "goal": "recover (spacing index, marked curve bit) from each allowed observation after feedback",
+  "input_hashes": {
+    "../XXIII/data/cross.csv": "d335735ee1400f03e77adceb656a7b8049655abb1fd9068e5be2b7d6f4c70a07",
+    "../XXIII/data/traces.json": "169d507f12912a53b447c511ead79838776e5fba6ed16fb929eb5c16deef4db9",
+    "../XXIII/data/zeros512.tsv": "dac47cf12f9fbd2b07c92781237c6c15e093b8665eedde7ba826131171e70280",
+    "../XXIV/outputs/grid.csv": "af4c795f7818c41c9ac8693ca3fb8e067a3b8e19987e5a53c856402089386d94",
+    "review/result/codes.csv": "6678ab6593e38538cf2938a3e71ef29d521b903af7c008d9cab9cc013bf57d52",
+    "../XXVII/evidence/lifts.json": "de7919be716fb3db5b586f17b0fb0e81eff38a4912f0a31fb7955f41724b529a"
+  },
+  "roles": [
+    "BSD",
+    "RH",
+    "YM",
+    "NS",
+    "Poincare-side topology",
+    "Hodge",
+    "finite witness"
+  ],
+  "arb": 1024,
+  "direct_determinants": 39996,
+  "labels": 19998,
+  "observations": 20338,
+  "negative_controls_per_role": {
+    "0": 20338,
+    "1": 20338,
+    "2": 20338,
+    "3": 20338,
+    "4": 20338,
+    "5": 20338,
+    "6": 20338
+  },
+  "denied": 142366,
+  "csv_sha256": "c5991ef59c825342007935bb9ffef90a025ef8aacb31d8e777654cd60ea20fe0",
+  "scope": "finite channel. All seven domains contribute typed checks. No proof of equivalence of problem statements."
+}

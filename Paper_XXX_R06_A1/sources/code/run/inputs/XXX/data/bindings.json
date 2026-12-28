@@ -1,0 +1,18 @@
+{
+ "XXX/inputs/NOVA-Q-MASTER-INDEX-7-MODULES.json": "377cba94092933035e6eec2e965c80a42857bb3d9b8514e68238daebb27fb535",
+ "XXX/inputs/NOVA-Q-MASTER-INDEX-7-MODULES-VALIDATION.json": "b0bf01d22569ab90aafa0654f9b54b935e399bd203ef938933f7edb81fbbb3ad",
+ "XXIII/data/traces.json": "cac383185a83eea389a0d543efacaead864cd89b9076614aaf4acd54c28ed354",
+ "XXIII/data/cross.csv": "d730e19a08a8a912e5cd0efa9aca0e7c4caa61c2dffe005049aea7f992ffa72d",
+ "XXIII/data/isogeny.json": "c3defc3f5c4e99d3ef7c721ce89e518fb0627dbb1d89534b22a406bd86870e3d",
+ "XXIV/outputs/grid.csv": "af4c795f7818c41c9ac8693ca3fb8e067a3b8e19987e5a53c856402089386d94",
+ "XXIV/outputs/grid_summary.json": "ba8fe5243766abca7eb369982bd50e22591b27b68a7ab5a1f68fe529f19e21a0",
+ "XXIII/data/zeros512.tsv": "dac47cf12f9fbd2b07c92781237c6c15e093b8665eedde7ba826131171e70280",
+ "XXV/results/search.csv": "af0b694549625990157a038960832d914ac283f7e595bcc5986ed2a99b826489",
+ "XXVI/results/group.json": "3f1105ebeebeeff7cb88aaa22229fc2a22a73088009ae5c9595681ec9a6e59a1",
+ "XXVI/results/periods.csv": "2d11138e5d722c1ada7dee2bbf7c1504246dc8c8cde7e169d137b2de68c0938e",
+ "XXVII/evidence/atlas.json": "a01135f8017329d71ac477ba95375573ef7d3772846b27ed2e7f9f7c2c239215",
+ "XXIII/inputs/234446a1.json": "be9fb5e8fc47a1b0121de55c1f52bf90939d45efd1b6b4af35c8fd5b5d81bb09",
+ "XXVIII/data/arithmetic.json": "e71fb99c4914d87e121e2899ad0ee24b5daa6243a26a4dbf6215271643baab63",
+ "XXVIII/data/ledger.json": "e22d509ab3d33ab7754523d86110672be807dbb9420d51a467a4690840e87483",
+ "XXIX/outputs/counts.csv": "b737a3041866ccb2224f9694da81c940b02c653ea56861fcd5e2baf726ae3315"
+}

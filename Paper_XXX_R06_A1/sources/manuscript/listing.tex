@@ -1,0 +1,65 @@
+\clearpage
+\subsection{The R05 proofs on two hosts}\label{sec:formal-replay}
+
+A single pair of indices need not collide at every lower precision. Appendix~\ref{app:four} identifies two pairs whose exceptional precisions differ. We tested that argument and the 42-bit decoder in a separate experiment on 27 December 2026 (New York time). This experiment used the existing spectral tables. It did not generate any new zeta zeros.
+
+\head{Separate builds from the same inputs}
+We transferred eight unchanged R05 inputs and four test files to a private GitHub Codespace. No local log or compiled project module was transferred. The server checked the twelve file digests before and after the run. The two machines used CPython 3.12.16 and the same Lean executable, with different Linux kernels as recorded in Section~\ref{sec:held}. The comparison isolates a change of host while keeping the implementation fixed.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Check & Local & Codespaces\\\midrule
+Theorems accepted in \ttf{Witness.lean} & 7 of 7 & 7 of 7\\
+Theorems accepted in \ttf{Threshold.lean} & 2 of 2 & 2 of 2\\
+Original ranges and refined readings checked & 9,999 & 9,999\\
+Lower precisions with a colliding pair & 42 of 42 & 42 of 42\\
+Lines matching the original R05 transcript & 29 of 29 & 29 of 29\\
+Deliberately false assertions rejected & 2 of 2 & 2 of 2\\
+Elapsed seconds for \ttf{extra/verify.py} alone & 15 & 50\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The original R05 log and both new transcripts match byte for byte. The times describe one invocation on each host and exclude the second compilation. They do not estimate typical performance. The R04 numerical replay has its own 302-line transcript.
+ 
+\head{Source identity}
+These SHA-256 digests identify the exact UTF-8 sources compiled locally and in a private GitHub Codespace. The separate builds used the same Lean 4.20.0 release, commit \ttf{77cfc4d1a4f6}.
+
+\begingroup\small
+\noindent\textbf{Witness.lean}\par
+\noindent\ttf{5f1a9265ffc845ef95d7313928e6c095ffd9514296ec856060a4352b7ae18610}\par
+\noindent\textbf{Threshold.lean}\par
+\noindent\ttf{6f92e52b449e8b928bb292c0daa4fac063c092e5b943d653b9fae7237118f9fb}\par
+\noindent\textbf{Common 29-line transcript}\par
+\noindent\ttf{2671aba0668397b3bfba6c6a36ab66cd4974cf0fe20588989bc0b05620067d95}\par
+\endgroup
+\clearpage
+\subsection{What the decoder tests distinguish}
+
+The formal conclusion concerns an observation relation $F$. For each $q<42$, the relation must admit the four specified readings. At 42 bits, every allowed reading must fall in its own certified range. The two hypotheses enter different branches of \ttf{first42}. The integer comparisons in \ttf{taylorA} through \ttf{taylorD} support the interpretation of the four inputs. The proof of \ttf{first42} itself takes the admissibility of the readings as a hypothesis.
+
+\head{Why uniqueness matters}
+A scan can return the first matching row even if the list is ambiguous. For the ordered ranges $[10,11]$ and $[11,12]$, labelled 1 and 2, the reading 11 lies in both. The following test uses a deliberately overlapping list in place of the certified table.
+
+\begingroup\linespread{1.0}\fontsize{9.6pt}{12.0pt}\selectfont
+\begin{verbatim}
+example : decode [⟨1,10,11⟩, ⟨2,11,12⟩] 11 = 1 := by decide +kernel
+example : decode [⟨1,10,11⟩, ⟨2,11,12⟩] 12 = 2 := by decide +kernel
+example : decode [⟨1,10,11⟩, ⟨2,11,12⟩] 13 = 0 := by decide +kernel
+\end{verbatim}
+\endgroup
+
+Both builds accepted the examples. Replacing 1 by 2 as the answer for 11 made Lean reject the assertion. The reading 13 illustrates the default value zero, which lies outside the index set. On the actual certified table eight test inputs produced the sequence
+\[
+ (4150,\ 6934,\ 6863,\ 7887,\ 46,\ 46,\ 0,\ 0).
+\]
+In particular, both 2214705993255 and 2214705993256 identify row 46. The uniqueness needed for decoding concerns the index at a given reading. It allows several readings for one index.
+
+\head{Two tests that must fail}
+The original verifier raises the floor for index 4150 by one and checks the resulting failure of an inequality. The separate program \ttf{crosscheck.py} tests the incorrect row assignment above. In both environments the positive builds returned zero. Each false assertion returned one with the expected diagnostic.
+
+\head{Where to check the comparison}
+Under \ttf{r05_evidence}, the folders \ttf{local} and \ttf{remote} each contain \ttf{official.log} for the original verifier. The separate builds used fresh directories and treated warnings as errors. Their \ttf{direct.log} and eight files under \ttf{direct/} match byte for byte. The remote manifest covers 19 files, including the environment record and the exit status. The comparison script checks these records and the unchanged inputs. The records document the runs and carry no third-party attestation.
+
+\head{Local checks during R06 preparation}
+A fresh local run regenerated both zero tables and the 46 higher-precision checks. All 302 log lines and both integer audit files matched the archived R04 Codespaces results. We also compiled the typeset source blocks in Appendix~\ref{app:modules} locally. Their Lean diagnostics matched the R05 server records. The two comparisons reuse the original server runs.

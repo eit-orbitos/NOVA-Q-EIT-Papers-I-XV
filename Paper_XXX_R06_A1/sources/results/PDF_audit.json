@@ -1,0 +1,62 @@
+{
+  "revision": "R06-A1",
+  "file": "Paper_XXX_R06_A1_Final.pdf",
+  "sha256": "f8a3fd3d166ea0ba098b221bdd4d697ebef0b8470c9122d56e0e26de3ddb1f8c",
+  "pages": 62,
+  "status": "PREPRINT",
+  "figures": [
+    3,
+    12,
+    14,
+    21,
+    40,
+    43
+  ],
+  "bookmarks": 23,
+  "version_doi": "10.5281/zenodo.25701806",
+  "linked_preprint_footers": 62,
+  "visible_zenodo_references": {
+    "prior": "10.5281/zenodo.25694182",
+    "p28": "10.5281/zenodo.25694177",
+    "p29": "10.5281/zenodo.25694178",
+    "p23": "10.5281/zenodo.25694095",
+    "p24": "10.5281/zenodo.25694097",
+    "p25": "10.5281/zenodo.25694108",
+    "p27": "10.5281/zenodo.25694191",
+    "p26": "10.5281/zenodo.25694106",
+    "p31": "10.5281/zenodo.25700889"
+  },
+  "title_contacts_and_rights": "checked",
+  "review_watermarks": 0,
+  "signed_permutation_determinant": -1,
+  "t_at_word_gap_pt": 3.859,
+  "calculation_spelling": "checked",
+  "distinct_references": 102,
+  "bibliography_pages": [
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "citation_links": 109,
+  "internal_links": 164,
+  "unresolved_internal_targets": 0,
+  "bibliography_urls_in_pdf": 103,
+  "live_url_retest": false,
+  "complete_listings_pages": [
+    54,
+    55,
+    56,
+    57
+  ],
+  "nonwhitespace_characters_matched": 4301,
+  "source_sha256": {
+    "Witness.lean": "5f1a9265ffc845ef95d7313928e6c095ffd9514296ec856060a4352b7ae18610",
+    "Threshold.lean": "6f92e52b449e8b928bb292c0daa4fac063c092e5b943d653b9fae7237118f9fb"
+  },
+  "formal_comparison": [
+    52,
+    53
+  ]
+}

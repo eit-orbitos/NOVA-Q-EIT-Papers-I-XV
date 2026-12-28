@@ -1,0 +1,68 @@
+{
+  "input_sha256": "6678ab6593e38538cf2938a3e71ef29d521b903af7c008d9cab9cc013bf57d52",
+  "labels": 19998,
+  "staged_points": 59994,
+  "norm_values": 1,
+  "axis_values": 19998,
+  "largest_axis_class": 3,
+  "bidirectional_pairs": 59994,
+  "arb_signed_rotations": {
+    "512": 39996,
+    "1024": 39996
+  },
+  "min_squared_chord": [
+    268435456,
+    135718898258519545
+  ],
+  "D": 32768,
+  "device_swap": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "feedback_counts": {
+    "inv": 14793,
+    "rot": 45201
+  },
+  "feedback_merger": [
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ]
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "status": "PASS_SCOPED",
+  "computational_manifest_sha256": "44deffcad4da6094dee1f46dbc985dfc558a684f8a35f28b2d4350755ef0e7c7",
+  "local_log_sha256": "07ada6a46cb4939e37844b9c4cda9ab0e06ac26a70d46e913c9a6bce783e5ec0",
+  "cloud_log_sha256": "ffa139cf81925d9a4bb520653580c461524b482e6a34e057a87c29931d6b0314",
+  "local_matches_recorded_log": true,
+  "raw_logs_equal": false,
+  "log_line_count": 302,
+  "differing_lines": [
+    296
+  ],
+  "raw_differences": [
+    "--- Local",
+    "+++ Codespaces",
+    "@@ -296 +296 @@",
+    "-RUN python -B spectral.py inputs spectral --workers 4",
+    "+RUN python -B spectral.py inputs spectral --workers 2"
+  ],
+  "only_allowed_difference": "--workers 4 locally vs --workers 2 remotely in the invocation for 640-bit zeros",
+  "data_lines_differing": 0,
+  "workers_512": [
+    4,
+    4
+  ],
+  "workers_640": [
+    4,
+    2
+  ],
+  "outer_files": 62,
+  "inner_files": 59,
+  "successful_commands_per_host": 25,
+  "positive_lean_invocations_per_host": 11,
+  "expected_lean_failures_per_host": 1,
+  "readout_digest": "31d6753e3dd776949a39b75e3450c47bcdd011fa207852e8619f2ce92e331387",
+  "matching_independent_checks": {
+    "squeeze.json": "121bcbd21e6aa769295acd10e3b494d4878f528c9ebdb9d9010a9aa857a0c08a",
+    "stats.json": "04faa3b03275ada6bdd7b7bb6740bb4b2113282edc53308605932eab071ef030"
+  },
+  "sensitivity_first_bits": [
+    [
+      "registered",
+      "1/16",
+      "1/2",
+      41
+    ],
+    [
+      "registered",
+      "1/8",
+      "1/2",
+      39
+    ],
+    [
+      "registered",
+      "1/4",
+      "1/2",
+      39
+    ],
+    [
+      "registered",
+      "1/2",
+      "1/2",
+      39
+    ],
+    [
+      "registered",
+      "1",
+      "0",
+      41
+    ],
+    [
+      "registered",
+      "1",
+      "1/4",
+      43
+    ],
+    [
+      "registered",
+      "1",
+      "1/2",
+      42
+    ],
+    [
+      "registered",
+      "1",
+      "3/4",
+      41
+    ],
+    [
+      "registered",
+      "2",
+      "1/2",
+      47
+    ],
+    [
+      "registered",
+      "4",
+      "1/2",
+      59
+    ],
+    [
+      "uniform",
+      "1",
+      "1/2",
+      27
+    ]
+  ],
+  "scope": "The receipts support a separate Codespaces execution with the same pinned FLINT implementation. They are not signed hardware attestations.",
+  "local_two_workers_sha256": "ffa139cf81925d9a4bb520653580c461524b482e6a34e057a87c29931d6b0314",
+  "two_workers_raw_log_identical": true,
+  "sample_mpmath_crossing_count": 46,
+  "local_extra_expected_rejections": 4
+}
