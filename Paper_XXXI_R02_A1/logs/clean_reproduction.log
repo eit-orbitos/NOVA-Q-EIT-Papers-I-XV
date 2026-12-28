@@ -1,0 +1,6 @@
+R02-A1 clean run from sources only, Python assertions enabled: PASS
+Lean 4.20.0 (77cfc4d1a4f6): 25 exact axiom reports, no sorryAx.
+Both negative Lean files separately returned 1 with the intended error.
+R02 comparison: nine outputs byte-identical (six logs, three JSON files).
+All 14 parent tests matched after excluding elapsed time.
+46 records at four Arb precisions, 251 leading minors bounded.

@@ -1,0 +1,19 @@
+test_01_replay (test_hspace_v04.Tests.test_01_replay) ... ok
+test_02_relation_semantics (test_hspace_v04.Tests.test_02_relation_semantics) ... ok
+test_03_every_address (test_hspace_v04.Tests.test_03_every_address) ... ok
+test_04_empty (test_hspace_v04.Tests.test_04_empty) ... ok
+test_05_histories (test_hspace_v04.Tests.test_05_histories) ... ok
+test_06_drop_rehashed (test_hspace_v04.Tests.test_06_drop_rehashed) ... ok
+test_07_move_rehashed (test_hspace_v04.Tests.test_07_move_rehashed) ... ok
+test_08_reorder (test_hspace_v04.Tests.test_08_reorder) ... ok
+test_09_duplicate (test_hspace_v04.Tests.test_09_duplicate) ... ok
+test_10_tamper (test_hspace_v04.Tests.test_10_tamper) ... ok
+test_11_wrong_root (test_hspace_v04.Tests.test_11_wrong_root) ... ok
+test_12_forgery (test_hspace_v04.Tests.test_12_forgery) ... ok
+test_13_absent (test_hspace_v04.Tests.test_13_absent) ... ok
+test_14_roundtrip (test_hspace_v04.Tests.test_14_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.372s
+
+OK

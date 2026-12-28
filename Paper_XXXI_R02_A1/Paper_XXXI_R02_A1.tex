@@ -1,0 +1,705 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=.93in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,array,tabularx,longtable,fancyhdr,xcolor,graphicx,xurl,hyperref,fvextra}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{ink}{RGB}{23,58,85}
+\definecolor{teal}{RGB}{20,105,116}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,pdfauthor={Toni Mladenovski and Mihail Mladenski},pdftitle={Holographic Evidence Memory for the Millennium Problems -- Paper XXXI R02-A1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}NOVA Q / EIT Research Series}
+\fancyhead[R]{\small\color{ink}Paper XXXI / R02-A1}
+\fancyfoot[L]{\small\color{ink}Preprint $\cdot$ \href{https://doi.org/10.5281/zenodo.25700889}{10.5281/zenodo.25700889}}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.05em}
+\setlength{\emergencystretch}{2em}\setlength{\textfloatsep}{13pt}
+\setlength{\footskip}{27pt}\raggedbottom
+\widowpenalty=7500 \clubpenalty=7500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ShaG}{\mathop{\mathrm{Sha}}}
+\newcommand{\status}[1]{\textsf{#1}}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{figures/#1.pdf}\caption{#2}\label{fig:#3}\end{figure}}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textbf{NOVA Q $\cdot$ EIT NETWORKS LLC / BRIDGE SERIES}}\\[10pt]
+{\LARGE\color{ink}\bfseries Holographic Evidence Memory\\[2pt]for the Millennium Problems\par}
+\vspace{6pt}
+{\large A typed five-coordinate archive, statement fidelity,\\ and finite cross-domain checks\par}
+\vspace{12pt}
+\begin{tabular*}{.96\linewidth}{@{}>{\centering\arraybackslash}p{.465\linewidth}>{\centering\arraybackslash}p{.465\linewidth}@{}}
+{\large\bfseries Toni Mladenovski} & {\large\bfseries Mihail Mladenski}\\[2pt]
+\href{mailto:info@eitnetworks.org}{\texttt{info@eitnetworks.org}} &
+\href{mailto:mmladenski077@gmail.com}{\texttt{mmladenski077@gmail.com}}\\[2pt]
+\multicolumn{2}{c}{\small Corresponding author $\cdot$ Toni Mladenovski $\cdot$ \href{https://orcid.org/0009-0009-8343-662X}{ORCID 0009-0009-8343-662X}}
+\end{tabular*}\par
+\vspace{3pt}
+{\small Independent research $\cdot$ New Jersey, USA $\cdot$ Project origin 18 April 2026\par}
+\vspace{5pt}
+{\small\color{ink}\bfseries PAPER XXXI $\cdot$ R02-A1 $\cdot$ 27 DECEMBER 2026 $\cdot$ PREPRINT}
+\end{center}
+\begin{abstract}
+How can an archive preserve both a mathematical record and the question it was meant to answer? We index each encoded byte by three spatial coordinates, an attempted event and a relation. A two-sided inverse recovers the bytes. A counterexample shows why a simpler summary can lose a query. A separate gate checks proof, enclosure and replay receipts for one fixed synthetic profile.
+
+Lean 4.20.0 checks 25 declarations without \texttt{sorryAx} and rejects two deliberately false propositions. NumPy tests all $2^{24}$ byte triples in each direction. We enumerate 66,066 finite relation tables. For 46 archived arithmetic records, two rational interval algorithms give positive lower bounds for 251 leading principal minors. Arb checks determinants and normalized quotients at 128, 256, 512 and 1024 bits. The gate, reader, address and arithmetic tests reject 167 named negative cases, including six that passed the earlier gate when the caller supplied a replacement root.
+
+These results depend on the supplied intervals, the stated models and the trusted inputs. They establish finite properties of evidence handling. We claim no solution to a Millennium Prize Problem.
+\end{abstract}
+\vspace{5pt}
+\noindent\textbf{An example.} Two consecutive requests carry the same moon glyph. One has an invalid time step. A log of committed states omits the failed request, while the attempt history preserves it. Figure~\ref{fig:space} and the companion poster show the distinction.\par
+\vspace{4pt}
+\noindent\textbf{Keywords.} Reversible encoding, proof certificates, formal verification, interval arithmetic, elliptic curves, provenance.\par
+\noindent\textbf{MSC 2020.} 03B35, 03D15, 11G05, 11M06, 65G20, 68Q60.\par
+\noindent\textbf{DOI.} \href{https://doi.org/10.5281/zenodo.25700889}{\texttt{10.5281/zenodo.25700889}} \quad
+\href{https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXXI_R02_A1}{Source code and verification records on GitHub}.\par
+\noindent\textbf{Rights.} \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0} for the manuscript and original figures. The authors' original software uses the \href{https://polyformproject.org/licenses/noncommercial/1.0.0/}{PolyForm Noncommercial License 1.0.0}. Existing third-party terms remain in force.
+\clearpage
+{\small\tableofcontents}
+\clearpage
+\section{The problem that an evidence archive can address}
+An investigator may possess a correct mathematical result but a deficient record of how it was obtained. A different investigator may possess a perfect copy of a file that contains a false claim. Neither problem can be cured by confusing a checksum with a theorem. Our purpose is to specify a modest intermediate layer between mathematical reasoning and the computational record: it makes it possible to ask which statement, which data, which proof, which interval and which replay refer to the same object. The layer must also explain when it declines to answer.
+
+The question is important in a research program spanning number theory, topology, numerical analysis, theoretical computer science and formal mathematics. The same symbol can identify a different object in two programs. A finite array of approximations can describe an infinite object only by reference to a rigorous theorem bounding its errors. A rank given by a database may refer to a lower bound, a conditional value, or a proved rank. A proof checker may accept a declaration whose unresolved axiom is explicitly present in its environment. Each distinction is mathematically significant even if the displayed output looks identical.
+
+The Millennium problems provide a demanding collection of source domains, not interchangeable axioms \cite{cmi}. The update issued by the Clay Mathematics Institute on 23 December 2026 discusses formal verification and the remaining process of establishing mathematical understanding \cite{cmiupdate}. We do not adjudicate the proposed solutions mentioned there. The original problem descriptions remain our scope reference; the seven roles below are engineering labels, and Poincaré is a solved control, not a new unsolved problem. We neither assert a reduction between the seven questions nor derive their solutions from a common diagram.
+
+\subsection{The two current reference manuscripts}
+We use the latest locally pinned Paper I R05 (49 pages) and Paper II R05-A1 (45 pages), both dated 27 December 2026, as principal methodological references \cite{latestI,latestII}. All six local checksums for the PDFs, TeX sources and supplements match their detached manifests. Their bibliographic identifiers are transcribed as printed, not assigned by this work. The older Papers I and II remain part of the historical 30-paper lineage \cite{p01,p02}; Appendix~\ref{app:lineage} identifies the earlier selected revisions rather than rewriting that lineage.
+
+Paper I separates statement fidelity, proof role and mathematical validity. Its archived comparison reports five matching target types and defining bodies and a distinction involving direct uses of \texttt{sorryAx}. An exit code, a theorem name and a digest are not enough. The new experiment here does not replay the large RH proof environment. The finite table recount is taken from the pinned supplement and independently checked as arithmetic. Our additional relation-table enumeration and Lean countermodel provide a separate finite result.
+
+Paper II distinguishes subgroup determinants from a regulator of the full Mordell--Weil group. It reports 23,705 selected equations and 46 detailed records (44 higher-rank additions and two controls). Its comparison of two ordered generator lists is a concrete example of why an identifier, an index and a basis cannot be replaced by a single real number. We independently check derived quantities using supplied interval matrices, not the original computation of all heights or L-values.
+
+\subsection{Contributions and terminology}
+\begin{enumerate}
+\item A mathematical specification of the transport part of V0.4 using modular byte triples, and a checked proof of both inverse laws.
+\item Recoverability of a query versus recoverability of the entire history, joined to Paper XXVIII and Paper XXIX \cite{p28,p29}.
+\item A typed 21-position receipt contract derived from the seven-role proposal in Paper XXX R03 \cite{p30}, with a fault panel and a conditional composition lemma.
+\item New checks using the latest Paper I and II supplements, exact rational intervals, Arb at four precisions and exact symbolic chain calculations.
+\item A precise accounting of unverified claims: external statements, authenticated anchors, full elliptic-curve generation and analytic order, continuum field limits and arbitrary-instance complexity.
+\end{enumerate}
+The word \emph{holographic} refers to a sparse five-coordinate data address and its graphical projection. Nothing here identifies it with optical holography or physical five-dimensional spacetime. An implementation in RAM still uses information-bearing bits. Our use of reversible computation is consistent with the distinction between logical and physical reversibility emphasized by Bennett \cite{bennett}; the storage lower-bound language has its classical information-theoretic antecedent in Shannon \cite{shannon}.
+
+\section{Objects, representations and query fidelity}
+Fix a source mathematical task $M$ and intended proposition $\varphi$. Define a claim record
+\[
+ c=(r,u,s,\sigma,i,o),
+\]
+where $r$ denotes a role, $u$ a run identity, $s$ a source reference, $\sigma$ a statement reference, and $i,o$ input and output identities. The mathematical statement is distinct from each of these identifiers. A data digest is a map from bytes to a finite string, not a proof of $\varphi$. The record is meaningful relative to an external mapping from references to reviewed objects.
+
+We distinguish five objects: the intended statement, its formal representation and dependencies, many possible numerical or symbolic certificates for particular inputs, the serialized record and its replay rule, and the human review of the exact version. For example, positive definiteness of a Gram matrix does not prove that its points generate the full free group. A program that maps both propositions to a single passing token has lost this distinction. Proof-carrying code and formal kernels motivate treating proof evidence as a distinct object \cite{krPCC,krLean15,krLean4,krMathlib,krValidate}. Type theory, scoped representations and their formal treatment are background to statement auditing \cite{krCC,krInd,krBruijn,krLocal,krEngineering}. The abstract results do not require a particular kernel; the executable control uses Lean.
+
+\subsection{The criterion for loss of information}
+\begin{definition}[Query fidelity]
+Let $X$ be a set of records, $Y$ a representation space, $p:X\to Y$ a projection and $q:X\to Z$ a query. The query is recoverable on represented records if there exists $g:p(X)\to Z$ with $q=g\circ p$ (where $p$ is corestricted to its image). A total decoder on $Y$ needs an extension. This is recoverability relative to $q$, not absolute recoverability of $X$.
+\end{definition}
+\begin{theorem}[Fiber criterion]\label{thm:fiber}
+If $g\circ p=q$ on $X$, then $q$ is constant on every fiber of $p$. Conversely, if $q$ is constant on each nonempty fiber, there is a unique function on $p(X)$ that recovers $q$. Extension to all of $Y$ is possible if $p(X)=Y$ or $Z$ contains an available default value; otherwise use the image-domain partial decoder. In particular the empty-codomain edge case is not silently assumed away.
+\end{theorem}
+\begin{proof}
+If $p(x)=p(y)$, application of $g$ gives $q(x)=q(y)$. Conversely, define $g(p(x))=q(x)$. Constancy on fibers makes the value independent of the representative. Every element of $p(X)$ has such a representative, and equality of any two recovering functions follows by evaluation. No computational complexity bound is implied by this set-theoretic existence argument.
+\end{proof}
+\begin{corollary}[Separating witness]
+If two records have identical projection but different query values, no deterministic decoding of that projection answers the query on both records.
+\end{corollary}
+The Boolean negative direction is the new kernel-checked theorem \texttt{observable\_obstruction}. This pairwise property is related to the distinction between relational properties and properties of a single run \cite{hyper}. The proof does not assume it is easy to find a separating pair. A counterexample established by exhaustive search on a finite domain can identify a particular defect without deciding whether every related projection is faithful.
+
+A full recovery claim is the limiting case $q=\mathrm{id}_X$, forcing $p$ to be injective on its domain. An image of a glyph shared by two byte streams cannot be a lossless encoding of both. When a geometric observable discards order, a decoder may recover multiplicities and still fail to recover a history. Paper XXVIII gives an application in which a field constructed from unordered pairs loses the final unpaired symbol. The finite controls here test the same logical obstruction without claiming to rederive the original complex field.
+
+\subsection{Finite cardinality and side information}
+Suppose a finite fiber contains $k$ distinct records requiring exact recovery. Any fixed-length auxiliary binary label of $b$ bits distinguishes at most $2^b$ records, so $b\ge \lceil\log_2 k\rceil$. Conversely, a fixed enumeration of that fiber supplies $k$ labels and meets the integer bound. This is counting, not a storage compression scheme for all possible fibers. The label has no meaning unless the relevant codebook is fixed; retaining the codebook can dominate the cost of a small label.
+
+The same statement applies to a query family by replacing $k$ with the number of distinct query-value vectors in the fiber. In a certificate store, the query may be what the exact attempted input and acceptance rule were, rather than what the accepted output was. A label sufficient for the second can be insufficient for the first. We will use this distinction to analyze both ordered point lists and finite Boolean witnesses.
+
+\section{V0.4 transport and five-coordinate memory}
+\subsection{Two-sided modular inversion}
+Let $R=\Z/256\Z$. For $v=(x,y,z)\in R^3$ define
+\begin{equation}
+ a=x+y^2,\qquad b=y+z^2,\qquad c=z+a^2,
+ \qquad F(x,y,z)=(a,b,c).
+ \label{eq:forward}
+\end{equation}
+All operations are modulo 256. The order of the three coordinate shears matters. The inverse map, in reverse evaluation order, is
+\begin{equation}
+ z=c-a^2,\qquad y=b-z^2,\qquad x=a-y^2,
+ \qquad G(a,b,c)=(x,y,z).
+ \label{eq:inverse}
+\end{equation}
+\begin{theorem}[Two-sided inversion]\label{thm:inverse}
+For every triple in $R^3$, $G(F(x,y,z))=(x,y,z)$ and $F(G(a,b,c))=(a,b,c)$.
+\end{theorem}
+\begin{proof}
+Substitute the output of \eqref{eq:forward} into \eqref{eq:inverse}. The first inverse subtraction cancels $a^2$ exactly, giving $z$. The second cancels $z^2$, and the third cancels $y^2$. In the other direction the first forward sum cancels $-y^2$ and returns $a$, the second returns $b$, and the third returns $c$. All cancellations hold in the specified ring (and for analogous shears on an abelian additive group with fixed component functions); neither division nor an order on $R$ is required.
+\end{proof}
+Lean represents a byte using \texttt{BitVec 8}. The proof uses \texttt{BitVec.add\_sub\_cancel} and \texttt{BitVec.sub\_add\_cancel}. The resulting declarations \texttt{inverse\_forward} and \texttt{forward\_inverse} are checked with the kernel. The third theorem \texttt{forward\_injective} applies the inverse to both sides of an alleged collision. No floating point tolerance or cryptographic assumption is needed for these results.
+
+\subsection{Serialization and padding}
+Let $w$ be a nonempty byte sequence of length $n\le65,536$. The parent V0.4 transport pads to
+\[
+ p(n)=192\left\lceil\frac{n}{192}\right\rceil,
+\]
+because a plane has 64 byte addresses and the padding must also be divisible by three. The integer $n$ is retained. The encoder applies $F$ to consecutive triples. The decoder inverts each triple with $G$, checks that recovered bytes after $n$ are zero, and returns precisely the first $n$ bytes.
+\begin{proposition}[Packet round trip]
+Assume the header supplies the true length, ordering and padding convention. Application of Theorem~\ref{thm:inverse} independently to each triple recovers the original $w$. Padding occupies between zero and 191 bytes. The payload transform uses $O(n)$ modular byte operations and $O(n)$ output storage.
+\end{proposition}
+\begin{proof}
+The triples partition the padded string. Their concatenation after inversion is the exact padded string. Retaining the first $n$ entries gives $w$. Ceiling arithmetic bounds padding by 191. Each of $p(n)/3$ triples takes a fixed number of ring operations.
+\end{proof}
+The complexity statement excludes canonicalization, storage indexing, authentication and the cost of producing a mathematical certificate. It is not an asymptotic speedup over ordinary serialization. The transform is not encryption. Its inverse is public and no key is required. No entropy reduction is claimed.
+
+\subsection{Five coordinates and sparse relations}
+Define a voxel address $(x,y,z,t,r)$ with $0\le x,y<8$, $z\ge0$, $t\ge1$ an attempted-event index, and $r\in\{0,1,2\}$. Inside a frame the plane-major index is $j=x+8y+64z$. Relation zero is an attempt; one is a committed record; two is a derived simulation record. A rejected attempt does not produce a committed state or derived prediction. These labels model separate views of an event without treating predicted data as observed truth.
+\begin{lemma}[Address uniqueness]
+For fixed $t,r$, the map $(x,y,z)\mapsto x+8y+64z$ is injective. Its inverse for a finite frame is $z=\lfloor j/64\rfloor$, $y=\lfloor(j\bmod64)/8\rfloor$, $x=j\bmod8$.
+\end{lemma}
+\begin{proof}
+Apply Euclidean division first by 64 then by 8. The quotient and remainders are unique. Fixed $t,r$ isolate the frame; a missing frame is not an all-zero frame.
+\end{proof}
+The synthetic demo has ten frames with 4,224 stored byte voxels, including padding. The second attempt supplies a string in the time-step field. The validator keeps the attempt and creates no committed or simulated frame. The third attempt uses the same moon glyph with a valid time step and creates all three frames. Figure~\ref{fig:space} displays frame occupancy rather than literal decoded glyph outlines. The glyph codebook uses characters U+65E5 (sun/day), U+6708 (moon/month), and U+660E (bright/clear); a glyph links to a semantic identifier and is not a proof of its own meaning. The CA-LANG design remains experimental \cite{v04}. A static poster is not a source of executable bytes. The R02 theorems \texttt{address\_injective}, \texttt{address\_roundtrip}, and \texttt{address\_bound} kernel-check this address arithmetic under the explicit coordinate bounds.
+\fig{hspace}{Measured V0.4 synthetic frame occupancy. Open positions at the rejected attempt are absent; they do not denote zero-valued committed records.}{space}
+\subsection{Digest boundary}
+SHA-256 provides a reproducible byte digest \cite{sha}. A digest embedded in the same untrusted bundle cannot authenticate its own origin. Even a verified signature establishes a relationship to a signing key, not the truth of a mathematical statement. Independent trust in a version pin is therefore a necessary operational assumption. A separate process establishes source identity and authorization.
+
+The Python canonicalization uses sorted keys, compact separators, UTF-8 and rejects nonfinite floats. We do not claim it satisfies RFC 8785 \cite{jcs}; in particular, number formatting and cross-language object handling require explicit contracts. JSON parsing of a duplicate key before hashing may conceal a malformed transport, so file-byte verification must take place before interpretation when exact files matter. Strict parser conformance and object serialization are separate topics.
+
+\section{Nonlinear process, ordered memory and replay}
+A deterministic transition $T:S\times U\to S$ takes a state and an input to a new state. Acceptance can be a separate predicate $A(s,u)$. A record $h$ preserves an ordered sequence of attempts and committed outcomes. The state after a specified event is the computational meaning of present time. A nonlinear map can be noninjective while the sequential archive remains recoverable.
+
+The parent software's synthetic memory and oscillation update uses sine and hyperbolic tangent; the derived value is a deterministic simulation. Its IEEE floating point implementation is not an interval proof of the continuous real recurrence. We do not infer that state equality reconstructs the input sequence. Paper XXIX R01 gives theoretical and empirical motivation for distinguishing committed and attempted histories \cite{p29}.
+
+\begin{theorem}[Conditional committed replay]\label{thm:replay}
+Suppose the initial state, transition rule and ordered committed inputs are fixed, and each accepted transition is deterministic and independent of unrecorded rejected-event state effects. For replay of acceptance itself, fix the policy and preserve every attempted event and all state effects it uses. If the recorded states begin at the fixed initial state and satisfy the transition relation at each committed step, replay obtains the same committed sequence of states.
+\end{theorem}
+\begin{proof}
+Induct on the number of committed inputs. At zero steps both states are fixed. If the two states agree at step $j$, applying the same deterministic transition to the same recorded input produces equal states at step $j+1$. If a rejected input changes subsequent committed dynamics, the stated committed-only theorem does not apply. An expanded state and complete ordered history are required.
+\end{proof}
+A replay implementation that merely loads a saved terminal state does not test the induction hypotheses. V0.4 reconstructs the archive from the ordered attempts and compares the reconstructed serialization, a finite check for the specific deterministic version.
+
+\subsection{Committed-only obstruction}
+Consider attempts $(\mathrm{reject},1),(\mathrm{accept},2)$ and a second history $(\mathrm{accept},2)$. Both have committed projection $[2]$. Attempted histories differ. Lean defines the filter using \texttt{List.filterMap}, proves that a rejected head preserves the committed list, gives the collision and proves the histories distinct. By Theorem~\ref{thm:fiber}, a query counting all attempts cannot be recovered from the committed-only projection.
+
+This is a semantic counterexample, not a statistical regularity. It explains why a successful result is insufficient to audit how many alternatives were rejected. However, storing every rejected input is a privacy and resource decision; necessary information for a stated query may be a smaller witness or an appropriately authorized digest. One must specify which queries the record supports.
+
+\subsection{Exact replay versus semantic invariance}
+There are three notions of equality. Byte equality is tested by comparison or a digest with an appropriate trust model. Structural equality compares typed objects after a specified parser. Semantic equality compares the denoted mathematical statements or objects and may require proof or an equivalence witness. A graph can retain a path endpoint while losing path order; two equivalent statements can serialize differently. Semantic equivalence cannot be read off byte equality alone.
+
+A copied proof term associated with a different statement must not inherit a previous review. A valid theorem may be false when its hypothesis is broadened. An interval may be correct for a different model. The source, run, statement and input identities are separate fields in the receipt contract for these reasons.
+
+\section{V0.5 receipt gate and the seven roles}
+We extend Paper XXX R03, Section 11.2 \cite{p30}, with a standalone gate. Define
+\[
+ \mathcal R=(\mathrm{BSD},\mathrm{RH},\mathrm{YM},\mathrm{NS},
+ \mathrm{Topology},\mathrm{Hodge},\mathrm{Witness}),\qquad
+ \mathcal K=(\mathrm{Proof},\mathrm{Enclosure},\mathrm{Replay}).
+\]
+There are 21 positions. A proposed receipt for claim $c_r$ and kind $k$ has fields
+$e_{r,k}=(c_r,k,a_{r,k},v_{r,k})$, where $a$ identifies the artifact and $v$ its result. A valid receipt names the same claim and kind, a nonzero artifact and a passing result. Unknown is never itself passing.
+
+\begin{definition}[Technical gate]
+The syntactic gate accepts only if every role occurs exactly once in fixed order, each of its three receipts is present, bound and positive, each artifact matches its reference, and the recorded output of each role equals the input of the next. A supplied digest binds the full bundle only relative to an independently trusted expected value. This describes the R01 structural protocol; R02 additionally requires a bounded canonical byte parser and a separately pinned synthetic profile. A scientific gate must additionally verify real proof and numeric artifacts against their exact statements.
+\end{definition}
+Only \texttt{SYNTHETIC\_ONLY} mode is accepted. Marking the fixture as scientific is rejected. No cryptographic authentication, scientific oracle or release authorization is claimed. Neither R01 nor R02 confers scientific validity on a supplied PASS token. R02 specifically denies replacement anchors and rebinding of the one approved synthetic fixture; a general scientific checker is not implemented.
+
+\subsection{Formal statements about receipt identity}
+The Lean model uses enumerations of roles, kinds and statuses, a claim structure and a receipt structure. Validity is a proposition. Five receipt theorems establish that an absent proof obstructs the local three-receipt predicate, that three valid receipts name the same claim, and that unknown, wrong-claim and zero-artifact receipts are invalid. Appendix~\ref{app:logs} gives the axiom reports and Appendix~\ref{app:code} lists the declarations. These are contract lemmas, not a proof of the Python parser or SHA implementation. Lean references are abstract natural numbers; Python uses exact digest strings and restricts accepted mode. A formal correspondence theorem remains future work.
+\begin{theorem}[Invariant propagation]\label{thm:compose}
+Let $S$ be a state set, $T:S\to S$ deterministic and $P:S\to\mathrm{Prop}$. If $\forall s\,[P(s)\Rightarrow P(T(s))]$, then $P(s)$ implies $P(T^n(s))$ for every $n\in\N$.
+\end{theorem}
+\begin{proof}
+For $n=0$ the claim is the hypothesis. For $n+1$ apply local soundness to $s$, obtaining $P(T(s))$, then use induction with initial state $T(s)$. The recursive Lean definition has this order.
+\end{proof}
+For cyclic roles, augment the state with the role and record. The visible return of an identifier is not a proof of invariance. A transfer may preserve the address while using an incorrect implication. Conversely independent mathematical implications can be true while a provenance edge records a wrong input. The soundness of the premise and equality of the bound references are separate obligations.
+\begin{example}[Why a cycle is insufficient]
+Let the observable be a label $i\in\Z/7\Z$. A synthetic cycle sends $i$ to $i+1$ at each step and returns the original label after seven transitions. The fixture binds these identities. It says nothing about zeta functions, elliptic curves or PDEs. A real transfer requires a theorem linking the actual source-domain object to the next domain.
+\end{example}
+
+\subsection{132 negative controls on synthetic bundles}
+For each of 21 positions, we delete the receipt, change its status to unknown or fail, substitute a wrong claim, substitute a wrong artifact, or substitute a wrong kind. Every altered bundle is hashed afresh, so rejection is not merely failure to update the digest. The checker rejects all $21\cdot6=126$. Six additional controls test duplication, order, a broken closing edge, modified artifact bytes, the wrong root and changing synthetic mode to scientific. All six are rejected.
+\fig{gate}{The 126 position-level controls are denied by the synthetic receipt gate. Six structural controls are denied separately; this is not scientific proof status.}{gate}
+Mutation testing examines chosen fault models \cite{jia,quick,metamorphic,barr}. It is not completeness of a security or correctness argument. Model finding and symbolic model checking clarify how a finite countermodel refutes a universal assertion without proving its converse \cite{kodkod,biere}. Implementations written within the same investigation may share assumptions and errors \cite{knight}; separate algorithms do not automatically imply independent external qualification.
+
+
+\subsection{R02 adversarial audit: rebindings and raw-reader boundary}
+\label{sec:r02}
+The prior gate accepted a self-consistent synthetic fixture even if its source, statement, run and linked edges had been replaced and every dependent receipt and artifact had been regenerated, provided that the caller also supplied the replacement root. This is not a SHA-256 collision and not a bypass against a separately authenticated original root. It exposes a missing profile boundary in scenarios where the expected root is supplied by a candidate or otherwise untrusted. We reproduced six such cases (source, statement, run label, edge labels, null run, integer run). R02 intentionally narrows admission to the one originally approved synthetic fixture, not general scientific receipt processing. The fixed profile is stored separately inside the reviewed reader; changing it changes the reviewed policy. The new code accepts only exact canonical UTF-8 object bytes, rejects duplicate keys, nonfinite values, integer-width and depth violations, and enforces 64 KiB gate and 8 MiB space input bounds. These limits are additional candidate restrictions, not properties of the parent format.
+ 
+The V0.4 raw \texttt{voxel\_at} accessor can read an altered packet before verification. R02 provides an immutable verified snapshot, created only after the expected outer and archive roots and full semantic replay check pass. All 4,224 demonstrated stored-byte positions were read and compared with the original frame data. A changed original input after snapshot creation did not affect those verified bytes. This is an API boundary, not a claim of protection from arbitrary Python introspection, hostile processes or replacement of the verifier and its trusted profile. The space and archive roots still need an external authenticated pin; substitution of both trusted inputs remains outside the assurance.
+ 
+\begin{table}[htbp]\centering\small
+\caption{R02 attack panel (all named cases locally executed).}
+\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}r X@{}}\toprule
+Fault family & Cases & Observed result\\\midrule
+Consistent rebinding (changed claim fields) &6& R01 accepts with replacement root; R02 rejects with both roots\\
+Raw input, malformed JSON, root &11& R02 rejects\\
+Space/frame corruption and rebinding &8& R02 rejects\\
+Invalid voxel address &5& R02 rejects\\
+Corrupted archived arithmetic input &5& R02 rejects independently of hashes\\\bottomrule
+\end{tabularx}
+\end{table}
+The first four rows account for 30 cases, including the six rebindings. Together with the 132 baseline cases and five altered arithmetic inputs, they give $132+30+5=167$ rejected controls. The two false Lean propositions and 14 parent regression tests are counted separately. Lean verifies the abstract profile rejection and slot predicates; no refinement theorem from Python's JSON parser to Lean or cryptographic implementation equivalence has been established. The R02 candidate was tested on the same local execution environment, with new algorithms and negative controls. This is an adversarial self-audit, not independent third-party certification.
+ 
+\section{Statement fidelity: Paper I R05}
+\subsection{Vocabulary is not a theorem}
+Let $A,B$ be nonempty finite sets of size $n$ and $R\subseteq A\times B$ a relation. Consider
+\[
+ \Phi(R):\forall a\in A\ \exists b\in B\ R(a,b),\qquad
+ \Psi(R):\exists b\in B\ \forall a\in A\ R(a,b).
+\]
+Both have identical predicate vocabulary and domains. Their quantifiers have different scope: the first allows a different witness for each input, the second requires one witness for all.
+\begin{proposition}[Direction and obstruction]\label{thm:quantifier}
+$\Psi\Rightarrow\Phi$. Its converse is false when $n\ge2$.
+\end{proposition}
+\begin{proof}
+A witness for $\Psi$ works for every $a$. For the converse take $A=B$, $n\ge2$ and $R(a,b)$ defined by $a=b$. Each $a$ has its own witness. No single $b$ equals all distinct $a$.
+\end{proof}
+Lean checks \texttt{uniform\_implies\_pointwise} for arbitrary types and \texttt{swap\_countermodel} for Boolean equality. This formally distinguishes propositions with the same signature.
+\subsection{Closed counts and exhaustive comparison}
+There are $2^{n^2}$ Boolean relation matrices. $\Phi$ says that no row is zero, so $N_\Phi=(2^n-1)^n$. For $\Psi$, a column of ones exists. By inclusion-exclusion,
+\[
+ N_\Psi(n)=\sum_{k=1}^n(-1)^{k+1}\binom nk 2^{n(n-k)}.
+\]
+Because $\Psi$ implies $\Phi$, the number of countermodels to the converse is $N_\Phi-N_\Psi$.
+\begin{table}[htbp]\centering
+\caption{Fresh exhaustive Boolean relation enumeration.}
+\begin{tabular}{rrrrr}\toprule
+$n$ & Total tables & $\Phi$ & $\Psi$ & $\Phi\wedge\neg\Psi$\\\midrule
+1&2&1&1&0\\
+2&16&9&7&2\\
+3&512&343&169&174\\
+4&65,536&50,625&14,911&35,714\\\bottomrule
+\end{tabular}
+\end{table}
+The Python enumeration visits every table as an integer bit mask and tests each row and the bitwise intersection. Counts agree with both formulas. The four sizes contain 66,066 matrices. The largest size is four; this bounds the experiment, not Proposition~\ref{thm:quantifier}.
+\fig{quantifier}{Uniform-witness and pointwise-only relations. The denominator is all $2^{n^2}$ tables, not only satisfying tables.}{quantifier}
+\subsection{Earlier locked panels and the kernel boundary}
+The Paper I supplement contains summarized records of panels H01 and H02. Recounting independently obtains 64 pairs, 398 singleton interpretations, 16,352 binary interpretations, 32 inequivalent pairs, seven inequivalent pairs with a one-element separator, and 23 decided cases in H02's 24-pair panel. This checks aggregate arithmetic, not the complete parser, source Lean 4.35.0 environment or proof of RH. No undecided case is reclassified. New explanations in a locked evaluation must be recorded as new results, not overwrite an earlier abstention. Reproducibility and selective decision research motivate the distinction \cite{munafo,chow}.
+
+A Lean kernel provides guarantees relative to assumptions and the trusted kernel, not that an exported theorem matches the intended natural-language question. Verified kernels, compilers and major formal mathematical projects motivate stating precisely what is proved \cite{krHOL,krLeroy,krOdd,krKepler}. A proof memory should preserve exact theorem types, dependency and assumption closure, checker and toolchain versions, and distinguish imported from newly checked claims. We record the printed axiom dependencies of all 25 declarations, 15 in \texttt{ProofMemory.lean} and 10 in \texttt{AuditR02.lean}. The inventory covers these two modules.
+\section{Arithmetic certificates: Paper II R05-A1}
+\subsection{A precise scope for the regulator calculation}
+Let $E/\Q$ be given by an integral Weierstrass equation
+\[
+ y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6.
+\]
+We retain the ordered coefficient vector. The conventional invariants are
+\begin{align*}
+ b_2&=a_1^2+4a_2,& b_4&=a_1a_3+2a_4,&b_6&=a_3^2+4a_6,\\
+ c_4&=b_2^2-24b_4,&c_6&=-b_2^3+36b_2b_4-216b_6,&
+ \Delta&=(c_4^3-c_6^2)/1728.
+\end{align*}
+Reject $\Delta=0$ and define $j=c_4^3/\Delta$. The arithmetic conventions follow standard elliptic-curve references \cite{silverman,seCrem,ogg,tate}. Model transformations, local reduction data, rank and periods are mathematically different certificate classes. We do not newly verify minimal models, conductors or global generators in this experiment. Public curve data and their reliability documentation are relevant evidence sources but are not themselves our independent proof \cite{seEc,seReli}.
+
+For an ordered tuple $S=(P_1,\ldots,P_r)$ of rational points, write $G_S$ for its canonical height-pairing matrix, with a fixed convention. The determinant is the subgroup determinant. If the points form a basis for the free subgroup, its determinant is positive. If that subgroup is not the whole Mordell--Weil free part, calling the determinant the full regulator is unjustified. Work on height calculations, error bounds and saturation gives separate methods for addressing these issues \cite{comp,silverman90,height,stoll,saturation,siksek,sieve}.
+
+\begin{theorem}[Index-square transformation]\label{thm:index}
+Let $S$ be an ordered basis for a rank-$r$ lattice equipped with a positive definite symmetric bilinear form. Let an integer matrix $A$ have nonzero determinant and let $P$ denote the tuple given by the columns of $A$ in the basis $S$. Then
+\[
+ G_P=A^{\mathsf T}G_S A,\qquad
+ \det G_P=(\det A)^2\det G_S.
+\]
+If $P$ spans a sublattice of $S$, its index is $|\det A|$.
+\end{theorem}
+\begin{proof}
+Bilinearity gives the matrix equality entry by entry. Multiplicativity of determinants and $\det A^{\mathsf T}=\det A$ give the second formula. The index statement is the usual integer lattice index formula, for instance obtained by reducing $A$ to Smith normal form using unimodular row and column operations. The product of the diagonal invariant factors is $|\det A|$.
+\end{proof}
+The hypotheses include that the asserted columns really are the indicated rational-point combinations. A comparison of determinant intervals does not prove these pointwise identities. Nor does independence modulo a single prime establish full saturation. If an index is 3 or 5, testing only the prime 2 cannot see it. This distinction is precisely why Paper II R05-A1 retains both ordered lists and their transition index.
+
+\subsection{Normalized quotient and the unproved factors}
+Let $L_r$ denote the specified coefficient $L^{(r)}(E,1)/r!$, $\Omega$ a real period, $C=\prod_p c_p$ the product of the local Tamagawa numbers, and $\tau$ the torsion order. Define the subgroup-normalized diagnostic
+\[
+ Q_S=\frac{L_r\tau^2}{\Omega C\det G_S}.
+\]
+We label it as a diagnostic even if its enclosure contains 1. If the full BSD leading coefficient identity holds, the analytic order equals $r$ and $S$ has index $m$ in the full free group, then
+\[
+ Q_S=\frac{\#\ShaG(E)}{m^2}.
+\]
+Thus $Q_S=1$ alone neither identifies $m$ nor proves that $\ShaG$ is trivial. If $P$ is the smaller subgroup relative to $S$ of index $d$, then $Q_P=Q_S/d^2$. The distinction between the rank assertion and the leading-coefficient formula is essential; both are in the arithmetic tradition of BSD \cite{bsd,cassels,grosszagier}. The Taylor coefficient must also be distinguished from the analytic order, which requires a vanishing theorem or appropriate rigorous argument. Modularity, numerical L-value calculations and rigorous ball integration are related but separate subjects \cite{meWiles,meBCDT,meDok,meQuad,mePARI}.
+
+\subsection{Recomputing 46 archived certificate rows}
+The selected inputs are all 46 rows in the latest Paper II supplement's consensus table and certificate stream. We keep the given conductor, reported rank, ordered model coefficients, Gram entries as printed interval strings, transition index, period, torsion and local product. None of these is silently promoted from archived source data to a newly verified claim.
+
+For each record we recompute $c_4,c_6,\Delta,j$ by exact Python integers and rational arithmetic. We then independently evaluate the determinant enclosure in two ways. The first uses the exact rational interval arithmetic described below. The second uses the Arb matrix determinant implementation at 128 and 256 bits in the baseline and at 512 and 1024 bits in the extension (Section~\ref{sec:extension}). At each precision we check strict positivity of the determinant and of all leading principal minors, overlap with the enlarged-span determinant, overlap of its index-square multiple with the input-span determinant, and inclusion of 1 in the quotient computed from the archived $L_r$, period, local product, torsion and enlarged-span determinant. The denominator uses the archived determinant interval after checking overlap with the recomputed determinant. We also check overlap with the archived quotient enclosure. These are consistency and positivity checks conditional on the source interval inputs.
+
+The comparison across four working precisions reflects conventional concerns about roundoff, truncation and outward rounding \cite{anArb,anMPFI,anMPFR,moore,rump}. A narrower precision-dependent output does not repair a wrong mathematical input. When a source interval is given as decimal text, our rational evaluator interprets the midpoint and radius exactly as printed. The Arb parser may give a slightly different enclosure due to its internal rounding; overlap is a deliberately limited cross-check, not a proof of equal ball representations.
+
+\begin{lemma}[Exact interval determinant enclosure]\label{thm:interval}
+If each $g_{ij}$ lies in a closed rational interval $I_{ij}$, the interval computed by summing the signed interval products
+\[
+ D=\sum_{\pi\in S_r}\operatorname{sgn}(\pi)\prod_{i=1}^r I_{i,\pi(i)}
+\]
+contains the determinant of every matrix having entries in those intervals.
+\end{lemma}
+\begin{proof}
+The interval product includes every product of scalar choices by the endpoint rule (minimum and maximum of four products). Repeated multiplication therefore encloses each monomial in the determinant expansion. Negating the interval reverses its endpoints. Interval addition encloses the sum of any scalar choices of the summands, even if those summands are dependent. The Leibniz determinant identity proves the conclusion. The result can be loose because repeated variables are treated independently; it is nevertheless an enclosure.
+\end{proof}
+This independent algorithm costs $O(r!r)$ rational interval operations and is practical only for the small ranks used here. It intentionally differs from the matrix-determinant routine. It does not replace efficient validated linear algebra for large ranks.
+
+\subsection{Outcome and case distribution}
+All 46 arithmetic rows have invariant equality; all 46 independent rational determinant enclosures have positive lower endpoint and overlap the archived enlarged determinant. All 46 rows pass all four Arb precision runs and all quotient checks; the R02 extension additionally checks symmetric entries and 251 exact rational leading-minor bounds using both Leibniz and interval elimination. This is conditional on the supplied interval bounds enclosing the true height pairing. The rank and index distribution is shown below; the row-level table is Appendix~\ref{app:bsd}. The size of the sample is a selected certificate register, not a representative statistical sample of elliptic curves. We do not infer a frequency distribution of BSD phenomena from these proportions.
+
+\begin{table}[htbp]\centering
+\caption{Archived transition indices in the 46 detailed records.}
+\begin{tabular}{rrrrr}\toprule
+Reported rank&Index 1&Index 3&Index 5&Total\\\midrule
+3&1&0&0&1\\
+4&0&1&0&1\\
+5&15&5&0&20\\
+6&14&9&1&24\\\midrule
+Total&30&15&1&46\\\bottomrule
+\end{tabular}
+\end{table}
+Among the 44 new higher-rank rows, fourteen are index 3 and one is index 5; the rank-four control adds one additional index-three row. This matches the distinction in the source abstract. A source record at conductor 234446 reports index 3 and has a determinant near 1.50434 for the enlarged subgroup and 13.5391 for the original subgroup. The factor nine is an index-square effect; it is not a change in the normalized height convention. Our numerical check confirms compatibility of the indicated relation with the stored intervals. It does not independently produce the rational generator lists.
+
+\fig{bsd_selection}{Distribution and recomputed enlarged-span determinant midpoints for the fixed 46-row selection. Conductors and ranks are source labels, not newly computed classifications.}{bsd1}
+\fig{bsd_radius}{Arb quotient enclosure radii recomputed at 256 bits from the archived input intervals. These are input-dependent radii, not errors against a known BSD truth value.}{bsd2}
+
+
+\subsection{R02 independent arithmetic extension}\label{sec:extension}
+The exact identity $\Delta=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6$, where $b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2$, was checked against the archived invariants and $c_4^3-c_6^2=1728\Delta$ on every row. We match row identities, ranks, conductors and transition indices between the certificate and consensus file; these are identity checks, not independent proofs of conductor or rank. We enforce exact symmetry of the printed rational intervals, positivity of all leading minors and positivity of interval denominators. An independent interval elimination algorithm uses no pivot that can contain zero. Each elimination update encloses $a_{ij}-a_{ik}a_{kj}/a_{kk}$ by rational interval arithmetic, so the product of the enclosed pivots encloses the determinant for each matrix meeting the assumptions. Its result is cross-checked with the Leibniz enclosure, not treated as identical to it. All 251 leading minors across the 46 records are positive by both routes. The Sylvester criterion applies to the underlying real symmetric Gram matrix if the supplied entries are valid bounds; the numerical exercise alone cannot establish that the archived intervals actually contain the true mathematical heights.
+ 
+The normalized quotient computed from the printed decimal intervals using exact rational operations contains one and overlaps the archived quotient for all 46 rows. Arb rechecks the entire panel at 512 and 1024 bits; 92 new precision-row runs supplement the earlier 92. More working bits do not manufacture additional source accuracy. Five deliberately altered inputs (discriminant, asymmetric entry, negative diagonal, zero period, and wrong index) are rejected. The exact minor and quotient bounds and the 512- and 1024-bit results are in \texttt{logs/numeric\_r02.json}. Baseline results are in \texttt{logs/results.json}. The archived Sage receipt-consistency script also runs on the pinned supplement: 46 of 46 ordered-point records match as reported; the maximum absolute difference of archived regulator midpoints is $1.9600583680163\times10^{-44}$. This is a check of existing Sage results, not a new independent Sage computation. Native Sage and Magma are unavailable here.
+ 
+\subsection{Where a BSD proof obligation would attach}
+For a proposed arithmetic theorem, the relevant archive should bind: the model and minimal model relation, proved local factors, rational point coordinate witnesses, independence, saturation at a stated set of primes, full generation if established, the exact analytic coefficient definition, rigorous real-period and L-value enclosures, analytic-order evidence, and the proof relating all of these factors. More precise arithmetic data cannot settle a missing theorem about generation.
+
+Paper XVIII R04 \cite{p18} supplies an instructive example of a finite certificate's limit: its corrected Proposition 2.5(ii) leaves the all-zero first two layers out of reach for proving a vanishing $p$-primary part by that method. The archive must retain the hypotheses and the status of that method, not replace an unresolved case by a vanishing claim. We did not rerun the underlying Iwasawa computation. A receipt that labels a finite check as a universal BSD proof must be denied. Papers III--XVII and XIX--XXI motivate the surrounding marked-lattice, saturation, atlas and height record design, as indexed in Appendix~\ref{app:lineage}. 
+
+\section{Riemann-related controls and the boundary of inference}
+\subsection{A controlled boundary example}
+For $s\ne1$ put $\eta(s)=(1-2^{1-s})\zeta(s)$, the analytic continuation of the alternating zeta series where defined. At
+\[
+ s_k=1+2\pi i k/\log2,\qquad k\in\Z\setminus\{0\},
+\]
+the factor $1-\exp((1-s_k)\log2)$ vanishes exactly, since the exponent is $-2\pi i k$. The Riemann zeta function is regular there. Therefore $\eta(s_k)=0$ irrespective of whether $\zeta(s_k)$ is nonzero. A transformation that multiplies by a factor which can vanish does not allow zero sets to be transferred across that boundary without additional hypotheses. On a region where the factor is nowhere zero the equivalence of zeros is valid. The simple eta example is a separate control inspired by Paper I's analytic boundary reasoning; it is not asserted to be its complete Dirichlet-character calculation.
+
+For background on analytic continuation, Dirichlet L-functions and the zeta function we use standard accounts \cite{anRiemann,anTitch,anDLMF,anApostol,anDavenport,anMV,anIK,anMathlib}. Methods for zero verification and rigorous computation involve distinct hypotheses and are not replaced by this control \cite{anTuring,anTrudgian,anBooker,anPlatt,anPT,anHurwitz,anFLINT}.
+
+\begin{proposition}[Zeros under multiplication]
+For functions $f,g:D\to K$, with $K$ a field (or integral domain), if $g$ is nonzero on $D$, then $gf$ and $f$ have identical zero sets on $D$. If $g$ has a zero, equality of zero sets may fail.
+\end{proposition}
+\begin{proof}
+At any $x\in D$ with $g(x)\ne0$, $g(x)f(x)=0$ is equivalent to $f(x)=0$ in a field. If $g(x_0)=0$ and $f(x_0)\ne0$, then $gf$ has an additional zero.
+\end{proof}
+The analytic premise (e.g. nonvanishing on an entire region) is a separate mathematical obligation that finite spot checks do not discharge. Paper I R05 distinguishes a uniform interior argument and an explicit boundary failure. We preserve the distinction by storing an exact identity or theorem separately from numerical interval checks.
+
+\subsection{Arb boundary experiment}
+In the baseline run with \texttt{python-flint}, we evaluate $s_k$, the exponential factor, $\zeta(s_k)$ and their product for $k=\pm1,\pm2,\pm3$ at 128 and 256 bits. Each of the twelve checks requires the complex enclosure of the factor to contain zero, the enclosure for the product to contain zero, and the enclosure for $\zeta(s_k)$ not to contain zero. All twelve pass. The nonzero verdict is a rigorous pointwise exclusion conditional on the correctness of the ball library and the input enclosure. It is not a zero-free region theorem. Two further overlaps compare the positive real evaluation $\zeta(2)$ with $\pi^2/6$, once per precision. These test consistency with the classical identity; overlap by itself does not prove that identity.
+
+The archived input was not used to train or select these six $k$ values via a search. The symmetric small range is specified by the experiment. The record includes signs, input precision and complex enclosures. Model uncertainty is not estimated by comparing floating-point decimal strings. Section~\ref{sec:review} lists the larger obligations for an actual RH or GRH proof. Current public discussion of proposed formal proofs does not alter our local evidence status.
+
+\section{Yang--Mills role: finite spectral positivity}
+\subsection{An explicit finite family}
+Let $A_n$ be the real symmetric tridiagonal matrix with diagonal 2 and neighboring off-diagonal entries $-1$, for $n\ge2$. Its eigenvalues are
+\[
+ \lambda_k(n)=2-2\cos(k\pi/(n+1)),\quad k=1,\ldots,n.
+\]
+This is a Dirichlet finite-difference matrix, not a four-dimensional quantum Yang--Mills theory. We use it as a precise obstruction to extrapolating positive finite values into a uniform continuum conclusion; it is a deliberately limited model, distinct from the finite excitation models of Papers XXIV and XXV \cite{p24,p25}.
+
+\begin{proposition}[Finite gap versus uniform bound]\label{thm:gap}
+Each $A_n$ is positive definite with strictly ordered eigenvalues. Nevertheless neither the smallest eigenvalue nor the difference of its first two eigenvalues has a positive lower bound uniform in $n$.
+\end{proposition}
+\begin{proof}
+For $k=1,\ldots,n$, the sine vector with entries $\sin(jk\pi/(n+1))$ satisfies the eigenvector equation by the sine addition identities, with zeros at the two boundaries. The eigenvalues are distinct because cosine is strictly decreasing on $(0,\pi)$. Each is positive. As $n\to\infty$, $\lambda_1(n)\to0$ and $\lambda_2(n)\to0$, so their nonnegative difference tends to zero as well.
+\end{proof}
+The proof gives a mathematical reason not to interpret a finite positive gap as a field-theoretic mass gap. A rigorous construction of a continuum quantum theory with the required mass gap is a separate problem as specified by Jaffe and Witten in the CMI volume \cite{cmi}. Neither a graph of five matrices nor an eight-bit encoder supplies such a construction.
+
+\subsection{Two independent expressions}
+For $n=2,4,8,16,32$, at each baseline precision (128 and 256 bits) we compute all $\lambda_k$ and certify they are positive and strictly ordered. To test the eigenvalue relation independently, evaluate the characteristic determinant recurrence
+\[
+ d_0=1,\quad d_1=2-\lambda,\quad d_m=(2-\lambda)d_{m-1}-d_{m-2}.
+\]
+The recurrence follows by expanding the tridiagonal determinant along its final row. Evaluating $d_n$ for each eigenvalue enclosure must produce a ball containing zero. It does in every case, for a total of $2(2+4+8+16+32)=124$ recurrence inclusions. All ten dimension-precision runs satisfy the ordered spectral checks. Inclusion of zero is a compatibility test with the analytic derivation; the rigorous identity itself follows from the eigenvector proof.
+
+\fig{ym}{Finite matrix eigenvalue and first spacing versus dimension; both decrease in this family. The graph does not depict a Yang--Mills mass-gap measurement.}{ym}
+One could use this as a qualification requirement for an archive handling progressively larger finite approximations: retain the finite operator, boundary conditions, normalization, comparison theorem, and the proof of a uniform estimate if available. A changed normalization can create an artificial lower bound. Such a change must create a new claim identifier, not silently inherit prior positive receipts.
+
+\section{Navier--Stokes role: exact shear and energy}
+\subsection{Explicit solution class}
+Consider a periodic three-torus with coordinates of period $2\pi$, viscosity $\nu>0$, and velocity
+\[
+ u(x,y,z,t)=(A e^{-\nu k^2t}\sin(ky),0,0),\qquad p=\text{constant},
+\]
+for a positive integer $k$. This divergence-free shear has $(u\cdot\nabla)u=0$, since the only derivative used by advection is in the $x$ direction and the velocity depends on $y$. Also $\partial_tu=\nu\Delta u$. It is an exact smooth solution of unforced incompressible Navier--Stokes for this initial condition. Its volume-averaged kinetic energy, with the usual factor one half, is
+\[
+ E(t)=\frac{A^2}{4} e^{-2\nu k^2t},\qquad
+ E'(t)=-2\nu k^2 E(t).
+\]
+The result illustrates an exact, globally smooth special family and the energy identity. It does not address general smooth divergence-free initial data on the domains in the Clay formulation. Papers XXV and XXVI provide the related finite transport and topology motivations \cite{p25,p26}.
+
+\begin{proposition}[Strict finite-time decrease]
+For $A\ne0$, $k\ge1$ and $\nu>0$, $E(t)>0$ for all finite $t\ge0$ and $E(t_2)<E(t_1)$ whenever $0\le t_1<t_2$.
+\end{proposition}
+\begin{proof}
+The exponential is strictly positive and strictly decreasing at rate $2\nu k^2>0$. The energy prefactor is positive. This proves both inequalities.
+\end{proof}
+The proof supplies the general identity for this family. A finite numerical simulation is unnecessary for existence, but provides a test of the receipt system's handling of continuous quantities. If a program reports positive values at discrete times without the analytic formula, no guarantee of smoothness between the times follows from those values alone.
+
+\subsection{Arb and separate evaluation path}
+Fix $A=1$, $\nu=1/8$, $k=1,2,4,8$ and integer times $0,1,2,3,4$. At 128 and 256 bits we compute the baseline energy directly and as one fourth of the squared amplitude. All forty energy balls are positive, each consecutive pair for a fixed mode and precision is strictly separated in the proper order, and the two expressions overlap. There are 32 strict pairwise decreases across the eight five-time sequences. This verifies the finite calculation and rounding, while the analytic proof above justifies the behavior throughout this special solution family.
+\fig{ns}{Velocity shear energy at the prescribed times. The logarithmic ordinate is mean kinetic energy, not total energy of a general fluid. The exponential formula gives smooth curves only for the specified exact solutions.}{ns}
+A real PDE evidence record would need the function spaces, initial condition and boundary conditions, local estimates, a continuation criterion and a proof controlling the relevant norm up to arbitrary time (or a rigorously constructed counterexample under the official problem's terms). Archiving a stable trajectory is not that proof. An attempt to promote this one family to all initial data would be rejected as a change of quantifier and domain.
+
+\section{Topology and Hodge roles: exact finite chain controls}
+\subsection{Oriented chain complex}
+Use an oriented 3-cycle with vertices and edges. Its incidence matrix is
+\[
+ B_1=\begin{pmatrix}-1&0&1\\1&-1&0\\0&1&-1\end{pmatrix},\qquad
+ v=(1,1,1)^{\mathsf T}.
+\]
+For the boundary-only cycle use no 2-cell, so $B_2$ has zero columns. For the filled triangle take $B_2=v$. The equality $B_1v=0$ verifies the chain identity. The rank of $B_1$ is 2. Over $\Q$, the first Betti number is
+\[
+ b_1=\dim C_1-\operatorname{rank}B_1-\operatorname{rank}B_2
+   =\begin{cases}1&\text{unfilled},\\0&\text{filled}.\end{cases}
+\]
+This is an elementary homology example within the framework of algebraic topology \cite{hatcher}, not a three-manifold recognition theorem.
+\fig{topology}{Same boundary graph but distinct two-cell data. The filled triangle has no first homology; the boundary cycle has one dimension. This is a discrete control, not a visualization of a 3-manifold.}{topology}
+
+\begin{proposition}[Orientation invariance and a missing-cell obstruction]
+For a diagonal sign matrix $S$ with diagonal entries $\pm1$, replace $B_1$ by $B_1S$ and $B_2$ by $SB_2$. The chain identity and the Betti number are unchanged. In contrast, omitting the 2-cell changes $b_1$.
+\end{proposition}
+\begin{proof}
+Since $S^2=I$, $(B_1S)(SB_2)=B_1B_2$. Multiplication by an invertible matrix preserves all ranks. The missing-cell statement follows from the displayed computation.
+\end{proof}
+The two systems share their vertices and one-dimensional graph. A projection retaining only that graph cannot determine their first Betti number. This is an instance of Theorem~\ref{thm:fiber}. A topological evidence record must identify the cell structure, incidence orientations and exact coefficient ring. Simply recording a drawing can merge topologically distinct constructions. Paper XXVI and Paper XXVII motivate the separate topology and marked-divisor roles \cite{p26,p27}. Poincaré is a proven result and a desirable regression/context control; this elementary example does not verify Perelman's proof.
+
+\subsection{Finite harmonic forms and the Hodge boundary}
+For the same finite chain, define the combinatorial one-form Laplacian
+\[
+ L_1=B_1^{\mathsf T}B_1+B_2 B_2^{\mathsf T}.
+\]
+It is positive semidefinite because for $w\in\R^3$,
+$w^{\mathsf T}L_1w=\|B_1w\|^2+\|B_2^{\mathsf T}w\|^2$. Its kernel is $\ker B_1\cap\ker B_2^{\mathsf T}$. In the unfilled case the kernel is spanned by $v$; its orthogonal projector is $H=vv^{\mathsf T}/3$. In the filled case the kernel is trivial and $H=0$. Under the sign change, $H$ is conjugated by $S$.
+
+We check all eight sign choices in the unfilled and filled cases. Exact SymPy rational/integer matrices verify $B_1B_2=0$, the rank formula, equality of harmonic dimension and Betti number, $H^2=H$, $H^{\mathsf T}=H$ and $L_1H=0$. All sixteen cases pass. This demonstrates the need to retain chain data and the full marked state, not merely an eigenvalue or an unlabelled image. An algebraic-geometric Hodge class is a different object: the Hodge conjecture concerns rational Hodge classes of smooth projective complex varieties and rational combinations of algebraic cycle classes \cite{cmi}. A harmonic projector on a finite chain does not settle that conjecture. The distinction must be preserved even when the same word Hodge occurs in both model descriptions.
+
+\section{P versus NP and the finite witness role}
+\subsection{One verifier, two queries}
+Consider the Boolean formula $(x\lor y)\land(\neg y\lor z)$ for bits $x,y,z$. One evaluation procedure implements the displayed logical formula. A second uses a signed-literal list and tests every clause. Both accept the same four of the eight assignments. The verifier's answer is a well-defined query on ordered triples. The Hamming-weight projection $x+y+z$ is not sufficient for this query: the assignments $(1,0,0)$ and $(0,1,0)$ have identical weight, but only the former satisfies the formula. We find eight ordered separating pairs in the full truth table. The weight is a very small example of a projection that discards ordered information.
+
+For a finite decision problem, finding a witness and checking a provided witness are distinct operations. In the standard formulation of NP, an accepting witness of polynomial length can be checked in polynomial time. This definition does not give a polynomial-time algorithm for finding one. The relationship to satisfiability and reductions is fundamental \cite{cook,cmi}. A reversible archive may retain a verified witness and rejected candidates, but cannot make an exponentially large search space polynomial by relabeling it.
+
+\begin{table}[htbp]\centering
+\caption{Ordered three-bit truth table for the finite witness control.}
+\begin{tabular}{ccc|cc}\toprule
+$x$&$y$&$z$&weight&accepted\\\midrule
+0&0&0&0&no\\
+0&0&1&1&no\\
+0&1&0&1&no\\
+0&1&1&2&yes\\
+1&0&0&1&yes\\
+1&0&1&2&yes\\
+1&1&0&2&no\\
+1&1&1&3&yes\\\bottomrule
+\end{tabular}
+\end{table}
+The query fidelity theorem diagnoses the loss. If an archive retains the exact three bits, the verifier can be replayed. If it retains weight alone, additional information is necessary. A cost model must include the number of candidate queries, length of a witness, memory consumed by failures, and complexity of verification. A proof of P versus NP would require an argument for the corresponding general complexity classes, not this finite example.
+
+\section{Cross-domain evidence and what is actually established}
+\subsection{What each domain check establishes}
+Each role has a different mathematical input. Our new checks establish specific properties: exact invariants and determinant compatibility for the BSD rows, finite statement comparisons and zeta-related enclosures for RH, spectral intervals for a finite matrix for YM, exact shear energy for NS, oriented chain identities for topology, finite harmonic projectors for Hodge, and finite Boolean witness evaluation for computational complexity. The shared infrastructure is the record shape, the evidence archive and the preservation of the intended query. It is not a theorem that these domain objects are interchangeable.
+
+\begin{table}[htbp]\centering\small
+\caption{Domain experiments and the separate scientific gap.}
+\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}X X@{}}\toprule
+Role & Fresh finite check & What is not established\\\midrule
+BSD & 46 invariant tuples, 251 leading minors bounded by two methods, 184 Arb runs & Full generation, analytic order, BSD globally\\
+RH & 66,066 relation tables; 24 boundary evaluations; 2 zeta identity overlaps & External RH/GRH proof reconstruction\\
+YM & 12 matrix-precision runs, 316 polynomial inclusions & Four-dimensional continuum quantum field theory, mass gap\\
+NS & 60 energy evaluations, 48 strict decreases & Global regularity for general data\\
+Topology & 16 finite chain cases & A new three-manifold theorem or complete Perelman replay\\
+Hodge & 16 same-fixture harmonic projections & Algebraicity of rational Hodge classes\\
+Witness & 8 assignments, 2 evaluators & Arbitrary-instance polynomial search or lower bound\\\bottomrule
+\end{tabularx}
+\end{table}
+The topology and Hodge rows count different checks on the same 16 fixtures and must not be advertised as 32 independently drawn inputs. The four BSD precision runs reuse the same 46 records. The 24 boundary evaluations use 12 distinct nonzero indices across the baseline and extension. Comparison with an independent algorithm improves the credibility of a finite derived quantity but does not remove the input assumptions. The proofs actually compiled by Lean are the 25 declarations in the two modules in the appendix; none purports to be a mechanized proof of the seven source problems.
+
+\subsection{Exhaustive byte test and its independence limit}
+In addition to the symbolic Lean proof we execute an exhaustive NumPy test. For each initial first coordinate $x=0,\ldots,255$ a $256\times256$ array supplies every $y,z$ pair. Arithmetic is performed in unsigned 32-bit words and reduced by a mask of 255; addition, subtraction and multiplication modulo $2^{32}$ followed by reduction modulo 256 agree with the desired operations because 256 divides $2^{32}$. We test both $G(F(v))=v$ and $F(G(v))=v$ for all triples. Each direction checks 16,777,216 triples. The separate vectorized implementation is useful as a cross-language/representation check alongside the symbolic Lean theorem and parent Python byte transport, though the formulas are shared. It is not a verified compiler equivalence proof.
+
+The parent V0.4 Python test suite is also replayed from a working copy: all 14 tests pass, including 81 ordered histories of length four and rejection of altered archive frames. The fresh demo reconstructs ten frames with 4,224 stored bytes. The browser UI has not been exercised in this revision; the previous standalone JavaScript decoder check is not a browser qualification. No K2/G3 native qualification is claimed.
+
+\subsection{Formal proof inventory}
+The following inventory separates abstract checked statements from executable evidence. Lean version 4.20.0, commit 77cfc4d1a4f6, rechecked the 15 R01 declarations and checked ten new R02 declarations, with no warnings or errors in the positive runs. In the combined reports 19 declarations have no axioms, three depend on standard \texttt{propext}, two address declarations depend on \texttt{propext, Classical.choice, Quot.sound}, and one on \texttt{propext, Quot.sound}. No printed dependency includes \texttt{sorryAx}. These reports cover the listed declarations and their recorded dependencies.
+
+\begin{longtable}{@{}p{.43\linewidth}p{.5\linewidth}@{}}\toprule
+Declaration & Checked abstract property\\\midrule\endhead
+\texttt{inverse\_forward} & Left inverse on 8-bit triples\\
+\texttt{forward\_inverse} & Right inverse on 8-bit triples\\
+\texttt{forward\_injective} & Injection derived from inversion\\
+\texttt{missing\_proof} & Absent proof prevents local role acceptance\\
+\texttt{rolePass\_binds} & Three receipts name the same claim\\
+\texttt{unknown\_rejected} & Unknown result is not valid\\
+\texttt{wrong\_claim\_rejected} & Wrong claim invalidates receipt\\
+\texttt{zero\_artifact\_rejected} & Zero reference invalidates receipt\\
+\texttt{invariant\_iterates} & Conditional invariant propagation\\
+\texttt{observable\_obstruction} & Projection collision blocks query recovery\\
+\texttt{reject\_preserves\_commit} & Rejected head leaves committed projection\\
+\texttt{commit\_collision} & Specific distinct attempt lists share commits\\
+\texttt{attempts\_distinct} & Those attempted histories differ\\
+\texttt{uniform\_implies\_pointwise} & Valid quantifier implication\\
+\texttt{swap\_countermodel} & Boolean equality refutes its converse\\\bottomrule
+\end{longtable}
+
+
+\subsection{Additional formal declarations and stress controls}
+\begin{longtable}{@{}p{.42\linewidth}p{.51\linewidth}@{}}\toprule
+R02 declaration & Scope\\\midrule\endhead
+\texttt{address\_injective} & Unique $x,y,z$ at fixed frame under bounds\\
+\texttt{address\_roundtrip} & Euclidean address inverse under bounds\\
+\texttt{address\_bound} & Finite frame index less than $64d$\\
+\texttt{rebind\_source\_rejected} & Fixed source identity cannot be replaced\\
+\texttt{rebind\_statement\_rejected} & Fixed statement identity cannot be replaced\\
+\texttt{rebind\_run\_rejected} & Fixed run identity cannot be replaced\\
+\texttt{wrong\_edge\_rejected} & Changed input or output identity denied\\
+\texttt{missing\_slot\_rejected} & Any missing one of 21 positions denies acceptance\\
+\texttt{failed\_slot\_rejected} & A failed slot denies acceptance\\
+\texttt{preserved\_query} & A left inverse preserves each deterministic query\\\bottomrule
+\end{longtable}
+Two intentionally false closed Lean theorems (an equality of distinct bounded addresses and a uniform Boolean equality witness) fail compilation using \texttt{decide}. The failed files are explicitly negative controls, not admitted mathematical results. The address theorems are natural-number theorems, not proofs of the Python serializer.
+ 
+Additional Arb controls at 512 bits evaluate the eta-form boundary at the twelve nonzero integer indices $1\le |k|\le 6$; all 12 obey the stated inclusion/noninclusion conditions. For the Dirichlet matrix family, $n=64,128$ adds 192 characteristic recurrence inclusions and all positive strictly ordered eigenvalue enclosures. The new shear panel evaluates 20 energies at $k=1,3,9,16$ and $t=0,1,2,4,8$; 16 strict decreases and both energy expressions agree by enclosure overlap. These stress the existing finite claims, not the continuum conjectures.
+\fig{r02_audit}{Actual R02 audit totals. Left: the same 46 supplied rows at four working precisions, not 184 distinct curves. Right: 35 named new negative controls across different fault families.}{r02audit}
+ 
+\subsection{Costs, limits and reproducibility}
+The storage cost in the transport is proportional to the number of serialized bytes with frame padding. The synthetic fixture includes individual artifacts rather than an opaque aggregate. The verifier computes a digest of the whole bundle and of each artifact and uses fixed-size role and kind loops. Its cost is dominated by the bytes read and hashed, not by solving the mathematical problems. Generating a certificate can be vastly more expensive than checking it. The 21-position requirement is a fixed structure and does not bound the length of each proof or numerical record.
+
+For a larger dataset, hash-addressed files can be streamed and shared to avoid copying the same evidence repeatedly. The resulting graph still requires an unambiguous version of every dependency and a policy for preventing stale or wrongly typed references. Reusing a digest as an identifier everywhere may leak knowledge of identical inputs; the design does not provide confidentiality. The correct authority to review a proof must be established separately. Human review can decline an otherwise technically valid packet, and cannot make an invalid mathematical inference valid.
+
+An exact numeric receipt must identify whether its arithmetic is exact rational, interval-enclosed, approximate, or conditional on a supplied source bound. For an interval with positive lower endpoint, strict positivity is certified under the interval's validity assumptions. For an interval containing zero, evaluating a residual generally cannot prove the residual equals zero. In our eigenvalue check the identity is proved analytically while interval inclusion tests computation. In the BSD check, overlap of recalculated determinants is a consistency test; exact rational positivity is separately proved as an enclosure result. These distinctions are a central scientific output of this work, not merely interface terminology.
+
+\section{Scope of verification and remaining obligations}\label{sec:review}
+We propose an evidence archive that accepts domain evidence only after statement comparison, a relevant proof and source authentication have been completed. The following matrix states what a reader should demand. It is a checklist of missing and verified operations, not a plan to declare a conjecture solved from finite results.
+
+\begin{longtable}{@{}p{.16\linewidth}p{.38\linewidth}p{.38\linewidth}@{}}\toprule
+Task & Required new scientific evidence & Present status\\\midrule\endhead
+BSD & Proved rank equality and all necessary leading-term hypotheses; exact generation and local factors as required for selected cases & Current source intervals rechecked, not global analytic rank or BSD proof\\
+RH/GRH & Correct target statement and full independently replayed formal or conventional proof, with axiom audit and reviewed equivalences & New abstract countermodel and numerical controls only\\
+YM & Continuum construction satisfying the stated mathematical axioms and a uniform positive mass gap & Finite tridiagonal model only; its gap shrinks\\
+NS & General-data regularity/existence argument or valid breakdown counterexample under official hypotheses & Exact periodic shear family only\\
+Hodge & Correct smooth projective setting, rational Hodge classes and algebraic cycle representation & Finite graph projector only\\
+P vs NP & Proof for general polynomial-time classes, correct uniform reductions or separation & Finite witness verification and projection obstruction only\\
+Poincaré & Existing proved theorem is a control; exact formalization/replay if selected & Finite homology regression only\\\bottomrule
+\end{longtable}
+\subsection{Human review and provenance}
+This preprint reports local checks. External verification and peer review remain separate steps. Appendix~\ref{app:refs} accounts for all 106 references. The audit confirms 33 local records and checks the bibliographic identity of 73 external sources. R02 corrected four metadata records. R02-A1 confirms the exact \texttt{ecdata} revision in reference~\cite{seEc}. The R02 audit did not independently establish public resolution of all 20 source-reported Zenodo identifiers. The audit does not establish the mathematical conclusions of cited works.
+
+The evidence module has no external deployment, no autonomous authority, no real-world actuation and no assertion of artificial superintelligence. The Article 6C policy is not modified. An author may propose a revision only with a new exact version and source identity. Technical checks, human review, and authorization to publish are separate events.
+
+\subsection{Conclusions}
+The archive preserves a byte sequence under a reversible map. Whether a shorter record can answer the same question depends on which histories it merges. Our finite examples show that the distinction matters for a quantifier, a witness and a homology calculation. The synthetic gate also illustrates why reviewers need an expected profile that the candidate cannot replace. The arithmetic tests support conditional consistency of 46 supplied records. These conclusions leave the underlying conjectures and their independent verification to the corresponding fields.
+
+\appendix
+\section{Pinned lineage and design obligations}\label{app:lineage}
+The historical registry has 30 entries and all 30 local source digests were freshly checked again against their registered values in R02. This table preserves that historical registry as a reference, including the older I and II revisions. Paper I R05 and Paper II R05-A1 are additional current references with separately verified detached pins. The table is a design map, not a declaration that the conclusions of 30 source papers have been independently proved by the new controls.
+\small
+\input{lineage.tex}
+\normalsize
+
+\section{Arithmetic row-level audit}\label{app:bsd}
+For each supplied certificate row the exact invariant computation, rational interval determinant positivity and overlap, and the four Arb precision evaluations pass. The table rounds the determinant midpoints and quotient radii from the 256-bit run. The logs preserve results at all four precisions and the leading-minor bounds. The source's reported conductor and rank are retained, not independently recomputed. The 46-row table is not a census of curves.
+\small
+\input{bsd_table.tex}
+\normalsize
+\section{Reproduction protocol and evidence hashes}\label{app:repro}
+The new code is a local addition, not a mutation of the source papers or frozen EIT artifacts. The exact input supplements of Paper I and Paper II are required for the arithmetic and panel checks. They are intentionally not bundled into this manuscript anew; the two exact historical files remain the author's pinned source material. The new source module and the scripts in Appendix~\ref{app:code} form the V0.5 experiment. For reproduction in another directory, set the environment variables PAPER\_I\_SUPPLEMENT and PAPER\_II\_SUPPLEMENT to the identical files, or place them at the default paths. The script requires the exact pinned SHA-256 values before reading either supplement.
+
+\begin{table}[htbp]\centering
+\caption{Environment observed during the local run.}
+\begin{tabular}{ll}\toprule
+Component & Version\\\midrule
+Python & 3.12.16\\
+Lean & 4.20.0 (77cfc4d1a4f6)\\
+python-flint / FLINT & 0.9.0 / 3.6.0\\
+NumPy & 2.3.5\\
+SymPy / Matplotlib & 1.14.0 / 3.10.8\\
+Arb precisions & 128, 256, 512, 1024 bits\\\bottomrule
+\end{tabular}
+\end{table}
+From the extracted package root, with Lean 4.20.0 on the search path, point both variables to the original local supplements. Replace the example directory with their location.
+\begin{Verbatim}[fontsize=\small]
+export PAPER_I_SUPPLEMENT=/data/Paper_I_R05_Supplement.zip
+export PAPER_II_SUPPLEMENT=/data/Paper_II_R05_A1_Supplement.zip
+bash run_r02_a1.sh
+\end{Verbatim}
+The launcher creates the output directories, checks the two Lean modules, runs the negative controls separately, executes the three Python experiments and the 14 regression tests, and regenerates all nine figures. Keep Python assertions enabled. The R02-A1 launcher checks the positive axiom reports explicitly. Each negative file must produce its own expected \texttt{decide} failure. A previous file's output cannot satisfy this check. The original V0.4 modules are unchanged. Appendix~\ref{app:logs} records local results. External qualification remains open.
+
+\subsection{Exact observed file digests}
+Checksums refer to the original working bytes used in this run, not a PDF that has been reprocessed by another service. In particular, no PDF can contain its own full final byte digest without a separate trust or self-reference convention; the detached checksums give the final PDF digest. The poster prints the digest of the archived PDF. Its QR code links to the version DOI.
+\input{hashes.tex}
+
+\section{Numerical and formal run outputs}\label{app:logs}
+\subsection{Actual local experiment output}
+The following lines are the actual stdout from the final experiment run. A PASS here refers to its corresponding local finite calculation. The roots are from the parent synthetic demo; its embedded demo anchors are not independently authenticated.
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/experiments.log}
+\subsection{Formal axiom inventory}
+This output covers the first 15 declarations. The next ten appear in the extended audit below. Appendix~\ref{app:code} lists the Lean sources.
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/lean.log}
+\subsection{Parent regression}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/v04_tests.log}
+\subsection{Extended audit and R02-A1 clean replay}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/lean_r02.log}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/lean_negative.log}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/numeric_r02.log}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/audit_gate_r02.log}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/sage_receipt_recheck.log}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true]{logs/clean_reproduction.log}
+\subsection{Status and additional independent checks}
+The latest Paper I and II PDF, TeX and supplement detached checksums matched (six files). For each of the 46 arithmetic records, the determinant routine is cross-checked against a separate exact-rational Leibniz interval evaluation; for each spectral evaluation the characteristic recurrence is checked against the analytic eigenvalue; for the shear energy the squared amplitude is compared with the direct exponential; for the witness formula a signed-literal interpreter is compared with the direct Boolean formula. These use different expressions or algorithms, but the same controlled inputs. The archived R02 Sage receipt reader reported 46/46 rows. This checks archived data without running SageMath. Full source computations, SafeVerify/Comparator qualification, Lean 4.35.0 replay of Paper I, native SageMath and Magma, and K2/G3 qualification remain NOT RUN here.
+
+
+\section{R02-A1 reference audit}\label{app:refs}
+The 106 entries comprise 33 locally pinned records and 73 external records. The first group covers 30 historical manuscripts, two later revisions and the V0.4 candidate. Of the external records, 69 matched the cited metadata, including one checked directly against its repository. Four required corrections. On 27 December 2026 the GitHub response for \texttt{JohnCremona/ecdata} returned the full revision requested in reference~\cite{seEc}. This identifies a commit without certifying the data in it.
+
+The 20 Zenodo identifiers in references [1]--[20] are transcribed from the sources. A matching local file does not establish public DOI resolution. The separate audit records the evidence for each entry. Live documentation is distinct from a pinned runtime. A metadata match does not constitute a full-text review or a mathematical reproof.
+
+\small
+\input{reference_audit.tex}
+\normalsize
+\subsection*{How to interpret the identifiers}
+\noindent The bibliography contains 64 distinct DOI links across 63 entries. The two installments of Shannon's article account for the extra link. The list below distinguishes the four metadata corrections retained from R02 from the two entries revisited in R02-A1.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Entry & Revision & Review finding\\\midrule
+\cite{anMathlib} & R02 & Three documentation links identify the named Mathlib modules.\\[3pt]
+\cite{krValidate} & R02 & The live Lean manual describes validation. The recorded executable fixes the local version.\\[3pt]
+\cite{mePARI} & R02 & The cited PARI manual is the archived 2.17.2 edition.\\[3pt]
+\cite{shannon} & R02 & Separate DOI links identify the July and October installments.\\[3pt]
+\cite{anPlatt} & R02-A1 & The full DOI \href{https://doi.org/10.1090/mcom/3077}{\texttt{10.1090/mcom/3077}} was already present. The link and issue number 302 make the record easier to locate.\\[3pt]
+\cite{seEc} & R02-A1 & The GitHub response matched all 40 characters of the requested revision. The lookup is recorded in \texttt{logs/ecdata\_commit.json}.\\\bottomrule
+\end{tabularx}
+\end{center}
+\noindent The 20 source-reported DOI links are a subset of the 33 local records. They belong to the cited manuscripts. No identifier from this list identifies Paper XXXI. Use the separate DOI on the title page for this preprint. The companion poster displays the SHA-256 digest of the deposited PDF.
+\clearpage
+\section{Source listings}\label{app:code}
+The following source listings accompany the archived executable files. The Unicode Lean source and Python paths should be taken from the machine-readable files rather than transcribed from the PDF; line wrapping below is purely typographic. All claims about the source in the main text refer to this version. It is not installed into a production or policy environment.
+\subsection{Lean: byte bijection, receipts, replay and countermodel}
+\VerbatimInput[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,numbersep=4pt]{code/ProofMemory.lean}
+\subsection{Standalone synthetic V0.5 gate}
+\VerbatimInput[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,numbersep=4pt]{code/evidence_gate.py}
+\subsection{Numerical, symbolic and exhaustive experiments}
+\VerbatimInput[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,numbersep=4pt]{code/experiments.py}
+\subsection{R02 gate and verified snapshot}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left]{code/audit_gate_r02.py}
+\subsection{R02 Lean abstract contracts}
+\VerbatimInput[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left]{code/AuditR02.lean}
+\subsection{R02 numerical stress and independent rational algorithm}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left]{code/numeric_r02.py}
+\subsection{Figures and replication files}
+The two figure scripts follow. The package also supplies both negative Lean files and the R02-A1 launcher.
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=4pt]{code/figures.py}
+\noindent\textbf{Extended audit panel.} The script below reads both sets of arithmetic logs and groups the rejection cases by their recorded names.
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=4pt]{code/figures_r02.py}
+\clearpage
+\input{bibliography.tex}
+\end{document}

@@ -1,0 +1,3 @@
+source/negative/FalseQuantifier.lean:2:52: error: tactic 'decide' proved that the proposition
+  ∃ b, ∀ (a : Bool), a = b
+is false

@@ -1,0 +1,294 @@
+{
+  "hyper": {
+    "label": "untitled",
+    "url": "https://cse.msu.edu/~borzoo/teaching/20/825/papers/Hyperproperties.pdf#page=1"
+  },
+  "anMathlib": {
+    "label": "Mathlib.NumberTheory.LSeries.Nonvanishing",
+    "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/Nonvanishing.html | https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/DirichletContinuation.html | https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/RiemannZeta.html"
+  },
+  "anRiemann": {
+    "label": "",
+    "url": "https://www.claymath.org/library/historical/riemann/r.html"
+  },
+  "anTitch": {
+    "label": "THE THEORY OF THE RIEMANN ZETA-FUNCTION",
+    "url": "https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf#page=1"
+  },
+  "anDLMF": {
+    "label": "DLMF: Chapter 25 Zeta and Related Functions",
+    "url": "https://dlmf.nist.gov/25"
+  },
+  "anApostol": {
+    "label": "Introduction to Analytic Number Theory | Springer Nature Link",
+    "url": "https://link.springer.com/book/10.1007/978-1-4757-5579-4"
+  },
+  "anDavenport": {
+    "label": "Multiplicative Number Theory",
+    "url": "https://link.springer.com/book/9780387950976"
+  },
+  "anMV": {
+    "label": "Multiplicative Number Theory I",
+    "url": "https://www.cambridge.org/core/books/multiplicative-number-theory-i/4E45519B26115AEEA4839C6C38206ACD"
+  },
+  "anIK": {
+    "label": "ANALYTIC NUMBER THEORY (American Mathematical Society Colloquium Publications 53) By HENRYK IWANIEC and EMMANUEL KOWALSKI: 615 pp., US$99.00, ISBN 0-8218-3633-1 (American Mathematical Society, 2004)",
+    "url": "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0024609305214224/resource/name/S0024609305004224a.pdf#page=1"
+  },
+  "anArb": {
+    "label": "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic",
+    "url": "https://cir.nii.ac.jp/crid/1360588388712235008 | https://arxiv.org/abs/1611.02831"
+  },
+  "anFLINT": {
+    "label": "Evaluating Dirichlet L-functions",
+    "url": "https://flintlib.org/doc/acb_dirichlet/l-functions.html | https://flintlib.org/doc/acb_dirichlet/index.html"
+  },
+  "anHurwitz": {
+    "label": "Rigorous high-precision computation of the Hurwitz zeta function and its derivatives.",
+    "url": "https://openurl.ebsco.com/contentitem/doi%3A10.1007/s11075-014-9893-1?id=ebsco%3Adoi%3A10.1007%2Fs11075-014-9893-1&sid=ebsco%3Aplink%3Acrawler"
+  },
+  "anMPFI": {
+    "label": "ECOM-Title.tex",
+    "url": "https://perso.ens-lyon.fr/nathalie.revol/publis/Revol-Rouillier2005_Article_MotivationsForAnArbitraryPreci.pdf#page=1"
+  },
+  "anMPFR": {
+    "label": "MPFR | OpenAlex",
+    "url": "https://openalex.org/works/W1969213662"
+  },
+  "anTuring": {
+    "label": "Some Calculations of the Riemann Zeta-Function",
+    "url": "https://academic.oup.com/plms/article-abstract/s3-3/1/99/1438785"
+  },
+  "anTrudgian": {
+    "label": "Improvements to Turing's method - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Improvements_to_Turing%27s_method"
+  },
+  "anBooker": {
+    "label": "Artin's Conjecture, Turing's Method, and the Riemann Hypothesis",
+    "url": "https://www.tandfonline.com/doi/abs/10.1080/10586458.2006.10128976"
+  },
+  "anPlatt": {
+    "label": "Numerical Computations Concerning the GRH",
+    "url": "https://research-information.bris.ac.uk/en/publications/numerical-computations-concerning-the-grh/ | https://doi.org/10.1090/mcom/3077"
+  },
+  "anPT": {
+    "label": "The Riemann hypothesis is true up to 3·1012",
+    "url": "https://research-information.bris.ac.uk/en/publications/the-riemann-hypothesis-is-true-up-to-310sup12sup/"
+  },
+  "krPCC": {
+    "label": "Proof-Carrying Code - researchr publication bibtex",
+    "url": "https://researchr.org/publication/Necula97/bibtex"
+  },
+  "krLean15": {
+    "label": "The Lean Theorem Prover (System Description)",
+    "url": "https://www.microsoft.com/en-us/research/publication/the-lean-theorem-prover-system-description/"
+  },
+  "krLean4": {
+    "label": "The Lean 4 Theorem Prover and Programming Language | Springer Nature Link",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-030-79876-5_37"
+  },
+  "krMathlib": {
+    "label": "The Lean mathematical library (CPP 2020 - The 9th ACM SIGPLAN International Conference on Certified Programs and Proofs) - POPL 2020",
+    "url": "https://popl20.sigplan.org/details/CPP-2020-papers/14/The-Lean-mathematical-library"
+  },
+  "krCC": {
+    "label": "The calculus of constructions · dr. heap references",
+    "url": "https://refs.drheap.org/coquand1988calculus/"
+  },
+  "krInd": {
+    "label": "Higher-Dimensional Types in the",
+    "url": "https://www.math.ias.edu/~favonia/files/thesis.pdf#page=153 | https://drops.dagstuhl.de/storage/00lipics/lipics-vol337-fscd2025/LIPIcs.FSCD.2025.11/LIPIcs.FSCD.2025.11.pdf#page=18"
+  },
+  "krValidate": {
+    "label": "Validating a Lean Proof",
+    "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/ | https://lean-lang.org/doc/reference/latest"
+  },
+  "krBruijn": {
+    "label": "Lambda calculus notation with nameless dummies, a tool for automatic formula manipulation, with application to the Church-Rosser theorem - ScienceDirect",
+    "url": "https://www.sciencedirect.com/science/article/pii/1385725872900340"
+  },
+  "krLocal": {
+    "label": "The Locally Nameless Representation",
+    "url": "https://www.researchgate.net/publication/226489235_The_Locally_Nameless_Representation"
+  },
+  "krEngineering": {
+    "label": "Engineering Formal Metatheory",
+    "url": "https://www.cis.upenn.edu/~sweirich/papers/popl08-binders.pdf#page=1"
+  },
+  "krHOL": {
+    "label": "Towards self-verification of HOL Light",
+    "url": "https://www.cl.cam.ac.uk/~jrh13/papers/holhol.html"
+  },
+  "krLeroy": {
+    "label": "A Formally Verified Compiler Back-end",
+    "url": "https://oamonitor.ireland.openaire.eu/rpo/rcsi/search/publication?pid=10.1007%2Fs10817-009-9155-4"
+  },
+  "krOdd": {
+    "label": "A machine-checked proof of the odd order theorem",
+    "url": "https://research.vu.nl/en/publications/a-machine-checked-proof-of-the-odd-order-theorem/"
+  },
+  "krKepler": {
+    "label": "A formal proof of the Kepler conjecture - Computational Logic",
+    "url": "https://cl-informatik.uibk.ac.at/research/publications/publications-2017/a-formal-proof-of-the-kepler-conjecture"
+  },
+  "knight": {
+    "label": "AN EXPERIMENTAL EVALUATION OF THE ASSUMPTION",
+    "url": "https://people.cs.rutgers.edu/~uli/cs673/papers/EvaluationMultiVersionProgramming86.pdf#page=1"
+  },
+  "barr": {
+    "label": "The Oracle Problem in Software Testing: A Survey | IEEE Journals & Magazine | IEEE Xplore",
+    "url": "https://ieeexplore.ieee.org/document/6963470"
+  },
+  "kodkod": {
+    "label": "Kodkod: A Relational Model Finder",
+    "url": "https://groups.csail.mit.edu/sdg/pubs/2007/tacas07-torlak-jackson.pdf#page=1"
+  },
+  "biere": {
+    "label": "# Symbolic model checking without BDDs",
+    "url": "https://cca.informatik.uni-freiburg.de/biere/talks/Biere-HerbrandAward-talk.pdf#page=6"
+  },
+  "munafo": {
+    "label": "A manifesto for reproducible science",
+    "url": "https://www.nature.com/articles/s41562-016-0021"
+  },
+  "chow": {
+    "label": "On optimum recognition error and reject tradeoff | IEEE Journals & Magazine | IEEE Xplore",
+    "url": "https://xplorestaging.ieee.org/document/1054406/"
+  },
+  "jia": {
+    "label": "An Analysis and Survey of the Development of Mutation Testing | IEEE Journals & Magazine | IEEE Xplore",
+    "url": "https://xplorestaging.ieee.org/document/5487526"
+  },
+  "quick": {
+    "label": "QuickCheck: A lightweight tool for random testing of Haskell programs",
+    "url": "https://research.chalmers.se/en/publication/?id=237427"
+  },
+  "metamorphic": {
+    "label": "A Survey on Metamorphic Testing",
+    "url": "https://idus.us.es/items/a8835a99-987a-4841-8f14-a4a824507ebd"
+  },
+  "silverman": {
+    "label": "The Arithmetic of Elliptic Curves | Springer Nature Link",
+    "url": "https://link.springer.com/book/10.1007/978-0-387-09494-6"
+  },
+  "ogg": {
+    "label": "Celebratio Mathematica — Ogg — Complete Bibliography",
+    "url": "https://celebratio.org/Ogg_AP/article/1052/"
+  },
+  "tate": {
+    "label": "Algorithm for determining the type of a singular fiber in an elliptic pencil. - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Algorithm_for_determining_the_type_of_a_singular_fiber_in_an_elliptic_pencil."
+  },
+  "seCrem": {
+    "label": "ALGORITHMS FOR MODULAR ELLIPTIC CURVES",
+    "url": "https://johncremona.github.io/book/amec.html"
+  },
+  "seEc": {
+    "label": "Elliptic Curve Data, verified GitHub revision a86863f0b7e10496cc45169a3c0b8ff3d55d298a",
+    "url": "https://github.com/JohnCremona/ecdata/commit/a86863f0b7e10496cc45169a3c0b8ff3d55d298a | https://johncremona.github.io/ecdata/"
+  },
+  "seReli": {
+    "label": "LMFDB - Reliability of elliptic curve data over $\\Q$ (reviewed)",
+    "url": "https://www.lmfdb.org/knowledge/show/rcs.rigor.ec.q"
+  },
+  "bsd": {
+    "label": "Notes on elliptic curves. II.",
+    "url": "https://www.degruyterbrill.com/document/doi/10.1515/crll.1965.218.79/html"
+  },
+  "cassels": {
+    "label": "Arithmetic on curves of genus 1. VIII. On conjectures of Birch and Swinnerton-Dyer. - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Arithmetic_on_curves_of_genus_1._VIII._On_conjectures_of_Birch_and_Swinnerton-Dyer."
+  },
+  "grosszagier": {
+    "label": "Heegner points and derivatives of L-series - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Heegner_points_and_derivatives_of_%5C%28L%5C%29-series"
+  },
+  "sieve": {
+    "label": "LMS J. Comput. Math. 13 (2010) 272–306",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/29EFF630FD2859F8C79DFD48E1A33926/S1461157009000187a.pdf/the-mordell-weil-sieve-proving-non-existence-of-rational-points-on-curves.pdf#page=1"
+  },
+  "saturation": {
+    "label": "Saturation of Mordell-Weil groups of elliptic curves over number fields — Sage 9.4 Reference Manual: Elliptic curves",
+    "url": "https://doc-gitlab.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/saturation.html"
+  },
+  "siksek": {
+    "label": "Infinite descent on elliptic curves - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Infinite_descent_on_elliptic_curves"
+  },
+  "rump": {
+    "label": "Verification of positive definiteness - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Verification_of_positive_definiteness"
+  },
+  "comp": {
+    "label": "Computing Heights on Elliptic Curves - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Computing_Heights_on_Elliptic_Curves"
+  },
+  "silverman90": {
+    "label": "Silverman, Joseph H. (1990) The difference between the Weil height and the canonical height on elliptic curves. Mathematics of Computation, 55 (192) 723-743 doi:10.1090/s0025-5718-1990-1035944-5",
+    "url": "https://www.mindat.org/reference.php?id=15643334"
+  },
+  "height": {
+    "label": "Height difference bounds for elliptic curves over number fields - ScienceDirect",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0022314X05000788"
+  },
+  "stoll": {
+    "label": "LMS J. Comput. Math. 19 (Special issue A) (2016) 391–405",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B0FC77ECD1B5A0F4FD8A848D3671EDF4/S1461157016000139a.pdf/computing-canonical-heights-on-elliptic-curves-in-quasi-linear-time.pdf#page=1"
+  },
+  "moore": {
+    "label": "Introduction to Interval Analysis | Front Matter",
+    "url": "https://epubs.siam.org/doi/abs/10.1137/1.9780898717716.fm"
+  },
+  "mePARI": {
+    "label": "User's Guide to Pari/GP",
+    "url": "https://pari.math.u-bordeaux.fr/pub/pari/manuals/2.17.2/users.pdf#page=1"
+  },
+  "meWiles": {
+    "label": "Annals of Mathematics, 141 (1995), 443-551",
+    "url": "https://jontallen.ece.illinois.edu/Public/Wiles-Fermat.95.pdf#page=1"
+  },
+  "meBCDT": {
+    "label": "On the modularity of elliptic curves over Q: Wild 3-adic exercises",
+    "url": "https://kclpure.kcl.ac.uk/portal/en/publications/on-the-modularity-of-elliptic-curves-over-q-wild-3-adic-exercises/"
+  },
+  "meDok": {
+    "label": "Computing Special Values of MotivicL-Functions - MaRDI portal",
+    "url": "https://portal.mardi4nfdi.de/wiki/Publication%3A4828766"
+  },
+  "meQuad": {
+    "label": "Numerical integration in arbitrary-precision ball arithmetic",
+    "url": "https://oskar-bordeaux.fr/handle/20.500.12278/193363?locale-attribute=en"
+  },
+  "cmi": {
+    "label": "The Millennium Prize Problems - Clay Mathematics Institute",
+    "url": "https://www.claymath.org/resource/book-title-the-millennium-prize-problems/"
+  },
+  "cmiupdate": {
+    "label": "Millennium Prize Problems Update - Clay Mathematics Institute",
+    "url": "https://www.claymath.org/news/millennium-prize-problems-update-2/"
+  },
+  "shannon": {
+    "label": "A Mathematical Theory of Communication",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1948.tb01338.x/full | https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1948.tb00917.x"
+  },
+  "bennett": {
+    "label": "Logical Reversibility of Computation | IBM Journals & Magazine | IEEE Xplore",
+    "url": "https://ieeexplore.ieee.org/abstract/document/5391327"
+  },
+  "jcs": {
+    "label": "JSON Canonicalization Scheme (JCS)",
+    "url": "https://www.rfc-editor.org/info/rfc8785/"
+  },
+  "sha": {
+    "label": "Secure Hash Standard:",
+    "url": "https://www.nist.gov/publications/secure-hash-standard-0"
+  },
+  "cook": {
+    "label": "The complexity of theorem-proving procedures",
+    "url": "https://apice.unibo.it/bin/view/Publication/TheoremprovingStoc1971?display=info&mode=data"
+  },
+  "hatcher": {
+    "label": "Algebraic Topology Book",
+    "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+  }
+}

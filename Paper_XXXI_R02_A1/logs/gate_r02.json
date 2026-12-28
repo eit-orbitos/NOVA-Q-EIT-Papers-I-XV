@@ -1,0 +1,134 @@
+{
+  "profile_root": "975e53b38d8b27d6a092b930fb55d7d8edc5dda25de923e7d7a74e92c737ab6e",
+  "profile_positive": 1,
+  "verified_voxels": 4224,
+  "snapshot_mutation_isolated": true,
+  "cases": [
+    {
+      "case": "fake_source",
+      "R01_with_replaced_anchor": "ACCEPT",
+      "R02_with_replaced_anchor": "REJECT"
+    },
+    {
+      "case": "fake_statement",
+      "R01_with_replaced_anchor": "ACCEPT",
+      "R02_with_replaced_anchor": "REJECT"
+    },
+    {
+      "case": "fake_run",
+      "R01_with_replaced_anchor": "ACCEPT",
+      "R02_with_replaced_anchor": "REJECT"
+    },
+    {
+      "case": "fake_edges",
+      "R01_with_replaced_anchor": "ACCEPT",
+      "R02_with_replaced_anchor": "REJECT"
+    },
+    {
+      "case": "nonstring_run",
+      "R01_with_replaced_anchor": "ACCEPT",
+      "R02_with_replaced_anchor": "REJECT"
+    },
+    {
+      "case": "integer_run",
+      "R01_with_replaced_anchor": "ACCEPT",
+      "R02_with_replaced_anchor": "REJECT"
+    },
+    {
+      "case": "duplicate_key",
+      "R02": "REJECT"
+    },
+    {
+      "case": "whitespace",
+      "R02": "REJECT"
+    },
+    {
+      "case": "bad_utf8",
+      "R02": "REJECT"
+    },
+    {
+      "case": "nonfinite",
+      "R02": "REJECT"
+    },
+    {
+      "case": "overflow_float",
+      "R02": "REJECT"
+    },
+    {
+      "case": "overflow_integer",
+      "R02": "REJECT"
+    },
+    {
+      "case": "nonobject",
+      "R02": "REJECT"
+    },
+    {
+      "case": "deep",
+      "R02": "REJECT"
+    },
+    {
+      "case": "oversize",
+      "R02": "REJECT"
+    },
+    {
+      "case": "malformed",
+      "R02": "REJECT"
+    },
+    {
+      "case": "wrong_anchor",
+      "R02": "REJECT"
+    },
+    {
+      "case": "voxel_mutation",
+      "R02": "REJECT"
+    },
+    {
+      "case": "voxel_rehash",
+      "R02": "REJECT"
+    },
+    {
+      "case": "duplicate_space_key",
+      "R02": "REJECT"
+    },
+    {
+      "case": "wrong_archive_anchor",
+      "R02": "REJECT"
+    },
+    {
+      "case": "packet_not_dict",
+      "R02": "REJECT"
+    },
+    {
+      "case": "missing_packet_hash",
+      "R02": "REJECT"
+    },
+    {
+      "case": "wrong_relation",
+      "R02": "REJECT"
+    },
+    {
+      "case": "missing_frame",
+      "R02": "REJECT"
+    },
+    {
+      "case": "address (True, 0, 0, 0, 0)",
+      "R02": "REJECT"
+    },
+    {
+      "case": "address (1, 0, 8, 0, 0)",
+      "R02": "REJECT"
+    },
+    {
+      "case": "address (1, 0, 0, 0, -1)",
+      "R02": "REJECT"
+    },
+    {
+      "case": "address (1, 0, 0, 0, 100000)",
+      "R02": "REJECT"
+    },
+    {
+      "case": "address (2, 1, 0, 0, 0)",
+      "R02": "REJECT"
+    }
+  ]
+}

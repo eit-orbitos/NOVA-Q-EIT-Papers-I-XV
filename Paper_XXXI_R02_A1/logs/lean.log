@@ -1,0 +1,15 @@
+'ProofMemory.uniform_implies_pointwise' does not depend on any axioms
+'ProofMemory.swap_countermodel' does not depend on any axioms
+'ProofMemory.inverse_forward' depends on axioms: [propext]
+'ProofMemory.forward_inverse' depends on axioms: [propext]
+'ProofMemory.forward_injective' depends on axioms: [propext]
+'ProofMemory.missing_proof' does not depend on any axioms
+'ProofMemory.rolePass_binds' does not depend on any axioms
+'ProofMemory.unknown_rejected' does not depend on any axioms
+'ProofMemory.wrong_claim_rejected' does not depend on any axioms
+'ProofMemory.zero_artifact_rejected' does not depend on any axioms
+'ProofMemory.invariant_iterates' does not depend on any axioms
+'ProofMemory.observable_obstruction' does not depend on any axioms
+'ProofMemory.reject_preserves_commit' does not depend on any axioms
+'ProofMemory.commit_collision' does not depend on any axioms
+'ProofMemory.attempts_distinct' does not depend on any axioms

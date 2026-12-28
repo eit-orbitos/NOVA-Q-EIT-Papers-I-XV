@@ -1,0 +1,10 @@
+source/negative/FalseAddress.lean
+source/negative/FalseAddress.lean:2:54: error: tactic 'decide' proved that the proposition
+  0 + 8 * 1 + 64 * 0 = 1 + 8 * 0 + 64 * 0
+is false
+EXPECTED REJECTION
+source/negative/FalseQuantifier.lean
+source/negative/FalseQuantifier.lean:2:52: error: tactic 'decide' proved that the proposition
+  ∃ b, ∀ (a : Bool), a = b
+is false
+EXPECTED REJECTION

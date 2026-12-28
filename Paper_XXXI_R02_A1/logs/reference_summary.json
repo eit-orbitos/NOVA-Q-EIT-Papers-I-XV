@@ -1,0 +1,17 @@
+{
+  "records": 106,
+  "counts": {
+    "LOCAL_PIN_MATCH": 33,
+    "METADATA_MATCH": 69,
+    "METADATA_CORRECTED": 4,
+    "PARTIAL_PIN_UNVERIFIED": 0
+  },
+  "internal_doi_resolution_unverified": 20,
+  "scope": "Bibliographic identity and local pins only. Full-text review and mathematical reproof are outside the scope.",
+  "direct_link_failure_not_doi_invalidity": true,
+  "doi_bearing_references": 63,
+  "linked_doi_identifiers": 64,
+  "verified_ecdata_commit": "a86863f0b7e10496cc45169a3c0b8ff3d55d298a",
+  "reference_50_doi_in_r02": "10.1090/mcom/3077",
+  "internal_doi_scope": "The 20 DOI identifiers supplied by local records retain their R02 resolution status. An unresolved public lookup gives no publication verdict."
+}

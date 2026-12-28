@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: article
+title: "Holographic Evidence Memory for the Millennium Problems: A typed five-coordinate archive, statement fidelity, and finite cross-domain checks"
+version: "R02-A1"
+message: "Please cite the versioned Zenodo preprint and acknowledge the specific code or dataset used."
+authors:
+  - family-names: Mladenovski
+    given-names: Toni
+    orcid: "https://orcid.org/0009-0009-8343-662X"
+  - family-names: Mladenski
+    given-names: Mihail
+doi: "10.5281/zenodo.25700889"
+url: "https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXXI_R02_A1"
+date-released: "2026-12-27"

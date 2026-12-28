@@ -1,0 +1,10 @@
+'AuditR02.address_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditR02.address_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditR02.address_bound' depends on axioms: [propext, Quot.sound]
+'AuditR02.rebind_source_rejected' does not depend on any axioms
+'AuditR02.rebind_statement_rejected' does not depend on any axioms
+'AuditR02.rebind_run_rejected' does not depend on any axioms
+'AuditR02.wrong_edge_rejected' does not depend on any axioms
+'AuditR02.missing_slot_rejected' does not depend on any axioms
+'AuditR02.failed_slot_rejected' does not depend on any axioms
+'AuditR02.preserved_query' does not depend on any axioms

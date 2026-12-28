@@ -1,0 +1,3 @@
+BSD: 46 rows, exact rational minors 251 each by two algorithms; 92 extra Arb precision-row runs
+Exact quotient enclosures: 46 ; corrupted certificate inputs rejected: 5
+RH: 12 ; YM: 192 finite eigenvalue inclusions; NS: 20

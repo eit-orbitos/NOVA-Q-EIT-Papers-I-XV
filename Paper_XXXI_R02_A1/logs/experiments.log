@@ -1,0 +1,11 @@
+bsd 46 PASS
+quantifier 4 PASS
+rh 12 PASS
+ym 10 PASS
+ns 40 PASS
+topo_hodge 16 PASS
+panel recount {'rows': 64, 'singleton': 398, 'binary': 16352, 'inequivalent': 32, 'one_element': 7, 'H02_decisions': 23}
+witness 4 of 8
+gate 126 + 6 rejected
+triples each direction 16777216
+frames {'frames': 10, 'voxels': 4224, 'archive_root': '0b50d62b8ed7003a2ec6ae713b4fe1668c44e14f1626506e1030c816a3458255', 'space_root': '56e9163d1293dabeb68e2983a9b9774ebf9097cb1ac1017a6a1998f3356c3337'}
