@@ -5,6 +5,10 @@ December 22, 2026 · 18 preprints · Collection V0.2-R02-ND1 with Paper XVIII R0
 
 [Papers I–XV, collected volume](EIT_Papers_I_XV.pdf) · [Index of I–XV and XVIII, including the earlier Paper II R02-A2](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
 
+**[Atlas V0.3.1 · 23,711 selected models](atlas_v031/README.md)** · [Six additions](atlas_v031/tables/six_additions.csv) · [Rebuild](atlas_v031/atlas_v031.py) · [Original V0.3 dataset](https://doi.org/10.5281/zenodo.25701841)
+
+The Gram supplement extends the 23,705 earlier models with six known seven-point examples under reported N < 900 billion. The eight-point control is outside that window. The data support finite rank lower bounds. The original collection and calculator retain their historical scope.
+
 [**Offline BSD calculator (ZIP)**](downloads/03_BSD_Atlas_Calculator.zip) · [Instructions and examples](calculator/README.md) · All 23,661 selected models in Atlas V0.2 · [Software DOI 10.5281/zenodo.25511563](https://doi.org/10.5281/zenodo.25511563)
 
 [**Paper II R03 · Conductor below 1,000,000**](Paper_II_R03/Paper_II_R03_N1M.pdf) · [Audit results and code](Paper_II_R03/README.md) · [DOI 10.5281/zenodo.25303922](https://doi.org/10.5281/zenodo.25303922)
