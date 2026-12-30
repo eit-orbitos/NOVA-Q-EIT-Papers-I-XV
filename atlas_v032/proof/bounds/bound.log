@@ -1,0 +1,8 @@
+R7-382623908456 height > log 6 cutoff 30 affine x 8 max step 1 enlargement 3 remaining index <= 96 odd primes needed 23 covered
+R7-536670340706 height > log 6 cutoff 120 affine x 28 max step 1 enlargement 3 remaining index <= 119 odd primes needed 29 covered
+R7-814434447535 height > log 6 cutoff 353 affine x 49 max step 2 enlargement 3 remaining index <= 106 odd primes needed 26 covered
+R7-858426129202 height > log 6 cutoff 653 affine x 56 max step 3 enlargement 9 remaining index <= 98 odd primes needed 24 covered
+R7-896913586322 height > log 6 cutoff 83 affine x 19 max step 1 enlargement 1 remaining index <= 91 odd primes needed 23 covered
+R7-898281620938 height > log 6 cutoff 265 affine x 51 max step 2 enlargement 1 remaining index <= 91 odd primes needed 23 covered
+R8-249649566346838 height > log 16 cutoff 147 affine x 16 max step 1 enlargement 1 remaining index <= 86 odd primes needed 22 covered
+PASS all seven index bounds in primitive closures. Identification with the full free group requires matching rank upper bounds.

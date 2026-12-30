@@ -1,0 +1,73 @@
+{
+  "version": "0.3.2",
+  "date": "2026-12-30",
+  "source_archive_sha256": "81147b7ea13390587264174b5685340589b8dd148b9c56eabf13109f22874ca4",
+  "verification": "V8 JavaScript, exact rational and integer checks. Native outputs checked from archive.",
+  "atlas": {
+    "npoints": 71290,
+    "ids": 23711,
+    "coef": 23711,
+    "dims": {
+      "3": 23640,
+      "4": 21,
+      "5": 20,
+      "6": 24,
+      "7": 6
+    },
+    "cat": {
+      "below": 10320,
+      "split": 9535,
+      "above": 3856
+    },
+    "control": 249649566346838
+  },
+  "bases": {
+    "triples": 5,
+    "primeListCoverage": 148,
+    "models": 6,
+    "control": 249649566346838,
+    "nativeDigest": "34e08ab12e7802e39655ba719eb68cb7f3ef15a48c811528b5eb415045f76054"
+  },
+  "witnesses": {
+    "rows": 2650,
+    "mat": 371,
+    "rej": 21,
+    "counts": 2575,
+    "byModel": [
+      [
+        382623908456,
+        371
+      ],
+      [
+        536670340706,
+        371
+      ],
+      [
+        814434447535,
+        371
+      ],
+      [
+        858426129202,
+        371
+      ],
+      [
+        896913586322,
+        371
+      ],
+      [
+        898281620938,
+        371
+      ],
+      [
+        249649566346838,
+        424
+      ]
+    ]
+  },
+  "viewers": {
+    "test_mode": "JavaScript with simulated DOM",
+    "english_checks": 376,
+    "macedonian_checks": 12
+  },
+  "fresh_native_runs": []
+}

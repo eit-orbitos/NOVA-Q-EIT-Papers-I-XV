@@ -5,6 +5,12 @@ December 22, 2026 · 18 preprints · Collection V0.2-R02-ND1 with Paper XVIII R0
 
 [Papers I–XV, collected volume](EIT_Papers_I_XV.pdf) · [Index of I–XV and XVIII, including the earlier Paper II R02-A2](index.csv) · [Read the BSD Local Study](local_R01/EIT_BSD_Local_R01_EN.pdf) · [Македонско резиме](local_R01/EIT_BSD_Local_R01_MK.pdf)
 
+**[Atlas V0.3.2 · Six exact rank-seven bases in 23,711 selected models](atlas_v032/README.md)** · [Version DOI](https://doi.org/10.5281/zenodo.25778260) · [Updated results](atlas_v032/tables/six_additions.csv) · [Ordered bases](atlas_v032/tables/six_bases.json)
+
+[**Download Atlas V0.3.2 · English and Macedonian offline viewers, data, code and evidence**](https://raw.githubusercontent.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/main/atlas_v032/Atlas_V032_Public.zip) · [SHA-256](atlas_v032/Atlas_V032_Public.zip.sha256) · [Симни го македонскиот прегледувач](https://raw.githubusercontent.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/main/atlas_v032/Atlas_V032.html)
+
+V0.3.2 preserves the first 23,705 records and corrects four of the six final bases. The separate rank-eight control remains outside the Atlas. The following V0.3.1 links and scope describe the earlier release.
+
 **[Atlas V0.3.1 · 23,711 selected models](atlas_v031/README.md)** · [V0.3.1 DOI](https://doi.org/10.5281/zenodo.25765277) · [Six additions](atlas_v031/tables/six_additions.csv) · [Rebuild](atlas_v031/atlas_v031.py) · [Original V0.3 dataset](https://doi.org/10.5281/zenodo.25701841)
 
 [**Download the V0.3.1 offline viewer (ZIP)**](https://raw.githubusercontent.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/main/viewer_v031/MW_Atlas_V031_Gram_900B.zip) · [Open and verify the viewer](viewer_v031/README.md) · [Atlas DOI for all versions](https://doi.org/10.5281/zenodo.25701840)

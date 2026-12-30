@@ -1,0 +1,65 @@
+{
+  "atlas_rows": 23711,
+  "basis_changes": [
+    "R7-382623908456",
+    "R7-536670340706",
+    "R7-814434447535",
+    "R7-858426129202"
+  ],
+  "cap_classification": {
+    "above": 3856,
+    "below": 10320,
+    "split": 9535
+  },
+  "conductor_exclusive_bound": 900000000000,
+  "control_directory": "control",
+  "control_in_atlas": false,
+  "exact_rank_table": "tables/six_additions.csv",
+  "exact_rank_updates": {
+    "R7-382623908456": 7,
+    "R7-536670340706": 7,
+    "R7-814434447535": 7,
+    "R7-858426129202": 7,
+    "R7-896913586322": 7,
+    "R7-898281620938": 7
+  },
+  "largest_conductor": 898281620938,
+  "sha256": {
+    "control/outside_control.json": "604a75b66f83d1999acedf3f6aae2baf7dd55516708c390c3f1404319b5b71e2",
+    "control/outside_rank8.csv": "ce9c201fcfa7a93319de209bb99c5e99bc21c4fac2944c13eccb8628a7f8108e",
+    "control/outside_rank8.json": "7dfe8edcc4e5129eecdd7006d2e8745fe880e023b8c9a13a843bd2040bd485b7",
+    "tables/Gram_23711.csv": "e42bb51e249046694dd8b1bb177008957c3e03bcb00721972a77e08182ed6a4f",
+    "tables/points_23711.jsonl": "c8ac5b45d17ff935a95f36d3c17346a9158b48343059f2181cee24f149db0cee",
+    "tables/six_additions.csv": "9f50f79484fb1064e325d610e2561e00642d7f95951056cf40baaa60e2b36fba",
+    "tables/six_bases.json": "794753f6e68e5c51fe7575904da367c99b53063a498563f48a88a9862a0c24bf",
+    "tables/six_certificates.jsonl": "3b8542133727e40272be6dcf20f869cf572ef3b38378250bd549b1b234f5f8c9"
+  },
+  "source_sha256": {
+    "R01": "1c8ba7160683675ffb3d0752d14321424fc8b3208c93cb5502a0634a0aa49670",
+    "R02": "8d8215d2def71a3f12a137a6dc3df25c314410fe8450c2d99b532f4948cfdac5",
+    "V0.3": "e44ecb1ced75674a4e5c49e6061921c871d43d19c2673f59e59976aba79368ad",
+    "V0.3.1": "2123354765e11a26d97e14fe543607888fc02fccac7892cd6857afd15078e662"
+  },
+  "status": "PUBLIC",
+  "tuple_lengths": {
+    "3": 23640,
+    "4": 21,
+    "5": 20,
+    "6": 24,
+    "7": 6
+  },
+  "unchanged_prefix_rows": 23705,
+  "unchanged_prefixes": {
+    "tables/Gram_23711.csv": {
+      "bytes": 4494566,
+      "sha256": "89f1dcf40bcc8efcfb1379cb000880408feb15f9e011e4921dcabedebac9cee8"
+    },
+    "tables/points_23711.jsonl": {
+      "bytes": 1971214,
+      "sha256": "44343df19047968a9879605922f275bf9db2fdaebe6e95539446234569f1544d"
+    }
+  },
+  "version": "0.3.2",
+  "distribution": "V0.3.2 public edition",
+  "doi": "10.5281/zenodo.25778260"
+}

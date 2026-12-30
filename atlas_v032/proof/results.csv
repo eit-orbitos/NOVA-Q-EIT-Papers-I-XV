@@ -1,0 +1,8 @@
+model,scope,conductor,lower,mwrank_upper,GP_upper,GP_no_points_upper,algebraic_rank,selmer2_dimension,torsion_order,original_at_3,original_index,original_saturated_at_all_odd_primes,odd_primes_tested,largest_tested_odd_prime,residual_index_bound,final_index,final_saturated_all_primes,first_point_x,first_point_y,regulator_lower,regulator_upper,original_cap,final_cap
+R7-382623908456,atlas,382623908456,7,7,7,7,7,7,1,FAIL,3,NO,53,251,96,1,YES,82,-278,479.88824577514603,479.88824577514608,split,below
+R7-536670340706,atlas,536670340706,7,7,7,7,7,7,1,FAIL,3,NO,53,251,119,1,YES,64,88,747.62054615688336,747.62054615688341,split,split
+R7-814434447535,atlas,814434447535,7,7,7,7,7,7,1,FAIL,3,NO,53,251,106,1,YES,121,197,584.49806430504510,584.49806430504516,split,below
+R7-858426129202,atlas,858426129202,7,7,7,7,7,7,1,FAIL,9,NO,53,251,98,1,YES,168,-226,507.99968803264390,507.99968803264394,above,below
+R7-896913586322,atlas,896913586322,7,7,7,7,7,7,1,PASS,1,YES,53,251,91,1,YES,-154,480,434.62258648404291,434.62258648404298,below,below
+R7-898281620938,atlas,898281620938,7,7,7,7,7,7,1,PASS,1,YES,53,251,91,1,YES,-37,1117,436.41344289974349,436.41344289974355,below,below
+R8-249649566346838,control,249649566346838,8,8,8,8,8,8,1,PASS,1,YES,53,251,86,1,YES,-270,4832,4242.55153529952439,4242.55153529952505,below,below

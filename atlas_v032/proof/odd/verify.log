@@ -1,0 +1,10 @@
+CPython 3.12.16 bound 251 odd primes 53
+R7-382623908456 original full ranks 52 of 53 original unsaturated [3] 3-primary index 3 enlargement tested 53 negatives 4
+R7-536670340706 original full ranks 52 of 53 original unsaturated [3] 3-primary index 3 enlargement tested 53 negatives 4
+R7-814434447535 original full ranks 52 of 53 original unsaturated [3] 3-primary index 3 enlargement tested 53 negatives 4
+R7-858426129202 original full ranks 52 of 53 original unsaturated [3] 3-primary index 9 enlargement tested 53 negatives 5
+R7-896913586322 original full ranks 53 of 53 original unsaturated [] 3-primary index 1 enlargement tested 0 negatives 3
+R7-898281620938 original full ranks 53 of 53 original unsaturated [] 3-primary index 1 enlargement tested 0 negatives 3
+R8-249649566346838 original full ranks 53 of 53 original unsaturated [] 3-primary index 1 enlargement tested 0 negatives 3
+Distinct good-reduction counts 2575
+PASS verification of all supplied witnesses, including explicit failures of original 3-saturation

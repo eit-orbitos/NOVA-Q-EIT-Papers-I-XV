@@ -1,0 +1,8 @@
+sage 10.10 descent {'arithmetic': True, 'elliptic_curve': True, 'linear_algebra': True, 'number_field': True, 'polynomial': True, 'other': True}
+382623908456 7 1 7 7 7 7
+536670340706 7 1 7 7 7 7
+814434447535 7 1 7 7 7 7
+858426129202 7 1 7 7 7 7
+896913586322 7 1 7 7 7 7
+898281620938 7 1 7 7 7 7
+249649566346838 8 1 8 8 8 8
