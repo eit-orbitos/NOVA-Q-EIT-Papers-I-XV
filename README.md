@@ -7,6 +7,8 @@ December 22, 2026 · 18 preprints · Collection V0.2-R02-ND1 with Paper XVIII R0
 
 **[Atlas V0.3.1 · 23,711 selected models](atlas_v031/README.md)** · [V0.3.1 DOI](https://doi.org/10.5281/zenodo.25765277) · [Six additions](atlas_v031/tables/six_additions.csv) · [Rebuild](atlas_v031/atlas_v031.py) · [Original V0.3 dataset](https://doi.org/10.5281/zenodo.25701841)
 
+[**Download the V0.3.1 offline viewer (ZIP)**](https://raw.githubusercontent.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/main/viewer_v031/MW_Atlas_V031_Gram_900B.zip) · [Open and verify the viewer](viewer_v031/README.md) · [Atlas DOI for all versions](https://doi.org/10.5281/zenodo.25701840)
+
 The Gram supplement extends the 23,705 earlier models with six known seven-point examples under reported N < 900 billion. The eight-point control is outside that window. The data support finite rank lower bounds. The original collection and calculator retain their historical scope.
 
 [**Offline BSD calculator (ZIP)**](downloads/03_BSD_Atlas_Calculator.zip) · [Instructions and examples](calculator/README.md) · All 23,661 selected models in Atlas V0.2 · [Software DOI 10.5281/zenodo.25511563](https://doi.org/10.5281/zenodo.25511563)
@@ -90,7 +92,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 | [Atlas index](atlas/Atlas_V02_index.csv) | Invariants, traces, identifiers and tags |
 | [5D records, gzip](coordinates/coordinates_5d.csv.gz) and [6D examples](coordinates/coordinates_6d.csv) | Scenario table and separate worked examples |
 | [Certificates](witnesses/README.md) | Tests modulo 2 for the added models |
-| [Manifest](SHA256SUMS.txt) | SHA-256 for every distributed file except the root manifest |
+| [Manifest](SHA256SUMS.txt) | SHA-256 for the listed collection files and the V0.3.1 viewer |
 
 ### Scientific Papers 1–18
 
@@ -117,7 +119,7 @@ The local deductions await independent mathematical review. Reproducing the fini
 
 ## 3. Reproducibility and verification
 
-Extract the archive and work from the directory containing this README. The following checks use **Python 3.11 or later** and the standard library. The first command uses GNU coreutils.
+For the original collection, extract its archive and work from the directory containing this README. The full repository has additional releases outside the archive manifest. For the V0.3.1 viewer, use the [separate instructions](viewer_v031/README.md#verification). The following checks use **Python 3.11 or later** and the standard library. The first command uses GNU coreutils.
 
 ```bash
 sha256sum -c SHA256SUMS.txt
