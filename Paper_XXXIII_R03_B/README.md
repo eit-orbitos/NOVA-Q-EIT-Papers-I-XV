@@ -8,6 +8,10 @@
 
 A summary can preserve a SAT decision while losing the information needed to recover a satisfying assignment. We characterize when a single answer works for all records sharing a summary, derive the exact supplementary bit cost for finite inputs and separate decision, witness recovery and record replay with three examples.
 
+## Hologram poster
+
+[View the poster and download the PDF, PNG and SHA-256 checksums](poster/) · [Poster DOI 10.5281/zenodo.25820923](https://doi.org/10.5281/zenodo.25820923)
+
 ## Files
 
 - [Preprint and general-CNF supplement](Paper_XXXIII_R03-B_01_Witness_Recovery.zip)
