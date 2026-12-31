@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these checks."
+type: software
+title: "Finite SAT checks for Witness Recovery from Summaries and Typed Certificate Verification for SAT"
+authors:
+  - family-names: Mladenovski
+    given-names: Toni
+    orcid: "https://orcid.org/0009-0009-8343-662X"
+  - family-names: Mladenski
+    given-names: Mihail
+version: "R03-B"
+date-released: "2026-12-30"
+url: "https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXXIII_R03_B"
+preferred-citation:
+  type: generic
+  title: "Witness Recovery from Summaries and Typed Certificate Verification for SAT"
+  authors:
+    - family-names: Mladenovski
+      given-names: Toni
+      orcid: "https://orcid.org/0009-0009-8343-662X"
+    - family-names: Mladenski
+      given-names: Mihail
+  doi: "10.5281/zenodo.25810057"
+  publisher:
+    name: Zenodo
+  version: "R03-B"
+  year: 2026
