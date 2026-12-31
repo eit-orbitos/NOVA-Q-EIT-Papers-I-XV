@@ -10,7 +10,9 @@ A summary can preserve a SAT decision while losing the information needed to rec
 
 ## Hologram poster
 
-[View the poster and download the PDF, PNG and SHA-256 checksums](poster/) · [Poster DOI 10.5281/zenodo.25820923](https://doi.org/10.5281/zenodo.25820923)
+[Two-QR edition with the PDF, both PNGs and SHA-256 checksums](poster/2QR/) · [DOI 10.5281/zenodo.25821333](https://doi.org/10.5281/zenodo.25821333)
+
+[First edition with the PDF, PNG and SHA-256 checksums](poster/) · [Poster DOI 10.5281/zenodo.25820923](https://doi.org/10.5281/zenodo.25820923)
 
 ## Files
 

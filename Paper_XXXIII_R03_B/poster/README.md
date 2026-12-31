@@ -3,6 +3,10 @@
 **NOVA Q / EIT · R03-B · 30 December 2026**  
 [Toni Mladenovski](https://orcid.org/0009-0009-8343-662X) and Mihail Mladenski
 
+[Two-QR edition, R03-B-2QR](2QR/) · [DOI 10.5281/zenodo.25821333](https://doi.org/10.5281/zenodo.25821333)
+
+## First edition
+
 [Poster on Zenodo](https://doi.org/10.5281/zenodo.25820923) · DOI `10.5281/zenodo.25820923`  
 [Paper XXXIII](https://doi.org/10.5281/zenodo.25810057) · DOI `10.5281/zenodo.25810057`
 
