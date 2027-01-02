@@ -1,0 +1,2332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[top=2.4cm,bottom=2.5cm,left=2.2cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{RGB}{14,78,87}
+\definecolor{rust}{RGB}{142,54,9}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Sharp index thresholds for square-order recovery from a BSD quotient}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Rheading}[2]{\subsection*{#2}}
+\newcommand{\Rmod}{\cite{mod}}
+\newcommand{\Rtrap}{\cite{trap}}
+\newcommand{\Rarb}{\cite{arb}}
+\newcommand{\Rpari}{\cite{pari}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\usepackage{array,listings,accsupp}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\parskip}{4pt plus .8pt minus .7pt}
+\raggedbottom
+\setcounter{secnumdepth}{2}
+\definecolor{novateal}{RGB}{14,78,87}
+\newcommand{\RunLeanA}{Three core modules checked}
+\newcommand{\RunAxioms}{passed}
+\newcommand{\EE}{\mathrm{e}}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EIThead}[1]{\section*{\color{ink}#1}\vspace{-3pt}}
+\newcommand{\EITpage}{\clearpage}
+\newcommand{\Dvd}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=2223}\mid\EndAccSupp{}}}
+\newcommand{\NDvd}{\mathrel{\BeginAccSupp{method=hex,unicode,ActualText=2224}\nmid\EndAccSupp{}}}
+\hypersetup{pdfauthor={Toni Mladenovski and Mihail Mladenski},pdfsubject={Elliptic curves, conditional BSD recovery and computational verification},pdfdisplaydoctitle=true}
+\newcommand{\DOIlink}{\href{https://doi.org/10.5281/zenodo.25890997}{10.5281/zenodo.25890997}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{novateal!30},literate={≤}{{$\le$}}1{≥}{{$\ge$}}1{∧}{{$\land$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{¬}{{$\neg$}}1{∣}{{$\mid$}}1{→}{{$\to$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{·}{{$\cdot$}}1}
+\begin{document}
+{\small\sffamily\color{ink}\bfseries NOVA Q / EIT \quad BIRCH AND SWINNERTON-DYER RESEARCH \quad XXXIV\hfill R05}\par\smallskip
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright Sharp index thresholds for square-order\\recovery from a BSD quotient\par}
+\medskip
+{\sffamily\large Toni Mladenovski and Mihail Mladenski}\par
+{\small Independent researchers, Woodland Park, NJ 07424, USA. Equal contributions.\par
+Correspondence to Toni Mladenovski \quad\href{mailto:info@eitnetworks.org}{info@eitnetworks.org}\par
+\textbf{ORCID} \href{https://orcid.org/0009-0009-8343-662X}{0009-0009-8343-662X} (T. Mladenovski)\quad
+\textbf{Preprint DOI} \DOIlink\par}
+\smallskip
+\textbf{Abstract.} A regulator computed on a full-rank subgroup changes the leading-term quotient in the Birch and Swinnerton-Dyer formula by the square of an unknown index. We determine the exact error threshold for isolating the diagonal square at a prescribed index. A determinant enclosure, a lower bound for heights on the full lattice and joint reduction maps then constrain the possible indices. We formalize the two matrix and lattice implications in Lean. For 46 elliptic curves over the rationals we evaluate Taylor coefficients of prescribed orders three through six by shifted Mellin quadrature in Arb and direct differentiation in PARI/GP. Both methods use PARI for local arithmetic. We check this shared input by reconstructing 73,048 Dirichlet coefficients from point counts and the Euler factors. All 46 high-precision decimal cells lie in the computed enclosures. All 251 lower-order enclosures contain zero, leaving exact vanishing open. The conclusions about the order of the Tate--Shafarevich group depend on the stated arithmetic assumptions and the leading-term formula.
+\par\smallskip
+\textbf{Keywords}\quad elliptic curves, Mordell--Weil lattices, canonical height, saturation, interval arithmetic, formal verification
+
+\textbf{Mathematics Subject Classification (2020)}\quad 11G05, 11G40, 11Y40, 65G20\par
+\par\smallskip\textbf{Reading guide.} The main text gives the proofs and comparisons. Appendices A and B record the 46 models and 144 paths. Appendices C and D give the height and analytic tables. Appendix E reproduces the discrete proof in Lean. The online resources supply all executable tests.\par
+\section{The observation and its limits}
+Let $E/\mathbb Q$ be an elliptic curve, $T=E(\mathbb Q)_{\rm tors}$ and $L=E(\mathbb Q)/T$. Write $S$ for a subgroup of full rank $r$ in $L$, with index $m$. Use the pairing convention specified below. The regulator satisfies $R_S=m^2R_L$. For period $\Omega$, product $C$ of finite Tamagawa factors and $t=\#T$, write
+\[
+ Q_S=\frac{L^{(r)}(E,1)t^2}{r!\,\Omega C R_S}.
+\]
+Assume the analytic rank is $r$, the Birch and Swinnerton-Dyer (BSD) leading-term identity is valid with the chosen normalizations, and the Tate--Shafarevich group is finite of order $k^2$. Then $Q_S=k^2/m^2$. We study a centered error bound $|Q_S-1|\le e/D$ with integral $0<e<D$. These assumptions are distinct from the numerical calculation of the coefficient. For background on heights and the pairing see \cite{silver,ps}.
+
+\textbf{Scope of the result.} Our aim is to make the dependencies of the index test explicit. Even at zero observational error every positive diagonal pair $(k,m)=(m,m)$ is compatible. We first determine exactly which precision suffices at a prescribed index. The lattice calculation and reduction maps then yield a separate finite test. Spectral perturbation and Hermite's inequality are classical inputs. The formal proofs make their use in the recovery implication explicit.
+
+\textbf{Place in the BSD research programme.} Our numerical question continues two earlier comparisons of regulators and relative factors. We reuse data recorded in \href{https://doi.org/10.5281/zenodo.25699273}{Paper II} and \href{https://doi.org/10.5281/zenodo.25703591}{Paper III}. The companion study on saturation (Paper XXXV) supplied the height and prime records. Here we regenerate the lower bounds from the equations and check the reduction chains against the supplied points. The supporting data make these tests independent of access to the companion text.
+
+\section{Related work in the BSD programme}
+
+\subsection*{Which part of the leading term is observed?}
+
+The numerical investigations of Birch and Swinnerton-Dyer
+\cite{bsdI,bsd} brought two questions together. The first asks for the
+order of vanishing at the central point. The second asks for an
+arithmetic interpretation of the first nonzero Taylor coefficient.
+Our input includes the proposed order $r$. Even when a computation
+separates $A_r$ from zero, it still has to account for every lower
+coefficient. The difference matters for a sample concentrated in
+ranks five and six.
+
+The curve of conductor $5077$ illustrates how the questions separate.
+Zagier discusses its modular parametrization \cite{zagier}, while
+Buhler, Gross and Zagier investigate the rank-three leading term
+\cite{meBGZ}. On this row our numerical target is $L^{(3)}(E,1)/6$.
+For comparison, the Gross--Zagier formula relates a first derivative
+to a Heegner height in its own setting \cite{grosszagier}. Proofs for
+specific curves of analytic rank zero or one \cite{miller} and
+Iwasawa-theoretic computations \cite{iwasawa} show how extra arithmetic
+information can enter a verification. The higher-order interval
+calculation below supplies none of those additional premises.
+
+The square assumption also has a separate origin. The pairing on the
+finite Tate--Shafarevich group of an elliptic curve supplies it, and
+Poonen and Stoll explain the subtleties for more general polarized
+varieties \cite{ps}. Computing a pairing on explicit representatives,
+as in Fisher's work on binary quartics \cite{fisher}, would provide
+information inaccessible to an interval for $Q_S$. In particular,
+observing that an interval contains both $m^2$ and $m^2+1$ tells us
+about its resolution alone.
+
+\subsection*{The choice of models and the meaning of rank}
+
+A curve chosen for high rank at small conductor presents a different
+sampling problem from a quadratic twist chosen within a fixed family.
+Elkies and Watkins \cite{elkies} study the former, and Watkins and
+coauthors \cite{twists} study the latter. In this paper the 46
+equations form a fixed comparison set. The identifier must specify the equation, point list and rank label. Data organised by conductor
+\cite{seSW,seCrem}, by height \cite{seBal}, or through linked modular
+and arithmetic records \cite{seProj} provide complementary ways of
+checking identifiers. Even an exact match of the equation would leave
+the choice of subgroup to be verified.
+
+Counting curves with a fixed conductor \cite{seBrSi} and enumerating
+curves with prescribed primes of bad reduction \cite{seCL,best} require
+different completeness arguments. Here there is no exhaustion claim.
+The rank distributions in computational samples
+\cite{seBM,seBek}, their proposed explanations \cite{seWat,sePPVW},
+and random models of Selmer groups \cite{sePR} concern populations.
+Even the average-rank results obtained through binary quartics and
+ternary cubics \cite{seBS2,seBS3} depend on the family and its ordering.
+Xiao treats a conductor ordering with rational 2-torsion
+\cite{seXiao}, and Phillips gives a conditional average analytic
+rank bound over number fields \cite{phillips}. None yields a rank
+certificate for a specified row of Appendix A.
+
+\subsection*{From local information to an index}
+
+The Weierstrass invariants and the reduction map follow the standard
+elliptic-curve conventions \cite{silver,advanced}. The conductor
+depends on reduction, including wild ramification \cite{ogg,tate}.
+Even the frequencies of reduction types depend on how models are
+counted \cite{sadek}. This is why the 13 skipped places appear explicitly
+in the local comparison. At a good place, point enumeration and a
+quadratic-character sum use the same equation. The Hasse bound
+\cite{meHasse} constrains the resulting trace. The structure of the
+finite group \cite{finite} determines how much information a reduction
+map can preserve beyond that count.
+
+For a prime $p$, a reduction can detect a nonzero class modulo $p$.
+The converse inference from local divisibility to rational divisibility
+is a different problem \cite{dz,dp}, with a particularly instructive
+prime-power case at 4 \cite{paladino}. Our criterion uses the safe
+direction. A global relation would survive every reduction. One
+nonzero image rules it out. Explicit halving criteria \cite{descent}
+and the Mordell--Weil sieve \cite{sieve} give related uses of
+divisibility and congruences, with different objects being tested.
+
+A separate argument has to bound the rank of the ambient group.
+The descent methods of Simon \cite{simon}, Schaefer and Stoll
+\cite{schaefer}, and Cremona and coauthors \cite{nDescent} explain
+how coverings or Selmer data can enter that step. Fisher and Sills
+\cite{fisherSills} study local solubility and heights on coverings.
+In our comparison a rank bound enters as a separate computational
+input. If it is withdrawn, the saturation argument still concerns
+the rational span of the supplied points.
+
+Cassels's study of the BSD formula under isogeny \cite{cassels} and
+the local comparisons of Dokchitser and Dokchitser \cite{dd} explain
+why the factors in Appendix B must be transported together. Rational
+torsion and prime-degree isogenies impose different constraints
+\cite{mazur,seMaz}. Kenku bounds the size of a rational isogeny class
+\cite{seKen}, and Chiloyan and Lozano-Robledo describe its
+isogeny--torsion graph \cite{seChi}. The 144 paths in our calculation
+check multiplication along supplied edges. Matching products can
+expose an inverted ratio, while a shared absolute normalization error
+can cancel on every path.
+
+\subsection*{Heights, lattice determinants and interval error}
+
+The height machine and the quadratic form attached to the canonical
+height \cite{hs,silver} explain the importance of choosing a
+normalization. Computing the height of a known point \cite{comp,stoll}
+does not in general find the shortest vector. Height-difference estimates
+\cite{silverman90,cps} address the additional task of bounding the
+search outside a finite region. Cremona and Siksek
+\cite{csFloor} address the specific problem of certifying a lower bound
+for the canonical height of every nontorsion rational point. The relation between uniform
+lower bounds and discriminant or conductor hypotheses
+\cite{hindrySilverman,langHeight} motivates a curve-specific approach.
+In our height calculation, bounds on a quartic over each chart come from the
+range enclosure property of Bernstein coefficients \cite{bernstein}.
+Siksek's approach to infinite descent \cite{siksek} explains how a
+positive height floor can be converted into a finite index problem.
+
+For a square integral basis matrix $V$, the invariant factors of
+its Smith form multiply to $|\det V|$ \cite{cohen,stanley}. The
+Gram determinant therefore scales by the square of that index.
+For the opposite inequality, the geometry of numbers
+\cite{cassGeom,hermite} bounds the shortest squared length in terms
+of the covolume. With the quadratic-form convention
+\cite{serre,conway}, the regulator is the square of the covolume.
+Keeping these two squares distinct gives the exponent in Theorem 8.
+
+The spectral argument in Theorem 7 uses the positive square root of
+a matrix and the eigenvalue bounds for symmetric perturbations
+\cite{horn,bhatia}. The normalized matrix is a perturbation of the
+identity. Elementwise determinant bounds \cite{brent} and estimates
+using the trace and Frobenius norm \cite{rumpPerturb} offer alternatives
+when more information about the perturbation is available.
+The comparison here retains a single upper bound on the largest
+entrywise error.
+
+The elimination calculation needs positive pivots
+\cite{golub}. Stability of a floating-point factorization
+\cite{higham} and verification of positive definiteness \cite{rump}
+answer different questions. To enclose every matrix allowed by the
+input, we use interval inclusion at each update
+\cite{moore,neumaier}. Rump's analyses of verified computation
+\cite{rumpVerification} and determinant enclosures \cite{rumpDet}
+explain why the representation of an interval matrix affects the
+resulting width. Our comparison measures the effect on the integer
+cutoff as well as on the determinant itself.
+
+\subsection*{Which computations can independently disagree?}
+
+The modularity results of Wiles and Taylor--Wiles
+\cite{meWiles,meTaylor} and the general theorem over $\mathbb Q$
+\cite{mod} provide the modular setting. Newform theory and the Hecke
+operators \cite{meAL,meDiamond} connect the local factors to Fourier
+coefficients. Computational modular forms \cite{meStein} provide a
+natural source for a future independent check of this shared input.
+The weight-two coefficient bounds are consistent with the general
+theory \cite{meDeligne}. Root numbers constrain parity \cite{meLocal},
+while conditional upper bounds for analytic rank \cite{meBober}
+use information beyond the sign.
+
+Evaluation at the centre \cite{zeroth} is only the order-zero
+instance of our numerical target. Dokchitser's algorithm treats
+values and derivatives of motivic $L$-functions through the functional
+equation \cite{meDok}. Rubinstein surveys computational approaches
+in analytic number theory \cite{meRub}. We compare a shifted Mellin
+integral with direct differentiation in PARI/GP
+\cite{pari}. Dividing by $r!$ before the comparison is essential.
+At order six, an omitted factorial would rescale the result by 720.
+
+The quadrature error analysis uses exponential convergence of the
+trapezoidal rule \cite{trap}. Double-exponential transformations
+\cite{meDouble} and adaptive, self-validating integration
+\cite{mePetras,meQuad} offer other ways to control numerical integrals.
+The present method uses an explicit tail estimate and a strip bound.
+For the gamma factor, precision and series expansion matter together
+\cite{meGamma}. Correct rounding \cite{anMPFR}, endpoint intervals
+\cite{anMPFI} and midpoint--radius balls \cite{arb} provide distinct
+numerical interfaces. The reported enclosures come from the last.
+The real period can be studied through the arithmetic--geometric
+mean \cite{agm} or elliptic integrals \cite{carlson}. Reusing that
+period leaves its normalization outside the two-way coefficient test.
+
+Agreement between two implementations has limited force when they
+share data or algorithms \cite{knight}. Mutation testing
+\cite{demillo,jia} motivates deliberate perturbations of the coefficient,
+while metamorphic testing \cite{metamorphic} motivates scale changes
+with a known mathematical effect. A third form of evidence comes
+from the Lean kernel \cite{krLean4} and the mathematical library
+\cite{krMathlib}. It verifies the implications expressed in the formal
+statements. Applying a verified implication to a concrete row still
+requires evidence for each premise.
+
+
+\section{Which integers can the window select?}
+\textbf{Theorem 1 (sharp recovery).} For a fixed $m\ge2$, $k=m$ is the unique positive integer consistent with the error interval if and only if
+\[
+ em^2<D(2m-1).
+\]
+\textit{Proof.} For $k<m$, $m^2-k^2\ge m^2-(m-1)^2=2m-1$. For $k>m$, $k^2-m^2\ge2m+1$. The strict inequality excludes both sides. At equality or failure, $k=m-1$ is positive and consistent. The diagonal $k=m$ is always consistent. For $m=1$, $k=1$ is unique for any $0<e<D$.
+
+\textbf{Theorem 2 (monotonicity).} If the test holds at $M$, it holds at every $2\le m\le M$. Set $d=M-m$. Direct expansion gives
+\[
+ (2m-1)M^2-(2M-1)m^2=d[2m(m-1)+(2m-1)d]\ge0.
+\]
+Thus $(2m-1)/m^2$ decreases with $m$, and failure at $M+1$ forces failure for all larger indices. Two adjacent integer comparisons certify the full cutoff. Solving $em^2-2Dm+D<0$ gives the upper root $(D+\sqrt{D(D-e)})/e$. Choose the greatest integer strictly below it. Our binary search uses integers only and handles equality exactly.
+
+\textbf{Theorem 3 (rounding consistency).} For a positive integer scale $d$ and two determinants $u,v$ printed in millionths, the intervals $[u-1/2,u+1/2]$ and $d^2[v-1/2,v+1/2]$ intersect if and only if
+\[
+ 2|u-d^2v|\le1+d^2.
+\]
+\textit{Proof.} The distance between interval centers must not exceed their combined radii. All pairs pass. The 46 pairs include 30 with $d=1$, 15 with $d=3$ and one with $d=5$. For example, changing $u=v$ to $u=v+2$ with $d=1$ violates the inequality. This checks rounding consistency. Absolute regulator and saturation require separate evidence.
+
+\textbf{Theorem 4 (ambiguity and transport).} For every positive $m$, $(k,m)=(m,m)$ gives $Q_S=1$. Even exact observation cannot distinguish $(1,1)$ from $(3,3)$. If $P\subseteq S\subseteq L$ and $d=[S:P]$, then $G_P=V^tG_SV$ for a basis change $V$ with $|\det V|=d$. Hence
+\[
+ R_P=d^2R_S,\quad Q_P=Q_S/d^2,\quad [L:P]=d[L:S].
+\]
+This is a statement about changing the lattice. A relative enlargement may be completely certified while $S$ still has an unobserved absolute index.
+\subsection{Asymmetric observations}
+The least gap between any two positive squares is three. The global sufficient criterion $2\epsilon m^2<3$ can be sharpened by the factor $(4m-2)/3$ when the centre is fixed. More generally, for $m\ge2$ and $Q_S\in[1-a,1+b]$ with $a,b\ge0$, uniqueness holds precisely when $am^2<2m-1$ and $bm^2<2m+1$. Each bound excludes the neighbor on its own side. Equality admits that neighbor. Every diagonal pair remains compatible.
+\section{The integer and local tests}
+Let $L=E(\mathbb Q)/T$ with $T=E(\mathbb Q)_{\rm tors}$. Let $S\subseteq L$ have full rank $r\ge1$ and finite index $m$. Write $R_S=\det G_S=m^2R_L$ for the regulator in the chosen height convention. Throughout, $0<e<D$ are integers and $\epsilon=e/D$. A candidate numerator $N\ge1$ belongs to the centered closed window precisely when
+\[
+           |N-m^2|\le \epsilon m^2.
+\]
+Two separate questions arise. Which integers are allowed by the window at a given $m$? Which indices $m$ can occur for the subgroup under examination?
+
+\textbf{Theorem 5 (integer separation).} For $m\ge2$, the following conditions are equivalent.
+\begin{enumerate}
+\item The window contains only the integer $m^2$.
+\item Every positive integer in the window is a square.
+\item $em^2<D$.
+\end{enumerate}
+When $D\le em^2<D(2m-1)$, the only square in the window is $m^2$, while both $m^2-1$ and $m^2+1$ are admissible nonsquares.
+
+\textit{Proof.} If $em^2<D$, the radius in the numerator is less than one. Integrality forces $N=m^2$, which also proves the second condition. Conversely, if $em^2\ge D$, both adjacent integers are admitted, including at equality. They are positive and satisfy
+\[
+ (m-1)^2<m^2-1<m^2<m^2+1<(m+1)^2.
+\]
+Neither is a square. The nearest distinct square is $(m-1)^2$, at distance $2m-1$. This proves the last assertion with the strict upper endpoint. \hfill$\square$
+
+\textbf{Endpoint example.} For $m=3$ and $\epsilon=1/9$ the full set is $\{8,9,10\}$. Only $9$ is a square. At $\epsilon=5/9$, the square $4$ also enters the closed window.
+
+\textbf{Interpretation.} For an elliptic curve with finite Tate--Shafarevich group, the nondegenerate alternating Cassels--Tate pairing implies square order \cite{ps}. Antisymmetry alone would leave a subtlety at 2. A centered interval always admits $m^2$. Admitting a nonsquare as well indicates insufficient numerical separation. It gives no evidence that the actual order is nonsquare and cannot diagnose a defect of the pairing.
+
+\subsection{What the local reductions can exclude}
+
+\textbf{Theorem 6 (joint detection of a prime divisor).} Fix a prime $p$. For a finite set $\mathcal Q_p$ of good reduction primes $q$, use the reductions $\rho_q$ and form the map
+\[
+ \Phi_p:S/pS\longrightarrow
+ \prod_{q\in\mathcal Q_p}
+ \frac{E(\mathbb F_q)}{pE(\mathbb F_q)+\rho_q(T)} .
+\]
+If $\Phi_p$ is injective, then $p\NDvd m$. In words, $p$ does not divide the index. If an independent bound $m\le B$ is available and the test succeeds for every prime $p\le B$, then $m=1$. In the square model with $\epsilon<1$, this also forces $k=1$.
+
+\textit{Proof.} Reduction of a lift to $E(\mathbb Q)$ is well defined in the indicated quotient because changing the lift adds an element of $\rho_q(T)$. Multiples of $p$ vanish there. Suppose instead that $p$ divides $m$ ($p\Dvd m$). The group $L/S$ has an element $x+S$ of order $p$. Thus $x\notin S$ and $px\in S$. The class of $px$ in $S/pS$ is nonzero, since $px=ps$ with $s\in S$ would imply $x=s$ in the torsion-free group $L$. Its image at every $q$ vanishes. This contradicts injectivity. Any $m>1$ with $m\le B$ has a prime divisor at most $B$. Finally, $|k^2-1|<1$ forces $k=1$. \hfill$\square$
+
+\textbf{Direction of divisibility.} Write $n_q=q+1-a_q$. If $p\NDvd n_q$, multiplication by $p$ is invertible on $E(\mathbb F_q)$ and the corresponding target is zero. Such a prime contributes no constraint. The condition $p\Dvd n_q$ is necessary for a nonzero target. It does not imply injectivity \cite{siksek}.
+
+For $T=0$ and $p\Dvd n_q$, the simpler homomorphism $P\mapsto[n_q/p]\rho_q(P)$ kills $pL$. Joint injectivity of these maps is sufficient by the same proof. It suffices to test one representative per projective line in $S/pS$, because nonzero scalar multiples have identical vanishing behavior. The simpler maps can discard information. A surviving line is inconclusive.
+
+\textbf{Residual candidates.} For certified exclusions $\mathcal P$, define
+\[
+ \mathcal A(B,\mathcal P)=
+ \{n\in\mathbb Z:1\le n\le B,\ \gcd(n,\textstyle\prod_{p\in\mathcal P}p)=1\}.
+\]
+Then $m\in\mathcal A(B,\mathcal P)$. For $\mathcal P=\{2,3,5,7\}$, a bound $B\le10$ leaves only 1. With $B=11$, the candidate 11 survives even at $Q_S=1$. This distinguishes local exclusion from a full index certificate.
+
+\section{The determinant and the index}
+
+\textbf{Theorem 7 (spectral perturbation).} Let $A$ be a real symmetric positive definite matrix of size $r$. Suppose $G=A+\Delta$ with $\Delta$ symmetric and $|\Delta_{ij}|\le\delta$. For a certified lower bound $0<\alpha\le\lambda_{\min}(A)$ with $\eta=r\delta/\alpha<1$,
+\[
+ \det A(1-\eta)^r\le\det G\le\det A(1+\eta)^r .
+\]
+Consequently $|\det G-\det A|\le\det A((1+\eta)^r-1)$.
+
+\textit{Proof.} The Frobenius norm bounds the operator norm by $\|\Delta\|_2\le\|\Delta\|_F\le r\delta$. The symmetric matrix $H=A^{-1/2}\Delta A^{-1/2}$ has norm at most $\eta$. Its eigenvalues $\mu_i$ lie in $[-\eta,\eta]$. Since
+\[
+ G=A^{1/2}(I+H)A^{1/2},\qquad
+ \det G=\det A\prod_{i=1}^r(1+\mu_i),
+\]
+each factor is positive and the two-sided estimate follows. The binomial expansion gives $(1+\eta)^r+(1-\eta)^r\ge2$, so the upper deviation also bounds the lower one. \hfill$\square$
+
+\textbf{The cutoff need not increase.} Let $r=6$, $A=I+J$ with $J$ the all-ones matrix and $\delta=10^{-8}$. Here $\lambda_{\min}(A)=1$ and $\det A=7$. The spectral upper excess is $7((1+6\delta)^6-1)<253\delta$.
+
+In the natural interval expansion by permutations, each product has six positive factors with midpoint 1 or 2. For the upper endpoint a positive term takes all upper endpoints and a negative term takes all lower endpoints. Each contributes at least $6(1-\delta)^5\delta$ to the excess by telescoping. The total exceeds $4300\delta$. The same argument bounds the lower deviation from below. Either deviation is at most $720\cdot6\cdot3^5\delta<0.011$. Thus the spectral enclosure is strictly tighter.
+
+Now let the independent numerator factor range over $[7/2,21/2]$ in the quotient by $\det G$. With the wider enclosure the maximum distance from 1 lies in $[1/2,5/9)$, since $7-0.011\le\det G\le7+0.011$. The sharp cutoff $M$ is the largest integer $n\ge1$ satisfying $\epsilon n^2<2n-1$. Here $M=3$ because $7/16<1/2$ and $5/9$ is the threshold at 3. Even an exact determinant at $G=A$ permits $21/(2\cdot7)=3/2$. No valid enclosure can increase $M$ beyond 3. The same example works for every $r\ge6$ with $A=I+J$, numerator $[(r+1)/2,3(r+1)/2]$ and sufficiently small $\delta>0$, since $r!\,r>(r+1)r^2$. Hence no universal gain proportional to $\sqrt{r!}$ follows.
+
+\subsection{Combining the regulator, local tests and precision}
+
+\textbf{Theorem 8 (conditional index bound and recovery).} Suppose the minimum nonzero canonical height on the \emph{full} lattice $L$ is at least $h_0>0$ and $R_S\le U$. Use the Hermite constant for squared length and set $\Gamma_r=\gamma_r^r$. Define
+\[
+ B=\left\lfloor\sqrt{\frac{\Gamma_r U}{h_0^r}}\right\rfloor,
+ \qquad b=\max\mathcal A(B,\mathcal P).
+\]
+Here $\mathcal P$ consists of primes actually excluded by Theorem 6 or another valid certificate. Then $m\le b$. Under the square-order model the single inequality
+\[
+                      eb^2<D(2b-1)
+\]
+forces $k=m$ for every admissible index. It is sharp for the candidate set alone. If $b=1$, then $k=m=1$.
+
+\textit{Proof.} By the definition of $\gamma_r$ \cite{hermite,conway}, the minimum nonzero squared length on $L$ is at most $\gamma_r R_L^{1/r}$. Consequently
+\[
+ h_0^r\le\Gamma_rR_L=\Gamma_r R_S/m^2,\qquad
+ m^2\le\Gamma_r U/h_0^r.
+\]
+In particular $B\ge1$ for consistent inputs. The local exclusions imply $m\in\mathcal A(B,\mathcal P)$. The function $(2x-1)/x^2$ has derivative $-2(x-1)/x^3$ on $x\ge1$. The threshold at $b$ therefore suffices for all smaller indices by Theorem 1 and its $m=1$ case. For $b\ge2$, failure at $b$ admits $k=b-1$ in the numerical model. It need not be realized by a curve. \hfill$\square$
+
+\textbf{Inverse form.} For any integer $m_0\ge2$, it suffices that
+\[
+ U<\frac{h_0^r}{\Gamma_r}m_0^2,\qquad
+ e(m_0-1)^2<D(2m_0-3).
+\]
+The first inequality forces $m<m_0$. The second forces $k=m$. Choosing $m_0=M+1$ uses the sharp cutoff from Theorem 2. The real period enters through the quotient error. It is absent from the lattice inequality.
+
+\textbf{Counterexample to an exponent change.} The condition $U<(h_0^r/\Gamma_r)(D(2m_0-1)/e)^{r/2}$ need not imply $m<m_0$ or $k=m$. Take $L=\mathbb Z^4$ with squared Euclidean length and $S=\operatorname{diag}(1,1,1,4)L$. Then $m=4$, $R_S=16$, $h_0=1$ and $\Gamma_4=4$. Take $m_0=3$, $e/D=1/2$ and $k=3$. For $U=R_S$ the right side is $10^2/4=25>16$, yet $4\ge3$ and $|9/16-1|=7/16\le1/2$. Both proposed conclusions fail in the stated lattice and quotient model. This example makes no claim of elliptic-curve realization.
+\section{The sample and its arithmetic inputs}
+The fixed cohort has one equation of rank 3, one of rank 4, twenty of rank 5 and twenty-four of rank 6. The identifiers, equations, requested orders, enclosures and independent derivatives are in Online Resource 1. The input order $r$ is the algebraic rank label. Online Resource 2 preserves the original inputs. Methods for height differences and finite-index tests are discussed in \cite{cps,siksek,csFloor}. We make no statistical assertion about a wider population.
+
+\textbf{Height convention.} For primitive coordinates $(X:Z)$ put $N_x=\max(|X|,|Z|)$ and
+\[
+ H(P)=\lim_{n\to\infty}4^{-n}\log N_x(x(2^nP)).
+\]
+Diagonal pairing entries are $H(P_i)$, and off-diagonal entries are $(H(P_i+P_j)-H(P_i)-H(P_j))/2$. When using $\widehat h=H/2$, scale $h_0$ by $1/2$ and both $R_S$ and $U$ by $2^{-r}$. The quotient $\Gamma_r U/h_0^r$ is invariant under this consistent change.
+
+For reproducibility we summarize the previous height argument. For the integral Weierstrass invariants $b_i$ and discriminant $\Delta_E$, write
+\[
+ F=X^4-b_4X^2Z^2-2b_6XZ^3-b_8Z^4,\quad
+ G=4X^3Z+b_2X^2Z^2+2b_4XZ^3+b_6Z^4.
+\]
+For a rational point, any $p^d$ dividing $\gcd(F,G)$ must have $p\NDvd Z$. Translate the point to the origin over $\mathbb Z_p$. The translated $b'_6=G(x,1)$ and $b'_8=xG(x,1)-F(x,1)$ are divisible by $p^d$, hence so is $(b'_4)^2$. In particular $p^d\Dvd\Delta_E$. As $a'_6=0$, $b'_6=(a'_3)^2$ and $b'_8=a'_2(a'_3)^2-a'_1a'_3a'_4-(a'_4)^2$, both $a'_3$ and $a'_4$ vanish modulo $p$. Thus $p^2\Dvd\Delta_E$. This bounds the cancellation by $M_\Delta=\prod_{p^v\parallel\Delta_E,\ v\ge2}p^v$.
+
+On the four real unit charts, exact Bernstein coefficients on a finite dyadic cover bound one of $\pm F,\pm G$ below by $2^{-s}$ on each leaf. For $C_E=2^s M_\Delta$ and $N_n=N_x(x(2^nP))$, one gets $N_{n+1}\ge N_n^4/C_E$ and
+\[
+ H(P)\ge\frac{\log(N_n^3/C_E)}{3\cdot4^n}.
+\]
+The case $n=0$ handles $N_0$ beyond the stored box. Inside it, $x=u/d^2$ in lowest terms by the valuation of the Weierstrass equation. Indeed, when $v_p(x)=-a<0$ the right side has valuation $-3a$. Writing $v_p(y)=-b$, one must have $b>a$, since otherwise the left side has valuation at least $-2a$. Now the term $y^2$ dominates there, so $2b=3a$ and $a$ is even. Testing whether $d^6G(x,1)$ is a nonnegative integer square exhausts the rational coordinates. The calculation takes the minimum over all such cases and the exterior. The regenerated certificates match the earlier records on all 46 rows.
+
+With the certified floors $0.668\le h_0\le3.471$ and the saved regulator upper endpoints we use $\Gamma_3=2$, $\Gamma_4=4$, $\Gamma_5=8$ and $\Gamma_6=64/3$ \cite{hermite}. The distribution of the upper bounds before local tests is given below.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Index bound $B$&1&2&3&4&8&9&12&14\\\midrule
+Number of curves&21&15&4&2&1&1&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+Twenty-one rows require no local prime exclusion. Of the 46 necessary model-prime tests on the other 25 rows, 43 occur among the 184 tests at $p=2,3,5,7$. The three remaining tests use $p=11$ on \texttt{NEW-R5-007}, and $p=11,13$ on \texttt{NEW-R6-004}. The last auxiliary primes in their chains are 443, 409 and 503, respectively. All required intersections are empty. This proves saturation in the rational span under the stated arithmetic inputs. The full-group conclusion also uses the algebraic rank bounds checked below.
+
+
+For clarity, taking logarithms of the duplication inequality and summing the resulting geometric series from step $n$ gives the displayed lower bound. In each box the code bounds the logarithm below by $k\log 2$ for the largest integer $k$ with $2^k C_E\le N_n^3$. It replaces $\log 2$ by $693147/10^6$, justified by the first seven positive terms of $2\operatorname{arctanh}(1/3)$. The final floor is rounded down to a multiple of $10^{-3}$.
+\section{Checks of the discrete and local inputs}
+\subsection{Endpoint and stress tests}
+For the closed interval the upper root in Theorem 2 need not be rounded in floating point. In the integral variables we used
+\[
+ M=\left\lfloor\frac{D+\lfloor\sqrt{D(D-e)-1}\rfloor}{e}\right\rfloor .
+\]
+Indeed, above $D/e$ the test is $(em-D)^2<D(D-e)$. The difference of the two integers must be at least one. The value $m=1$ passes and the lower quadratic root lies below one. This gives the formula even at an integral upper root. We separately used integer bisection and checked both adjacent inequalities.
+
+A second implementation enumerated $1\le k<2m$ for $2\le m\le80$, $2\le D\le50$, $1\le e<D$. This covers every positive candidate since $k^2<2m^2$. Of 96,775 triples, 7,448 isolated a unique square and 497 isolated a unique integer numerator. Exactly 24 triples hit the lower adjacent square at equality. All admitted that square, as the closed endpoint requires. The full grid represents 773 different rational tolerances and 61,067 different pairs of index and tolerance. There were no disagreements with the strict inequality. The grid tests the implementation. The proof applies to all indices.
+
+\subsection{Local exclusions and the index calculation}
+For each good prime $5\le q\le101$ we compare enumeration of affine pairs, including the extra point at infinity in the total, with the discriminant character sum and \texttt{ellap}. For odd $q$ the number of roots of the quadratic in $y$ is one plus the quadratic character of its discriminant. For the 46 equations, all 1,091 good places agree. Thirteen bad places are excluded from this particular comparison. The group orders tell us which primes can contribute to Theorem 6. Excluding a divisor then requires the images of the specified points.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$ & Closed by $101$ & Open at $101$ & Largest closing $q$\\
+\midrule
+2&44&2&131\\3&45&1&109\\5&30&16&199\\7&7&39&373\\
+\midrule Total&126&58&373\\\bottomrule
+\end{tabular}\end{center}
+
+For every recorded generator we checked its equation over the rationals, recomputed the reduced points and tested the projective lines in the source. The ordered point lists and the prime chains are in Online Resource 2. Every one of the 184 original chains closes by $q=373$. The three further chains at 11 and 13 in the preceding calculation close by 503. Replacing the first generator by its $p$-multiple kills its image in every retained reduction. This leaves its coordinate line undetected in each of the 187 controls.
+
+We recomputed the 46 height floors from the equations with no generators as input. There are 20,071,670 coprime numerator--denominator pairs in the finite searches, leaving 2,731 distinct $x$-coordinates counted by curve. Each dyadic covering and each height calculation reproduced the recorded certificate. The regulator upper endpoints are reused. A separate \texttt{ellrank(E,0)} calculation gave matching upper and lower ranks on all 46 equations, and \texttt{elltors} returned order one in each case. The saturation comparison at bound 15 is a numerical check of the height ratios. The argument for the index uses the prime exclusions and the explicit bounds.
+
+\subsection{Sensitivity to the determinant enclosure}
+For the saved Gram intervals we compared the full permutation expansion, Theorem 7 with $\alpha=1/\|A^{-1}\|_\infty$, interval $LDL^{\mathsf T}$, and the recorded regulator interval. The inverse is rational, the midpoint has positive elimination pivots and symmetry gives $\|A^{-1}\|_2\le\|A^{-1}\|_\infty$. In the interval elimination we required positive lower endpoints at every pivot and enclosed each trailing update
+$G_{ij}-G_{ik}G_{jk}/G_{kk}$ and the pivot product by outward rounding on the $2^{-256}$ grid.
+
+For $[l,u]$ enclosing the quotient, set $D=10^{40}$ and $e=\lceil D\max(|l-1|,|u-1|)\rceil$. The old coefficient is kept fixed for this experiment. We vary only the denominator and compute the integer cutoff before rounding for display.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cutoff comparison & Larger & Equal & Smaller & Median ratio\\\midrule
+Spectral vs.\ permutation & 7 & 0 & 39 & 0.96168\\
+Interval $LDL^{\mathsf T}$ vs.\ permutation & 46 & 0 & 0 & 1.01444\\
+Interval $LDL^{\mathsf T}$ vs.\ recorded & 11 & 0 & 35 & 0.99877\\
+Intersection vs.\ recorded & 11 & 35 & 0 & 1.00000\\\bottomrule
+\end{tabular}\end{center}
+Only enclosures valid for the same determinant can be intersected. All intersections were nonempty. The largest ratio against the recorded cutoff was $1.68587$ on \texttt{NEW-R5-001}. An empty intersection would require investigating the inputs. The median gain was zero against the recorded interval.
+
+An additional Arb replay used each input Gram matrix in place of the saved determinant at 128, 256 and 512 bits. All 138 determinant balls and 138 resulting quotient balls overlapped their respective recorded intervals. Doubling each output separately broke all 276 comparisons. These checks measure consistency with shared input data.
+
+\subsection{Relative products on the isogeny graph}
+For isogenous endpoints $E,F$ with the same central coefficient and consistently normalised factors we have
+\[
+ \frac{Q_E}{Q_F}=
+ \frac{C_F}{C_E}\frac{\Omega_F}{\Omega_E}
+ \frac{R_F}{R_E}\left(\frac{t_E}{t_F}\right)^2 .
+\]
+The period and regulator in the original edge table are stored in the reverse direction. We inverted these factors for a forward edge and composed exact rational values for 42 paths of length one, 78 of length two, 18 of length three and six of length four. All 144 products equal four, and all 144 cleared integer equalities match the statements in \texttt{Relative.lean}. Omitting the period leaves only 34 products equal to four. Omitting torsion instead leaves 68. The paths share vertices and edges. They give relative checks and cannot determine an absolute regulator or the order of a Tate--Shafarevich group.
+
+\section{Two numerical routes to the Taylor coefficients}
+\subsection{The completed function and its moments}
+For each integral equation with conductor $N$, root number $w$ and requested coefficient order $r$, define
+\[
+ \beta=\frac{2\pi}{\sqrt N},\qquad
+ f(t)=\sum_{n\ge1}a_n e^{-\beta nt},\qquad
+ g(u)=e^u f(e^u),\qquad A_j=[z^j]L(E,1+z).
+\]
+The requested number is $A_r=L^{(r)}(E,1)/r!$. We reserve the term \emph{leading coefficient} for the case where all lower coefficients actually vanish. The calculation takes the integer $r$ as input. A rank inferred from the same calculation could otherwise obscure that distinction.
+
+\textbf{Starting data.} Each analytic driver reads only the model identifier, five integral coefficients and $r$. The comparison stage reads the historical enclosures after both evaluations. The two fresh routes share exact PARI arithmetic on the elliptic curve, including local information used to generate Fourier coefficients. Neither uses an old value of $A_r$, a period, a regulator or the predicted order of a group to compute a new coefficient.
+
+\textbf{Mellin identity.} Modularity \cite{mod}\ gives $g(-u)=w g(u)$. Integration term by term for large real part, followed by continuation, gives
+\[
+ \int_{\mathbb R}g(u)e^{zu}\,du
+ =\beta^{-1-z}\Gamma(1+z)L(E,1+z).
+\]
+In the strip used below the exponential falloff at both ends permits differentiation under the integral. Set
+\[
+ I_j=\int_{\mathbb R}g(u)\frac{u^j}{j!}\,du,\qquad
+ L(E,1+z)=\frac{\beta e^{z\log\beta}}{\Gamma(1+z)}
+           \sum_{j\ge0} I_j z^j .
+\]
+We evaluate all terms through $j=r$ by polynomial multiplication. Multiplication by the constant factor alone would omit contributions from lower moments. A moment with $w(-1)^j=-1$ vanishes by symmetry. This parity statement concerns the completed function. Convolution with the nonconstant multiplier is essential.
+
+\textbf{Implementation.} Each model passed the unchanged minimal-model transformation check. We used \texttt{ellglobalred}, \texttt{ellrootno} and \texttt{ellan}. The two precision settings share an integer vector of sufficient length, regenerated from the equation. A separate derivative evaluation is described below.
+\subsection{A rigorous bound for the Mellin computation}
+Use the shifted mesh $u_k=(k+1/2)h$ with $h=1/H$. Reflection pairs the two half-lines, with no special node at zero. The bound $|a_n|\le d(n)\sqrt n\le2n$ follows from the local Euler factors and the Hasse bound. Here $d(n)$ counts divisors. For $x\ge0$ and $|v|\le1$, $\cos v>1/2$ and
+\[
+ |g(x+iv)|\le 2e^x\sum_{n\ge1}ne^{-n\beta e^x\cos v}
+ \le 8\beta^{-2}e^{-x}.
+\]
+The second step uses $e^{-y}/(1-e^{-y})^2\le y^{-2}$. Reflection gives the bound with $|x|$ on the other half-line. Since $\int_0^\infty e^{-x}(x+1)^j/j!\,dx\le e$, either horizontal boundary has integral norm at most $16e/\beta^2$ after weighting. Apply the strip trapezoid estimate \cite{trap}\ to the translated integrand. Its error is bounded by
+\[
+ E_{\rm strip}=\frac{96}{\beta^2(\exp(2\pi H)-1)}.
+\]
+At $u_k>0$ write $t=e^{u_k}$, $y=\beta t$, $q=e^{-y}$ and take $M=\lceil B_f/y\rceil$ with outward rounding. The error in $g$ before weighting is at most
+\[
+ 2t\sum_{n>M}n q^n
+ =\frac{2tq^{M+1}(1+M(1-q))}{(1-q)^2}.
+\]
+The program adds these bounds with weights $2h u_k^j/j!$. Let $u_*$ be the first omitted positive node, with $y>2B_f$. Splitting the exponential into two halves gives $|g(u)|\le8\beta^{-2}\exp(-B_f-u)$ for the omitted nodes. The inequality $u^j/j!\le 2^j e^{u/2}$ then gives the two-sided tail
+\[
+ E_{{\rm mesh},j}=\frac{16\cdot2^j h\,e^{-B_f-u_*/2}}{\beta^2(1-e^{-h/2})}.
+\]
+We add the three error budgets to the Arb balls before series multiplication \cite{arb}. The settings $(H,B_f,\mathrm{bits})=(16,108,192)$ and $(21,140,256)$ use different nodes and cutoffs. The larger run evaluated 1,221,176,409 Fourier terms across all nodes and curves. Its intervals lie inside their 192-bit counterparts in all 46 cases.
+\subsection{Direct differentiation and comparison}
+The second analytic route uses \texttt{lfun(E,1,r)/r!} in a fresh PARI/GP 2.17.2 process for each row and precision \cite{pari}. We requested 32, 42 and 64 significant digits, corresponding on this build to 128, 192 and 256 working bits. A power-series evaluation on one curve at each order checked the factorial convention.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantities compared & Maximum absolute distance & Row\\\midrule
+GP, 32 vs.\ 42 digits & $4.365291028\,10^{-30}$&31\\
+GP, 42 vs.\ 64 digits & $4.93618\,10^{-40}$&37\\
+GP, 42 digits vs.\ prior center & $4.61750705\,10^{-24}$&39\\
+GP, 64 digits vs.\ new Arb center & $4.23511063\,10^{-48}$&42\\
+\bottomrule
+\end{tabular}
+\end{center}
+The older discrepancy of about $4.6175\,10^{-24}$ arises from the precision of the stored center for \texttt{NEW-R6-017}. Its original radius was $7.01\,10^{-24}$. The first line is the direct comparison between the two requested decimal precisions. A third statistic, the earlier maximum discrepancy between two saved algorithms, was $2.016352403976\,10^{-24}$. The three quantities measure different effects.
+
+Each 64-digit output, even enlarged by half a unit of its last printed digit, lies inside the new 256-bit enclosure. This check concerns decimal rounding. A floating evaluation in GP has no rigorous error bound from the printed digits alone. On rows 1, 2, 3 and 23 of Online Resource 1, a 32- or 42-digit printed point falls outside the much narrower historical ball. Each rounding interval remains compatible with the higher precision evaluation. All 46 unscaled derivatives, sign reversals and deliberate shifts by ten radii fail the new membership test, giving 138 rejected controls.
+
+\textbf{What is established.} Every requested coefficient is positive. All 251 coefficients of lower order across the 46 curves have enclosures containing zero. Thus the analytic order is at most $r$. The analytic order would equal $r$ if the remaining lower derivatives vanished exactly. This last step is open.
+
+In a separate test we recompute $Q_S$ using the new $A_r$ and the saved period and regulator balls. All 46 quotient intervals contain one and all sharp inequalities hold at the respective bounds $B$. This conclusion depends on the other factors in the quotient. For example, a bias in the common period would rescale the quotient for both algorithms while leaving their comparison of Taylor coefficients unchanged.
+\begin{center}
+\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Row&Model&$r$&$A_r$ rounded&Full ball radius\\\midrule
+1&NEW-R3-5077a1&3&$1.731849900119$&$4.32\cdot10^{-54}$\\
+2&234446a1&4&$8.943847395901$&$6.94\cdot10^{-53}$\\
+3&NEW-R5-001&5&$30.285687553865$&$2.07\cdot10^{-51}$\\
+42&NEW-R6-020&6&$218.727877817464$&$5.00\cdot10^{-48}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Selected coefficients.} We show the first row at each of orders 3, 4 and 5 and the widest displayed 256-bit ball for order 6. The radii refer to the unrounded centers in Online Resource 1.
+
+\section{Independent local counts and the shared Fourier input}
+Here $b_n$ denotes the coefficient written $a_n$ in the preceding section. Both analytic evaluations use PARI for local arithmetic. To test this common
+input, we reconstructed the first $1{,}588$ Dirichlet coefficients of each model
+in Python using integer arithmetic only. This cutoff is the shortest of the 46
+vectors supplied to the Arb calculation. 
+
+\textbf{Local counts.}
+For each of the 250 primes $q\le 1{,}588$, the input equation passed at least
+one of $q^4\NDvd c_4$ and $q^{12}\NDvd\Delta$. These tests suffice for local
+minimality by the change of variables formulas \cite{silver}. Write the
+right side as $f(x)=x^3+a_2x^2+a_4x+a_6$. For odd $q$, we tabulated
+$\nu_q(t)=\#\{y\in\mathbb F_q:y^2=t\}$, then computed
+\[
+ C_q=1+\sum_{x\in\mathbb F_q}
+    \nu_q\big((a_1x+a_3)^2+4f(x)\big),\qquad b_q=q+1-C_q .
+\]
+This counts the full projective cubic, including its singular point when present.
+At $q=2$ we tested the four affine pairs directly and added the point at infinity.
+
+\textbf{Reconstruction.}
+Let $g_q=1$ for good reduction and $g_q=0$ otherwise. Expanding the local factor
+$(1-b_qT+g_qqT^2)^{-1}$ and multiplying coefficients at coprime indices gives
+$b_1=1$ and, for $q$ the smallest prime divisor of $qk$,
+\[
+ b_{qk}=b_q b_k-
+ \begin{cases}
+  g_q q b_{k/q},&q\Dvd k,\\
+  0,&q\NDvd k .
+ \end{cases}
+\]
+For example, at $2$ the first model has $C_2=5$ and $b_4=(-2)^2-2=2$.
+The second has bad reduction, $C_2=4$ and $b_4=(-1)^2=1$.
+Using the good reduction rule on the second model would give $-1$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Order $r$ & Models & Cubics & Bad & Matched $b_n$ & Witness uses & Rejected \\
+\midrule
+3 & 1 & 250 & 0 & 1,588 & 12 & 3 \\
+4 & 1 & 250 & 1 & 1,588 & 16 & 4 \\
+5 & 20 & 5,000 & 20 & 31,760 & 405 & 66 \\
+6 & 24 & 6,000 & 30 & 38,112 & 588 & 84 \\
+\midrule
+Total & 46 & 11,500 & 51 & 73,048 & 1,021 & 157 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Comparison.}
+Fresh \texttt{ellan} vectors from PARI/GP 2.17.2 reproduced all 46 SHA-256
+digests stored by the Arb driver. Every reconstructed entry agreed, including
+the 46 normalizations $b_1=1$. This covers the full vector for the first model
+and a prefix for each of the other 45. Reproducing a digest only checks replay
+for the remaining entries. The same counts matched the 1,091 archived good
+traces and the 1,021 group sizes used in 187 local tests at 762 distinct
+model--prime pairs. Group sizes alone do not certify the point images.
+
+\textbf{Controls.}
+For each model, three separate perturbations omitted the point at infinity at
+$2$, reversed a nonzero good trace, or dropped the $q$ term at a good prime
+square. A fourth inserted that term at a bad prime square whenever available
+(19 models). All 157 altered vectors disagreed with GP. These tests check finite input data. They leave the analytic tail estimates and exact vanishing
+as separate issues.
+
+\section{Kernel proofs for Theorems 7 and 8}
+\textbf{The matrix proof.} In \texttt{Theorem7Real.lean}, the theorem \texttt{Paper34Real.theorem7} works over arbitrary finite real matrix dimensions. It takes a positive definite $A$, a symmetric error matrix $\Delta$, an entry bound $\delta$, and a positive lower bound $\alpha$ for every eigenvalue of $A$. The two key estimates are
+\[
+ |x^{\mathsf T}\Delta x|
+ \le\delta\Big(\sum_i|x_i|\Big)^2
+ \le r\delta\sum_i x_i^2,\qquad
+ \alpha\sum_i x_i^2\le x^{\mathsf T}Ax.
+\]
+The code obtains the second inequality by orthogonal diagonalization. The file \texttt{InvLower.lean} proves the lower-eigenvalue estimate used with inverse row sums. With $\eta=r\delta/\alpha<1$ the two inequalities imply
+$(1-\eta)A\preceq G\preceq(1+\eta)A$ and positivity of $G$.
+
+For $0\prec X\preceq Y$, conjugating $Y-X$ by $X^{-1/2}$ gives a positive semidefinite matrix $Z$. Each eigenvalue of $I+Z$ is at least one, so $\det(I+Z)\ge1$. Undoing the conjugation gives $\det X\le\det Y$. The Lean proof derives this comparison and the absolute deviation bound. A second proof in \texttt{Spectral7.lean} uses triangular pivots under explicit factorization laws. The primary real-matrix result is independent of that interface.
+
+\textbf{The lattice proof.} In \texttt{Index8.lean}, \texttt{Paper34T8.index\_theorem8} starts with an integral basis of a free abelian group and an integral basis of a finite-index subgroup. For the coordinate change $V$, the proof obtains
+\[
+ \#(L/S)=|\det V|,\qquad \det(V^{\mathsf T}GV)=\#(L/S)^2\det G.
+\]
+The powered Hermite constant $\Gamma_r=\gamma_r^r$ is the least upper bound of $t^r/\det G$ over positive definite real Gram matrices $G$ and $t\ge0$ satisfying $t\le z^{\mathsf T}Gz$ for every nonzero $z\in\mathbb Z^r$. Instantiation gives $h_0^r\le\gamma_r^r R_L$. The code proves the square-root floor, the maximum residual index by a gcd search and the sharp numerical implication. The inverse is \texttt{inverse\_real}.
+
+\textbf{Scope of the original modules.} The baseline audit covers 504 named theorems across 18 modules. The 46 specializations retain their height and local-exclusion premises. The numerical values of the Hermite constants, the point enumeration, analytic calculation and the leading-term conjecture are outside these kernel proofs.
+
+
+\subsection{Cross-checking the numerical output in Lean}
+The first set of 504 named theorems includes 359 with empty axiom dependencies. The remainder use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} in the recorded audit. We added a separate assertion for each of the 46 rows. The new file has no axiom dependencies. For each row, convert all six rational endpoints to natural numbers on one positive common scale. Write $L$ and $U$ for the lower and upper endpoints on that scale. The superscripts below distinguish the package and the precision.
+\[
+ 0<L^{\rm Arb}_{192}\le L^{\rm Arb}_{256}
+ \le L^{\rm GP}_{64}< U^{\rm GP}_{64}
+ \le U^{\rm Arb}_{256}\le U^{\rm Arb}_{192}.
+\]
+The 64-digit endpoints include half a last decimal unit on each side. Each statement checks these inequalities together with $1\le B\le M$, success at $B$ and $M$, and failure at $M+1$. All 46 passed. Deliberately shifting the first cutoff by one and moving its GP upper endpoint one unit above the enclosing endpoint both produced the expected rejection. The verification starts from the scaled numbers. The translation of the decimal strings and the analytic error estimates are outside this proof.
+
+\textbf{Isolating one source of precision gain.} With the period and regulator intervals held fixed, replacing the historical Taylor input by the 256-bit result raised 42 cutoffs, left four unchanged and lowered none. The median ratio of new to historical $M$ was $126.58847$. The largest ratio, $2183.36803$, occurred on \texttt{NEW-R6-011}. Rows 1, 2, 3 and 23 were unchanged. In particular, this comparison varies the numerator. The earlier determinant comparison varied the denominator. The bound $B$ is unchanged by the new Taylor calculation.
+\section{Interpretation and reproducibility}
+The two central tasks have different arithmetic content. The input subgroup and an independent height lower bound restrict the possible indices. The real determinant theorem controls changes to a regulator bound. Analytical precision restricts a numerator at a fixed index. The separate reductions then remove the surviving index factors. An interval containing one never supplies the missing BSD hypotheses by itself.
+
+\textbf{Remaining mathematical question.} Positivity of the requested coefficient proves only an upper bound on the analytic order. One must prove exact vanishing in lower orders, justify the normalizations and supply the leading-term identity and finiteness hypotheses independently. A proof in the discrete model cannot establish those premises by reusing the same quotient. In particular, none of the numerical coincidences establishes the BSD conjecture.
+    
+\textbf{Online Resource 1.} Per-curve table of equations, requested Taylor degrees, enclosures, numerical derivatives divided by the appropriate factorial, and quotient checks. Decimal fields retain their full displayed precision.
+
+\textbf{Online Resource 2.} Code, proof files, comparison inputs, error components and test transcripts for the two analytical methods, formal proofs and exact rational comparisons. Both numerical drivers derive their coefficients from the equations before the comparison with historical data. The archive includes the scripts and machine-readable records for this check.
+
+\textbf{Online Resource 3.} Reproduction code and records for the direct height search, local tests, directed paths, determinant comparisons, independent Fourier prefixes and 46 additional Lean declarations. The first two resources are the original inputs used unchanged for this new comparison.
+
+\textbf{Reproducibility.} The new calculations used PARI/GP 2.17.2, python-flint 0.9.0 with FLINT 3.6.0 and Lean 4.20.0 with the matching Mathlib release. The original code and inputs are preserved in Online Resource 2. Online Resource 3 contains the additional checks, including the files generated from the table. Recompute the analytic values before comparing with the archived observations. This order of operations prevents a saved value from serving as the new analytic input.
+    
+\textbf{Use of AI in the methods.} The authors provided the research questions, definitions, proposed theorems and directions for testing. They used personally funded access to OpenAI ChatGPT for mathematical analysis, numerical calculations, code, Lean proof development, testing and manuscript drafting. The authors retain responsibility for the mathematical claims, interpretation and text.
+\section*{Statements and Declarations}
+\textbf{Data and code availability.} The preprint and supporting resources are identified by \DOIlink. The previous version has DOI \href{https://doi.org/10.5281/zenodo.25889663}{10.5281/zenodo.25889663}. The project directory contains the numerical records, proofs and scripts.\par
+{\small\url{https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXXIV_R05}}\par
+\textbf{Author contributions.} Toni Mladenovski and Mihail Mladenski report equal contributions (50\% each). They jointly formulated the research questions, definitions and theorem statements, developed the research strategy, designed tests and analysed the results. Their collaboration began in April and included six months of work on these questions.
+
+\textbf{Funding.} The authors paid for the AI tools themselves. This research was self-funded and received no external funding.
+
+\textbf{Competing interests.} Toni Mladenovski owns EIT Networks LLC. The authors declare no other relevant financial or non-financial interests.
+\clearpage\newgeometry{top=2.1cm,bottom=2.1cm,left=2cm,right=2cm,headheight=14pt}\microtypesetup{protrusion=false}
+\pdfbookmark[0]{Appendix A}{sec22}\section*{Appendix A | Curve records 01--02}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{01  NEW-R3-5077a1\hfill\small Rank 3}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -7, 6]  /  5077}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 336 / -5400 / 5077}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 3 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [4.151687983086933049884175683507286299771628256569776105193741654721188 +/- 4.31e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [1.731849900119300689791975085060152844954392729 +/- 4.34e-46]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [0.417143558758383969817119544618 +/- 7.01e-31]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [0.417143558758383969817119544618 +/- 7.01e-31]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000000 +/- 1.91e-30]}\\
+Rounded u / v & {\ttfamily\scriptsize 417144 / 417144; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=19043725671; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1050214666264397271888216751869}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 19043725671 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 1050214666264397271888216751869}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 1047120418848167539267015706805}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -4 & -4 & -7 & -6 & -6 & -2 & 0 & 0 & -8\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -9 & -9 & -11 & -2 & -12 & -8 & -14 & 9 & -2 & 11 & 6 & 4\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{02  234446a1\hfill\small Rank 4}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -79, 289]  /  234446}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 3801 / -232605 / 468892}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 4 / 3 / 2 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [2.972671847263335536001777300800367103745465478516128167305855673178755 +/- 3.77e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [8.94384739590088904641759168346833061221419929 +/- 7.35e-45]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [13.5391039944775557668574412705 +/- 9.13e-29]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [1.50434488827528397409527125228 +/- 7.92e-30]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000000 +/- 7.15e-30]}\\
+Rounded u / v & {\ttfamily\scriptsize 13539104 / 1504345; twice residual = 2}\\
+e / D & {\ttfamily\scriptsize e=71490737280; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 279756521766843359095372865623}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 71490737280 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 279756521766843359095372865623}\\
+Closing $p\to q$ & {\small $2\to 23$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 279720279720279720279720279719}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -5 & -6 & -6 & -6 & -8 & -6 & -6 & -4 & -11 & -9 & -4\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -8 & -10 & 0 & -7 & -7 & -13 & -8 & 10 & -3 & -6 & 7 & 0\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 03--04}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{03  NEW-R5-001\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -79, 342]  /  19047851}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 3792 / -295704 / -19047851}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [2.047640789705516420618159783573401086270462198711896476158460614307052 +/- 2.11e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [30.285687553864516827653776000040613140467396 +/- 5.13e-43]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [14.790527570131128481500792169 +/- 3.49e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [14.790527570131128481500792169 +/- 3.49e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000000 +/- 3.91e-29]}\\
+Rounded u / v & {\ttfamily\scriptsize 14790528 / 14790528; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=390251360759; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 51249020531541500371862896820}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 390251360759 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 51249020531541500371862896820}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -4 & -6 & -5 & -6 & -8 & -4 & -9 & -10 & -12 & -8 & -4\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -8 & -8 & -7 & -1 & -14 & -8 & -14 & -4 & -11 & -10 & -14 & -6\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{04  NEW-R5-002\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, 0, 0, -22, 219]  /  20384311}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 1057 / -190801 / -20384311}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.821816978563058124397524562039839809299370280734780237648484235419088 +/- 3.75e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [41.94123423742094485930952573 +/- 8.41e-27]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [23.021650764557984791863471967 +/- 2.97e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [23.021650764557984791863471967 +/- 2.97e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 2.44e-28]}\\
+Rounded u / v & {\ttfamily\scriptsize 23021651 / 23021651; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=2432205143263; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 8222990587532588518779778445}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 206146915263 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 97018187123897618290406753792}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -5 & -5 & -6 & -7 & -4 & -6 & -10 & -8 & -11 & -8 & -9\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -7 & 0 & -9 & -10 & -8 & -9 & 0 & -2 & -16 & 1 & -18 & -18\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 05--06}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{05  NEW-R5-003\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -247, 1476]  /  22966597}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 11856 / -1275480 / 22966597}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 3 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [2.144975101629461382088669062014091527107640967594541379666077401222248 +/- 1.30e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [29.65621113044817603001158958 +/- 8.30e-27]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [124.43309946641089401736625383 +/- 5.15e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [13.825899940712321557485139315 +/- 1.95e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000000 +/- 3.13e-28]}\\
+Rounded u / v & {\ttfamily\scriptsize 124433099 / 13825900; twice residual = 2}\\
+e / D & {\ttfamily\scriptsize e=3129341385914; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 6391121176495901946691171126}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 205696586741 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 97230587618756757462670006200}\\
+Closing $p\to q$ & {\small $2\to 31$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -5 & -7 & -4 & -8 & -9 & -6 & -6 & 0 & -9 & -10\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -- & -9 & -9 & -11 & -10 & -6 & -14 & 0 & -2 & -12 & -17 & -17\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{06  NEW-R5-004\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -415, 3481]  /  34672310}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 19929 / -2917917 / -346723100}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 4 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.690316820624193063965325135903874034374422842546184687855047511393733 +/- 2.69e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [54.0098204781733897798393811 +/- 1.72e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [7.9881208982806062274980073540 +/- 7.39e-29]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [7.9881208982806062274980073540 +/- 7.39e-29]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000000 +/- 4.51e-28]}\\
+Rounded u / v & {\ttfamily\scriptsize 7988121 / 7988121; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=4507966517662; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 4436590183543055206435664271}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 109660349620 / 3}\\
+New cutoff $M$ & {\ttfamily\scriptsize 182381326243304019843594585832}\\
+Closing $p\to q$ & {\small $2\to 37, 3\to 101$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -- & -5 & -6 & -7 & -7 & -8 & -8 & -9 & -6 & -8 & -9 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -7 & -10 & -12 & -10 & 0 & -11 & -17 & -- & -12 & -14 & 4 & 6\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 07--08}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{07  NEW-R5-005\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 0, -532, 4420]  /  37396136}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 25536 / -3818880 / 1196676352}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 3 / 4 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.507391382340156310955591294489636595645367038596274972402797099893751 +/- 3.55e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [62.2174932327857045962836147 +/- 2.13e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [92.86862152312476710232444884 +/- 2.73e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [10.318735724791640789147160982 +/- 1.42e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000000 +/- 5.20e-28]}\\
+Rounded u / v & {\ttfamily\scriptsize 92868622 / 10318736; twice residual = 4}\\
+e / D & {\ttfamily\scriptsize e=5190632519852; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 3853094959719910600421111446}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 167407540078 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 119468931869385472805991493101}\\
+Closing $p\to q$ & {\small $2\to 59$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -5 & -5 & -6 & -8 & -8 & -6 & -6 & -6 & -10 & -9 & -4\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & 0 & -6 & -6 & -2 & -6 & -12 & -11 & -17 & -9 & -6 & 2 & -14\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{08  NEW-R5-006\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 0, -625, 6099]  /  48012824}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 30016 / -5449600 / -1536410368}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 4 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.486692930234753447376558001061046781403007177479582591198096440334981 +/- 4.47e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [74.6915986161384052223753441 +/- 5.38e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [12.560024517696530816844931926 +/- 5.00e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [12.560024517696530816844931926 +/- 5.00e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 1.33e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 12560025 / 12560025; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=13263310668544; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1507919138728545688660157314}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 707130250037 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 28283332524599982388802912407}\\
+Closing $p\to q$ & {\small $2\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -5 & -6 & -6 & -6 & -6 & -6 & -3 & -5 & -10 & -10 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -10 & -11 & -12 & -7 & -16 & -12 & 2 & -8 & -15 & -6 & 2 & -9\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 09--10}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{09  NEW-R5-007\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -1117, 13026]  /  53149343}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 53616 / -11254680 / 15891653557}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 4 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.203669314403880235743768266218989208451751635923869442977113848852779 +/- 3.48e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [37.0970570778192715049803157 +/- 5.96e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [7.7049935214539524901405348677 +/- 3.72e-29]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [7.7049935214539524901405348677 +/- 3.72e-29]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 2.82e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 7704994 / 7704994; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=28110145563071; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 711486888430577865909481806}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 54475512168 / 12}\\
+New cutoff $M$ & {\ttfamily\scriptsize 367137438530562325451214287332}\\
+Closing $p\to q$ & {\small $2\to 19, 3\to 71, 5\to 73, 7\to 131, 11\to 443$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -- & -8 & -8 & -- & -5 & -8 & -5 & -6 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -9 & -4 & -8 & -14 & -11 & -6 & -11 & -16 & 0 & -12 & -7 & 0\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{10  NEW-R5-008\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -2037, 35806]  /  53155881}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 97776 / -30936600 / -12916879083}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 3 / 4 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.265671863814525584865230584759062798362253668631688544586500171460425 +/- 1.77e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [57.1826519936778484197161331 +/- 4.30e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [101.654283913693310795757220942 +/- 9.43e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [11.294920434854812310639691216 +/- 3.10e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 1.25e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 101654284 / 11294920; twice residual = 8}\\
+e / D & {\ttfamily\scriptsize e=12487844633131; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1601557401422083818490577709}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 463558988503 / 3}\\
+New cutoff $M$ & {\ttfamily\scriptsize 43144455174059399420917111181}\\
+Closing $p\to q$ & {\small $2\to 23, 3\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -5 & -6 & -5 & -8 & -4 & -6 & -7 & -10 & 2 & -10 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -10 & -12 & -14 & -12 & -10 & 1 & -15 & -12 & 4 & 5 & -7\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 11--12}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{11  NEW-R5-009\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -1234, 16624]  /  54285434}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 59241 / -14096565 / 5319972532}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 6 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.355096010874722528909683461577519885886790612105026128276796295147662 +/- 1.90e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [58.6317542880289497553138884 +/- 3.94e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [7.2112669283831536888525736231 +/- 8.18e-29]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [7.2112669283831536888525736231 +/- 8.18e-29]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 1.10e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 7211267 / 7211267; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=10917250423587; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1831963106460348862926122072}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 135647120096 / 3}\\
+New cutoff $M$ & {\ttfamily\scriptsize 147441390468486367532353865801}\\
+Closing $p\to q$ & {\small $2\to 43, 3\to 29$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -- & -6 & -7 & -6 & -7 & -7 & -9 & -11 & -10 & -10 & -8\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -6 & -12 & -3 & -12 & -16 & -12 & -1 & -11 & -14 & -6 & -8 & 2\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{12  NEW-R5-010\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -100, 110]  /  55726757}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 4816 / -124120 / 55726757}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.759593393386441139360984419631553862652427749705036488291296765477882 +/- 1.36e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [41.9752979233855113890683520 +/- 5.03e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [23.855112255565803110198038843 +/- 4.35e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [23.855112255565803110198038843 +/- 4.35e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 2.03e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 23855112 / 23855112; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=20295173865245; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 985455957795440314664193546}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 300620422870 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 66529079458612764740935978977}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -3 & -6 & -7 & -5 & -6 & -10 & -7 & -7 & -6 & -8\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -13 & -5 & -10 & -6 & 0 & -7 & 2 & -10 & -9 & -10 & -8 & -2\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 13--14}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{13  NEW-R5-011\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -139, 732]  /  59754491}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 6672 / -632664 / -59754491}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.892522473239467278510208184944464083487260517781164333147507123820225 +/- 7.75e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [41.0090929766553981430995495 +/- 3.39e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [21.669012419418904681623509863 +/- 2.29e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [21.669012419418904681623509863 +/- 2.29e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 1.26e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 21669012 / 21669012; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=12574803422590; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1590482119511388060368223626}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 129878817980 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 153989698328481815768985796554}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -3 & -6 & -5 & -5 & -4 & -6 & -10 & -8 & -2 & -9 & -10\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -12 & 4 & -6 & -12 & 5 & -6 & -4 & -12 & -15 & -14 & -20\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{14  NEW-R5-012\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -169, 930]  /  64921931}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 8112 / -803736 / -64921931}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 3 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.904504557567498687566946733115067208055095391995490154067186050345601 +/- 3.23e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [38.8495854975207642782757175 +/- 4.42e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [183.58909569860394282265880365 +/- 3.50e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [20.398788410955993646962089295 +/- 4.76e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 1.86e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 183589096 / 20398788; twice residual = 8}\\
+e / D & {\ttfamily\scriptsize e=18585341750370; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1076116881176093345389510819}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 389935117896 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 51290584207740480449891178989}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -4 & -5 & -7 & -7 & -4 & -8 & -6 & -8 & -6 & -12 & 2\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -6 & -12 & -15 & -10 & -12 & 12 & 2 & -16 & -6 & -3 & 2 & -8\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 15--16}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{15  NEW-R5-013\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -30, 390]  /  67445803}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 1456 / -345880 / -67445803}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.641812452619062707831077999853030590339492133842321255731867148047026 +/- 2.18e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [43.5314085841525077028544012 +/- 2.62e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [26.514239500809030775582053384 +/- 4.67e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [26.514239500809030775582053384 +/- 4.67e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 7.93e-28]}\\
+Rounded u / v & {\ttfamily\scriptsize 26514240 / 26514240; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=7921035896900; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 2524922277883787783544793948}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 274933157766 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 72744954310030219449001751003}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -5 & -7 & -4 & -5 & -4 & -10 & -6 & -8 & 8 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -6 & -9 & -2 & 2 & -3 & -9 & -9 & -15 & -12 & -9 & -5 & 3\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{16  NEW-R5-014\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -301, 2052]  /  74129723}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 14448 / -1773144 / -74129723}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.936629417676316426148403305568915426531552230420695450911979856166856 +/- 4.22e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [43.7715372690653258383349837 +/- 5.01e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [22.601916954037096576787983963 +/- 5.76e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [22.601916954037096576787983963 +/- 5.76e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 1.89e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 22601917 / 22601917; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=18845314691842; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1061271744570965158369572557}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 431848042112 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 46312586951159524445569057974}\\
+Closing $p\to q$ & {\small $2\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -2 & -5 & -5 & -6 & -2 & -6 & -3 & -10 & -5 & -7 & -10 & -8\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -8 & -6 & -11 & -7 & -12 & 6 & 2 & -8 & 0 & -14 & -8 & -4\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 17--18}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{17  NEW-R5-015\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -457, 3786]  /  84602123}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 21936 / -3271320 / -84602123}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 3 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.928436012542559162551852213276418290081429256893599639315529113458504 +/- 2.27e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [39.8837780422768896415643633 +/- 7.14e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [186.13736729964233454295127694 +/- 4.19e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [20.681929699960259393661252993 +/- 1.47e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 3.05e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 186137367 / 20681930; twice residual = 6}\\
+e / D & {\ttfamily\scriptsize e=30403754557019; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 657813493477989121882251030}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 74942151012 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 266872510728942512889077467836}\\
+Closing $p\to q$ & {\small $2\to 19$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -4 & -3 & -4 & -8 & -8 & -9 & -4 & -12 & -8\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -2 & -9 & -10 & -6 & -2 & -8 & -16 & -7 & -3 & 6 & -17 & 17\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{18  NEW-R5-016\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -112, 20]  /  89284469}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 5392 / -49816 / 89284469}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.639484362101001746977691552827467948357072711349152756489786891249231 +/- 1.35e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [50.2631354661444060931213496 +/- 6.84e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [30.657892583819537147559058173 +/- 6.95e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [30.657892583819537147559058173 +/- 6.95e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 2.31e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 30657893 / 30657893; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=23068614517925; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 866978811599604510365244914}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 381432826834 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 52433871950680382168084718727}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -3 & -6 & -6 & -6 & -3 & -8 & -5 & -8 & -11 & -6 & --\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -4 & -4 & 4 & -8 & -15 & -10 & -11 & -6 & 11 & -9 & -5 & -15\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 19--20}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{19  NEW-R5-017\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -97, 606]  /  100365803}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 4656 / -523800 / -100365803}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.722642645433074934106458182005409328163287576084804732582486300421518 +/- 3.26e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [42.7216039140077350753323619 +/- 5.56e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [24.800038491597576837966945091 +/- 3.02e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [24.800038491597576837966945091 +/- 3.02e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 2.04e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 24800038 / 24800038; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=20328852181400; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 983823376821004916788695597}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 161687529416 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 123695377573261837216419305399}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -3 & -5 & -6 & -5 & -5 & -8 & -5 & -8 & -6 & 0 & -4\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -8 & -12 & -4 & -10 & -4 & -9 & -9 & 2 & 3 & -6 & -- & -12\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{20  NEW-R5-018\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, -1, 1, -82, 622]  /  117138251}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 3952 / -513944 / -117138251}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.665336094606200813369217064557514420043351529882351190148919633955358 +/- 3.42e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [60.8048430648999870481436589 +/- 4.30e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [36.512054991084790368307766634 +/- 6.12e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [36.512054991084790368307766634 +/- 6.12e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 9.56e-28]}\\
+Rounded u / v & {\ttfamily\scriptsize 36512055 / 36512055; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=9558758408339; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 2092321946598433462583975691}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 271561904206 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 73648032696178567316965103958}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -3 & -5 & -7 & -8 & -8 & -5 & -3 & -6 & 2 & -3 & -6\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -9 & -2 & -10 & 2 & -13 & -12 & -8 & -17 & -12 & -13 & -2 & -8\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 21--22}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{21  NEW-R5-019\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -142, 182]  /  161759189}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 6832 / -198424 / 161759189}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.605895780455968225032294661252206359690038693417003611234528606472727 +/- 2.32e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [51.6929463406457610591497893 +/- 6.63e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [32.189477654626119055031831797 +/- 7.37e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [32.189477654626119055031831797 +/- 7.37e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 1.90e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 32189478 / 32189478; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=18979043996541; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 1053793858302086920493304017}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 366727431739 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 54536416610999541303664679985}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -5 & -5 & -4 & -8 & -8 & -6 & -6 & -8 & -7 & -10 & 4\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -4 & -2 & -2 & 1 & -4 & -12 & 6 & -14 & 4 & 11 & -19 & 1\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{22  NEW-R5-020\hfill\small Rank 5}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -37, 636]  /  171637883}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 1776 / -549720 / -171637883}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 5 / 1 / 1 / 1 / -1}\\
+Period & {\ttfamily\scriptsize [1.510237237024653901837482676740569681847039139572161583955306178457204 +/- 2.05e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [50.0617216403360193385045111 +/- 6.89e-26]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [33.148250098086268835988161168 +/- 7.14e-28]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [33.148250098086268835988161168 +/- 7.14e-28]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 2.01e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 33148250 / 33148250; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=20006167585613; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 999691715787813589797142062}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 337006738136 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 59345994417265760304329157354}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 655737704918032786885245901}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -3 & -3 & -5 & -5 & -9 & -3 & 4 & -11 & -2 & -4\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -8 & -10 & -9 & -13 & -8 & -11 & -9 & -16 & -6 & -4 & 12 & -10\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 23--24}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{23  NEW-R6-001\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, 1, 0, -2582, 48720]  /  5187563742}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 123961 / -43023725 / 31125382452}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 4 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.174654657572928449274117427731715617306121444098643219822321704069535 +/- 1.18e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [320.7811634796900043827689547393471875773866 +/- 8.56e-41]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [614.4423922181504473611482687 +/- 3.75e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [68.27137691312782748457202985 +/- 3.70e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000000 +/- 9.15e-29]}\\
+Rounded u / v & {\ttfamily\scriptsize 614442392 / 68271377; twice residual = 2}\\
+e / D & {\ttfamily\scriptsize e=914398814766; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 21872294317352234178322314205}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 914398814766 / 3}\\
+New cutoff $M$ & {\ttfamily\scriptsize 21872294317352234178322314205}\\
+Closing $p\to q$ & {\small $2\to 29, 3\to 71$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -6 & -7 & -8 & -8 & -6 & -8 & -11 & -10 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -10 & -13 & -3 & -10 & -12 & -15 & -11 & -10 & -8 & -6 & -10 & -7\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{24  NEW-R6-002\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -7077, 235516]  /  5258110041}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 339696 / -203486040 / -1277720739963}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 4 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.8562066892296141581653615244347117022256333904199960296714886834452321 +/- 3.19e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [262.11956922101671302050398 +/- 5.39e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [688.8161914244583230201048457 +/- 6.05e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [76.53513238049536922445609396 +/- 3.12e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 3.63e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 688816191 / 76535132; twice residual = 6}\\
+e / D & {\ttfamily\scriptsize e=362606981111971; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 55156136097181516439316672}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 609385975548 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 32819921695793348231726608359}\\
+Closing $p\to q$ & {\small $2\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -5 & -5 & -6 & -5 & -6 & -6 & -10 & -10 & -9 & -9 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -10 & -11 & -13 & -13 & -13 & -16 & -6 & -4 & -15 & -16 & 1 & -18\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 25--26}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{25  NEW-R6-003\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -2326, 43456]  /  5739520802}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 111657 / -37043541 / 11479041604}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 2 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.280694942042287028573696767128776085659053546298313445187663421138321 +/- 1.83e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [251.42066127557476568014949 +/- 1.53e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [883.4211322298867882149095984 +/- 3.62e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [98.15790358109853202387884427 +/- 3.02e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.00000000000000000000000000 +/- 6.72e-27]}\\
+Rounded u / v & {\ttfamily\scriptsize 883421132 / 98157904; twice residual = 8}\\
+e / D & {\ttfamily\scriptsize e=67170773476964; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 297748543968440909182875566}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 426757855947 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 46864983787161598592152372058}\\
+Closing $p\to q$ & {\small $2\to 59$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -4 & -6 & -7 & -4 & -6 & -9 & -5 & -8 & -11 & -10 & 0\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -12 & -14 & -14 & -2 & 0 & -11 & -15 & 4 & -15 & -14 & -18\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{26  NEW-R6-004\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -16249, 799549]  /  6601024978}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 779961 / -687300525 / 1214588595952}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 4 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.8665242802636989730699328827102274741532727079259092217888663766820609 +/- 3.91e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [227.25719537954770785355915 +/- 2.21e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [65.56573213112656316085385472 +/- 5.00e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [65.56573213112656316085385472 +/- 5.00e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 1.27e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 65565732 / 65565732; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=126180727790851; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 158502810612653180577828018}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 1323416624726 / 14}\\
+New cutoff $M$ & {\ttfamily\scriptsize 15112398942502930481356015118}\\
+Closing $p\to q$ & {\small $2\to 37, 3\to 53, 5\to 131, 7\to 137, 11\to 409, 13\to 503$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -5 & -6 & -7 & -6 & -6 & -- & -10 & -10 & -8 & -9 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -13 & -12 & -12 & -11 & -13 & -9 & -4 & -9 & 4 & -6 & -11 & -18\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 27--28}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{27  NEW-R6-005\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 1, -63147, 6081915]  /  6663562874}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 3031041 / -5241135105 / 218351628255232}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 16 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.5634882022222770229591742870044411374444744896529350654011802849042700 +/- 3.94e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [489.06987040127666450665962 +/- 6.00e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [488.2121773193749572737795551 +/- 2.53e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [54.24579747993055080819772835 +/- 5.19e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 2.16e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 488212177 / 54245797; twice residual = 8}\\
+e / D & {\ttfamily\scriptsize e=215140142686978; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 92962660293013553729206587}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 1688066389445 / 4}\\
+New cutoff $M$ & {\ttfamily\scriptsize 11847875252451161452903753747}\\
+Closing $p\to q$ & {\small $2\to 23, 3\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -7 & -8 & -8 & -6 & -8 & -10 & -8 & -11 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -10 & -9 & -8 & -13 & -9 & -10 & -16 & -6 & -6 & -12 & -6\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{28  NEW-R6-006\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, 0, 0, -9227, 340354]  /  6822208199}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 442897 / -294730201 / 6822208199}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.268333762198148837158163341505988495639596654138123947139522565871257 +/- 4.63e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [263.59282774912547850243587 +/- 4.63e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [1870.4346761459976419545059223 +/- 2.37e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [207.82607512733307132827843581 +/- 3.74e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 2.92e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 1870434676 / 207826075; twice residual = 2}\\
+e / D & {\ttfamily\scriptsize e=291010221985022; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 68726108188149417130928486}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 244885013338 / 4}\\
+New cutoff $M$ & {\ttfamily\scriptsize 81670983974814364881172800354}\\
+Closing $p\to q$ & {\small $2\to 47, 3\to 101$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -4 & -5 & -5 & -4 & -6 & -8 & -10 & -7 & -2 & -10 & -6\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -8 & -12 & -9 & -15 & -5 & -13 & -14 & 0 & 4 & -14 & -12 & -9\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 29--30}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{29  NEW-R6-007\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -1486, 21688]  /  6895251302}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 71337 / -18417429 / 13790502604}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 2 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.244949262805163849129873203938233968298929507029899753411796584641366 +/- 1.31e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [244.39984655290857966038493 +/- 4.50e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [883.4089407065327176495939479 +/- 5.14e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [98.15654896739252418328821644 +/- 5.12e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 3.03e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 883408941 / 98156549; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=302695978345755; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 66072896340746773073096793}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 830968165394 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 24068310716231933599772282685}\\
+Closing $p\to q$ & {\small $2\to 53$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -5 & -6 & -6 & -7 & -8 & -6 & -5 & -10 & -10 & -11 & -13\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -7 & 0 & -4 & -12 & 0 & -7 & -4 & -17 & -4 & -8 & -14 & -6\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{30  NEW-R6-008\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 0, -9907, 306370]  /  7208218544}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 475536 / -264703680 / 21682321380352}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 8 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.6437700263363220206870020566281209097624783791619931975741154827432167 +/- 3.49e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [339.31543550197318879809460 +/- 6.09e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [65.88444273978711100426340950 +/- 3.35e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [65.88444273978711100426340950 +/- 3.35e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 3.10e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 65884443 / 65884443; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=309751536713766; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 64567879830993453683958895}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 914796233079 / 9}\\
+New cutoff $M$ & {\ttfamily\scriptsize 21862792255587304557482368797}\\
+Closing $p\to q$ & {\small $2\to 37, 3\to 41, 5\to 53, 7\to 241$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -5 & -7 & -5 & -9 & -6 & -8 & -10 & -12 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -- & -6 & -12 & -12 & -8 & -8 & 6 & -7 & -17 & -18 & -2 & -10\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 31--32}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{31  NEW-R6-009\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -277, 4566]  /  7647224363}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 13296 / -3945240 / -7647224363}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.156718440869976099259752984638697949968017201918224418362595202565998 +/- 3.19e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [184.13100444213720167056210 +/- 5.28e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [159.18394480133901410572598227 +/- 6.66e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [159.18394480133901410572598227 +/- 6.66e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 4.79e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 159183945 / 159183945; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=478107467519023; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 41831599292483833640726558}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 644705784503 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 31021902518554080527944041981}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -2 & -6 & -6 & -5 & -7 & -6 & -7 & -9 & -8 & -9 & -3\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -10 & -13 & -10 & -12 & -14 & 3 & -2 & -10 & -9 & -17 & -8 & -10\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{32  NEW-R6-010\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 0, -312529, 67246609]  /  7678092404}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 15001392 / -58101070176 / 118826158044304}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 12 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.5515340025989967923522865516240484656005482840457040781278378436248991 +/- 5.58e-72]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [357.96670610430605333550705 +/- 3.39e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [486.7787449424571165348145542 +/- 3.26e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [54.08652721582856850386828380 +/- 3.62e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 1.42e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 486778745 / 54086527; twice residual = 4}\\
+e / D & {\ttfamily\scriptsize e=141283625563433; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 141559221178256597916930218}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 1149824615565 / 8}\\
+New cutoff $M$ & {\ttfamily\scriptsize 17393957068985181062612207774}\\
+Closing $p\to q$ & {\small $2\to 97, 3\to 67, 5\to 137, 7\to 179$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -5 & -6 & -5 & -7 & -4 & -8 & -8 & -8 & -1 & -12 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -- & -11 & -15 & -10 & -16 & -- & -4 & -4 & -18 & -10 & -10\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 33--34}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{33  NEW-R6-011\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -379, 5172]  /  8072781371}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 18192 / -4468824 / -8072781371}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.183410377217026877021695277739356553727135639621325454780899655542638 +/- 1.61e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [178.64404345593565887887718 +/- 5.02e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [150.95696885474745111489758711 +/- 2.96e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [150.95696885474745111489758711 +/- 2.96e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 4.60e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 150956969 / 150956969; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=459400140687407; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 43535032379558512970990433}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 210408934067 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 95052998052028765710652156515}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -4 & -5 & -6 & -8 & -6 & -6 & -10 & -10 & -9 & -9 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -12 & 4 & -7 & -13 & -6 & 2 & -14 & -8 & -10 & -2 & 11\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{34  NEW-R6-012\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -889, 9150]  /  8796007189}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 42672 / -7905816 / 8796007189}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.260946107311121235397117673068460965389919580234590789727373147371400 +/- 4.73e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [178.71850256010295348605427 +/- 5.06e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [1275.6029093668944792864987371 +/- 3.00e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [141.73365659632160880961097079 +/- 4.44e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 4.57e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 1275602909 / 141733657; twice residual = 8}\\
+e / D & {\ttfamily\scriptsize e=456628066151833; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 43799322649059020923662238}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 448569244621 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 44586204337076589911446174996}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -5 & -4 & -6 & -8 & -8 & -5 & -10 & -4 & -9 & -10 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -3 & -10 & -12 & -2 & -11 & 0 & -10 & -8 & 4 & -15 & -17 & -18\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 35--36}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{35  NEW-R6-013\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -844, 11764]  /  9578159194}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 40521 / -9981765 / -19156318388}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 2 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.157833250012214339448010190070115788094781224297235041850484924378246 +/- 3.86e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [269.65665111040587094847397 +/- 4.39e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [116.44882849389632743289192369 +/- 4.09e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [116.44882849389632743289192369 +/- 4.09e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 2.48e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 116448828 / 116448828; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=247268345222101; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 80883786325482261683451895}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 471179010875 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 42446712477406679432237772002}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -5 & -6 & -6 & -6 & -3 & -10 & 2 & -9 & -7\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -10 & -12 & -8 & -11 & -14 & -8 & -10 & -17 & -16 & -6 & -12 & 6\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{36  NEW-R6-014\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -390, 5460]  /  9694585723}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 18736 / -4830040 / -9694585723}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.161920731431845518628633359807877284545961987232350284447117354211956 +/- 1.53e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [230.89786066813003370941421 +/- 6.36e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [198.72083733594502037312969609 +/- 6.24e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [198.72083733594502037312969609 +/- 6.24e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 4.59e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 198720837 / 198720837; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=458507303768654; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 43619806785218121237460311}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 487589764643 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 41018088258360914340018696699}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -2 & -4 & -5 & -8 & -4 & -8 & -8 & -7 & -8 & -8 & -10\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -9 & -6 & -14 & -13 & -8 & -8 & -5 & 1 & -3 & -12 & -12\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 37--38}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{37  NEW-R6-015\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 1, -372, 5700]  /  10296725093}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 17841 / -4844745 / -10296725093}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.148482959873860587406162767138247779808847081906382220571525519147078 +/- 1.48e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [220.61023764504437418833459 +/- 2.67e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [192.08838559457102464396362070 +/- 2.61e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [192.08838559457102464396362070 +/- 2.61e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 1.41e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 192088386 / 192088386; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=140504014722428; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 142344687014893485172633781}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 136425818995 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 146599816276221138766856922396}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -4 & -6 & -8 & -7 & -6 & -9 & -7 & -6 & -2 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -10 & -6 & -3 & -13 & -10 & -6 & -16 & -10 & -18 & -15 & 6\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{38  NEW-R6-016\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -709, -1391]  /  10882623866}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 34041 / 1354995 / 21765247732}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 2 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.9901584569310785062888634933412356488627638347774132815104935048509885 +/- 1.01e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [257.81534356050580925876073 +/- 6.52e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [130.18893175925852872949372731 +/- 6.89e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [130.18893175925852872949372731 +/- 6.89e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 4.16e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 130188932 / 130188932; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=415204869378887; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 48168991924199701899005782}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 842874023029 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 23728338344236619317448270723}\\
+Closing $p\to q$ & {\small $2\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -5 & -6 & -4 & -6 & -7 & -7 & -9 & -4 & -6 & -11 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -2 & -14 & 0 & -10 & -16 & -11 & -11 & 2 & -14 & 2 & -3\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 39--40}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{39  NEW-R6-017\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, -1, 0, -784, 4684]  /  11080913666}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 37641 / -3877605 / 22161827332}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 3 / 2 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.091749948531104264790252990897639434463096618610471410780386403069761 +/- 5.22e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [283.41409120235261972291320 +/- 7.01e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [1168.1827071542576074656795142 +/- 6.06e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [129.79807857269528971840883492 +/- 6.82e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 4.12e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 1168182707 / 129798079; twice residual = 8}\\
+e / D & {\ttfamily\scriptsize e=411136781838686; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 48645611104304499103852439}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 871117345521 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 22959019359255613161769641427}\\
+Closing $p\to q$ & {\small $2\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -3 & -6 & -6 & -7 & -5 & -8 & 0 & -6 & -6 & -11 & -8\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -10 & -6 & -12 & -7 & -14 & -9 & -13 & -12 & -8 & 8 & -6 & -15\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{40  NEW-R6-018\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -4657, 122436]  /  11994046523}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 223536 / -105784920 / -11994046523}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 5 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.264192585939056173948893931655653119311837799905063493862766015871949 +/- 4.11e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [187.13007037839821877718370 +/- 5.87e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [3700.5847143019736555751277853 +/- 6.04e-26]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [148.02338857207894622300511141 +/- 3.16e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 4.92e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 3700584714 / 148023389; twice residual = 22}\\
+e / D & {\ttfamily\scriptsize e=491038996238987; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 40729962697842572985243511}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 306765516660 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 65196376104315426937204435394}\\
+Closing $p\to q$ & {\small $2\to 41$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -5 & -5 & -6 & -8 & -4 & -9 & -8 & -8 & -8 & -6\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -9 & -14 & 6 & -10 & -13 & -1 & 1 & -11 & -12 & -18 & -16 & -11\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 41--42}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{41  NEW-R6-019\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [1, 1, 1, -345, 9666]  /  12981635841}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 16561 / -8475785 / -38944907523}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 2 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.9849947774257844727094401706459440141629775729014541392739647672568127 +/- 4.89e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [341.52488711383649207205088 +/- 5.99e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [173.36380605305750701338256829 +/- 6.69e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [173.36380605305750701338256829 +/- 6.69e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.000000000000000000000000 +/- 2.72e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 173363806 / 173363806; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=271109161553376; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 73771022290083686139999710}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 666277867990 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 30017506150001931418649522535}\\
+Closing $p\to q$ & {\small $2\to 47$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -4 & -7 & -4 & -8 & -6 & -10 & -10 & -9 & -8\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -4 & -12 & -10 & -10 & -13 & -10 & -2 & -13 & -15 & -15 & 6 & -2\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{42  NEW-R6-020\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -1270, 16100]  /  13250262917}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 60976 / -14276440 / 13250262917}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.239350909731427626801772198909321824538763869349001459069677062419242 +/- 3.58e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [218.72787781746353851597783 +/- 2.96e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [176.48583310828630250470114768 +/- 3.33e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [176.48583310828630250470114768 +/- 3.33e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 1.45e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 176485833 / 176485833; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=144319513090003; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 138581398812835921658413082}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 244936899156 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 81653683331975332145492085229}\\
+Closing $p\to q$ & {\small $2\to 59$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -5 & -6 & -6 & -8 & -8 & -5 & -5 & -11 & -8 & 1\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -8 & -11 & -4 & 12 & -4 & -14 & -14 & -8 & 0 & -14 & -5 & -18\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 43--44}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{43  NEW-R6-021\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, -1, 1, -1850, 31752]  /  13346333243}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 88816 / -26901080 / -13346333243}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.259342550479177025335210856330426548818123582625672519491383854638665 +/- 1.67e-70]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [254.79070021484785654341339 +/- 7.06e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [202.32040926267484940322425396 +/- 4.22e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [202.32040926267484940322425396 +/- 4.22e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 4.46e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 202320409 / 202320409; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=445073418883580; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 44936406335314076407598865}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 298082432906 / 2}\\
+New cutoff $M$ & {\ttfamily\scriptsize 67095533960255149260218176058}\\
+Closing $p\to q$ & {\small $2\to 59$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -6 & -7 & -5 & -5 & -6 & -3 & -4 & -3 & -- & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -14 & -14 & -14 & -4 & -8 & -10 & 0 & -12 & -18 & -2 & -13\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{44  NEW-R6-022\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 0, 1, -619, 8670]  /  17295531371}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 29712 / -7491096 / -17295531371}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.137033530971115652305580609093558609011312213053976574684911500470552 +/- 2.56e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [247.31601233512520049798668 +/- 5.06e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [217.50986721024661772217730064 +/- 6.37e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [217.50986721024661772217730064 +/- 6.37e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 2.71e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 217509867 / 217509867; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=270044757881089; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 74061796855196731224267268}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 445950767134 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 44847999990075962805396006828}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -3 & -3 & -3 & -6 & -7 & -9 & -6 & -8 & -1 & -5 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -12 & -15 & -2 & -5 & -15 & -14 & 0 & -16 & 8 & -6 & 6\\
+\end{tabular}}\par
+\newpage
+\section*{Appendix A | Curve records 45--46}\vspace{-3pt}
+{\small Historical inputs come from Paper II (R05-A1). New cutoffs use the Taylor data in Appendix D. The local pairs give each required prime $p$ and its final detecting prime $q$.}\par\subsection*{45  NEW-R6-023\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -842, 3192]  /  33039404549}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 40432 / -3000664 / 33039404549}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [1.033242641221768990206841517776439195335650945935192819570175922894772 +/- 3.10e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [262.40673430105213964031284 +/- 7.20e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [253.96429050853577324015793742 +/- 6.91e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [253.96429050853577324015793742 +/- 6.91e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 3.27e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 253964291 / 253964291; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=326593952700328; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 61238121020419965345871825}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 391221203044 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 51121973564788187523541048333}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -3 & -5 & -6 & -6 & -1 & -8 & -8 & -9 & -9 & -9 & 6 & -11\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -10 & 0 & -4 & -1 & -10 & -15 & -6 & -16 & 1 & -10 & -14 & -4\\
+\end{tabular}}\par\vspace{7pt}\hrule\vspace{3pt}\subsection*{46  NEW-R6-024\hfill\small Rank 6}
+\renewcommand{\arraystretch}{1.04}\begin{tabular}{@{}p{.19\linewidth}p{.78\linewidth}@{}}
+Model / N & {\ttfamily\scriptsize [0, 1, 1, -270, 8850]  /  33265115083}\\
+c4 / c6 / Delta & {\ttfamily\scriptsize 12976 / -7724440 / -33265115083}\\
+r / d / C / t / sign & {\ttfamily\scriptsize 6 / 1 / 1 / 1 / 1}\\
+Period & {\ttfamily\scriptsize [0.9858982021539365574427777258177509505086657835972057760561757657464872 +/- 3.52e-71]}\\
+A\_r (Arb) & {\ttfamily\scriptsize [275.29453651372129938193860 +/- 7.84e-24]}\\
+R\_P (Arb) & {\ttfamily\scriptsize [279.23221272974514850285958251 +/- 7.56e-27]}\\
+R\_S (Arb) & {\ttfamily\scriptsize [279.23221272974514850285958251 +/- 7.56e-27]}\\
+Q\_S (Arb) & {\ttfamily\scriptsize [1.0000000000000000000000000 +/- 3.57e-26]}\\
+Rounded u / v & {\ttfamily\scriptsize 279232213 / 279232213; twice residual = 0}\\
+e / D & {\ttfamily\scriptsize e=356594611533698; D=10\textasciicircum{}40}\\
+Earlier row $M$ & {\ttfamily\scriptsize 56086097078082209609223961}\\ 
+New $e$ / $B$ & {\ttfamily\scriptsize 389481870231 / 1}\\
+New cutoff $M$ & {\ttfamily\scriptsize 51350272063082389825816457002}\\
+Closing $p\to q$ & {\small $\text{none required}$}\\
+Earlier rank $M$ & {\ttfamily\scriptsize 40650406504065040650406503}\\
+\end{tabular}
+\par\smallskip{\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 & 37 & 41 & 43\\
+$a_q$ & -4 & -4 & -3 & -6 & -7 & -7 & -3 & -4 & -3 & -10 & 0 & -12\\
+$q$ & 47 & 53 & 59 & 61 & 67 & 71 & 73 & 79 & 83 & 89 & 97 & 101\\
+$a_q$ & -12 & -13 & 5 & -6 & 2 & -12 & -9 & -14 & -13 & 11 & -13 & -16\\
+\end{tabular}}\par
+\newpage
+\pdfbookmark[0]{Appendix B}{sec23}\section*{Appendix B | Isogeny paths 001--024}\vspace{-3pt}
+{\small Exact fractions use $C=C_F/C_E$, $\Omega=\Omega_F/\Omega_E$, $B=C\Omega$, $R=R_F/R_E$, $t=t_E/t_F$, corrected $Q=BRt^2$. Each row is a relative test.}\par\medskip{\small\setlength{\tabcolsep}{5.0pt}\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}rllrrrrrr@{}}\toprule No.&E&F&C&$\Omega$&B&R&t&Q\\\midrule
+001 & 194040co6 & 194040co1 & 128 & 8 & 1024 & 1/64 & 1/2 & 4\\
+002 & 194040co6 & 194040co2 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+003 & 194040co6 & 194040co3 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+004 & 194040co6 & 194040co4 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+005 & 194040co6 & 194040co5 & 4 & 1 & 4 & 1 & 1 & 4\\
+006 & 194766c4 & 194766c1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+007 & 194766c4 & 194766c2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+008 & 194766c4 & 194766c3 & 4 & 1 & 4 & 1 & 1 & 4\\
+009 & 226005g3 & 226005g1 & 1/4 & 4 & 1 & 4 & 1 & 4\\
+010 & 226005g3 & 226005g2 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+011 & 226005g3 & 226005g4 & 16 & 1 & 16 & 1/4 & 1 & 4\\
+012 & 226005g3 & 226005g5 & 32 & 1/2 & 16 & 1/16 & 2 & 4\\
+013 & 226005g3 & 226005g6 & 2 & 1/2 & 1 & 1 & 2 & 4\\
+014 & 226920a6 & 226920a1 & 128 & 8 & 1024 & 1/64 & 1/2 & 4\\
+015 & 226920a6 & 226920a2 & 256 & 4 & 1024 & 1/16 & 1/4 & 4\\
+016 & 226920a6 & 226920a3 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+017 & 226920a6 & 226920a4 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+018 & 226920a6 & 226920a5 & 4 & 1 & 4 & 1 & 1 & 4\\
+019 & 245310bs8 & 245310bs1 & 16 & 16 & 256 & 1/16 & 1/2 & 4\\
+020 & 245310bs8 & 245310bs2 & 128 & 8 & 1024 & 1/16 & 1/4 & 4\\
+021 & 245310bs8 & 245310bs3 & 16 & 4 & 64 & 1/4 & 1/2 & 4\\
+022 & 245310bs8 & 245310bs4 & 256 & 4 & 1024 & 1/16 & 1/4 & 4\\
+023 & 245310bs8 & 245310bs5 & 128 & 2 & 256 & 1/16 & 1/2 & 4\\
+024 & 245310bs8 & 245310bs6 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+\bottomrule\end{tabular}}\par\medskip{\small Full ordered path nodes and hop counts are provided in reference/results.json. No absolute Sha order or hidden-prime exclusion follows from these relative ratios.}
+\newpage
+\section*{Appendix B | Isogeny paths 025--048}\vspace{-3pt}
+{\small Exact fractions use $C=C_F/C_E$, $\Omega=\Omega_F/\Omega_E$, $B=C\Omega$, $R=R_F/R_E$, $t=t_E/t_F$, corrected $Q=BRt^2$. Each row is a relative test.}\par\medskip{\small\setlength{\tabcolsep}{5.0pt}\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}rllrrrrrr@{}}\toprule No.&E&F&C&$\Omega$&B&R&t&Q\\\midrule
+025 & 245310bs8 & 245310bs7 & 4 & 1 & 4 & 1 & 1 & 4\\
+026 & 256410m4 & 256410m1 & 32 & 2 & 64 & 1/16 & 1 & 4\\
+027 & 256410m4 & 256410m2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+028 & 256410m4 & 256410m3 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+029 & 256410q5 & 256410q1 & 64 & 1 & 64 & 1/16 & 1 & 4\\
+030 & 256410q5 & 256410q2 & 64 & 1 & 64 & 1/4 & 1/2 & 4\\
+031 & 256410q5 & 256410q3 & 64 & 1 & 64 & 1/4 & 1/2 & 4\\
+032 & 256410q5 & 256410q4 & 8 & 1/2 & 4 & 1 & 1 & 4\\
+033 & 256410q5 & 256410q6 & 8 & 1/2 & 4 & 1 & 1 & 4\\
+034 & 297330bm4 & 297330bm1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+035 & 297330bm4 & 297330bm2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+036 & 297330bm4 & 297330bm3 & 16 & 1 & 16 & 1/4 & 1 & 4\\
+037 & 305256n4 & 305256n1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+038 & 305256n4 & 305256n2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+039 & 305256n4 & 305256n3 & 4 & 1 & 4 & 1 & 1 & 4\\
+040 & 312018bm4 & 312018bm1 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+041 & 312018bm4 & 312018bm2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+042 & 312018bm4 & 312018bm3 & 2 & 2 & 4 & 1 & 1 & 4\\
+043 & 341202w5 & 341202w1 & 2 & 8 & 16 & 1 & 1/2 & 4\\
+044 & 341202w5 & 341202w2 & 16 & 4 & 64 & 1 & 1/4 & 4\\
+045 & 341202w5 & 341202w3 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+046 & 341202w5 & 341202w4 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+047 & 341202w5 & 341202w6 & 1 & 1 & 1 & 4 & 1 & 4\\
+048 & 348910q4 & 348910q1 & 4 & 4 & 16 & 1 & 1/2 & 4\\
+\bottomrule\end{tabular}}\par\medskip{\small Full ordered path nodes and hop counts are provided in reference/results.json. No absolute Sha order or hidden-prime exclusion follows from these relative ratios.}
+\newpage
+\section*{Appendix B | Isogeny paths 049--072}\vspace{-3pt}
+{\small Exact fractions use $C=C_F/C_E$, $\Omega=\Omega_F/\Omega_E$, $B=C\Omega$, $R=R_F/R_E$, $t=t_E/t_F$, corrected $Q=BRt^2$. Each row is a relative test.}\par\medskip{\small\setlength{\tabcolsep}{5.0pt}\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}rllrrrrrr@{}}\toprule No.&E&F&C&$\Omega$&B&R&t&Q\\\midrule
+049 & 348910q4 & 348910q2 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+050 & 348910q4 & 348910q3 & 4 & 1 & 4 & 1 & 1 & 4\\
+051 & 356730cg4 & 356730cg1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+052 & 356730cg4 & 356730cg2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+053 & 356730cg4 & 356730cg3 & 4 & 1 & 4 & 1 & 1 & 4\\
+054 & 370230cc4 & 370230cc1 & 16 & 4 & 64 & 1/16 & 1 & 4\\
+055 & 370230cc4 & 370230cc2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+056 & 370230cc4 & 370230cc3 & 4 & 1 & 4 & 1 & 1 & 4\\
+057 & 373230s4 & 373230s1 & 2 & 2 & 4 & 1 & 1 & 4\\
+058 & 373230s4 & 373230s2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+059 & 373230s4 & 373230s3 & 128 & 2 & 256 & 1/16 & 1/2 & 4\\
+060 & 373230s4 & 373230s5 & 512 & 2 & 1024 & 1/64 & 1/2 & 4\\
+061 & 373230s4 & 373230s6 & 16 & 1 & 16 & 1/4 & 1 & 4\\
+062 & 373230s4 & 373230s7 & 32 & 2 & 64 & 1/16 & 1 & 4\\
+063 & 373230s4 & 373230s8 & 64 & 1 & 64 & 1/16 & 1 & 4\\
+064 & 389130p4 & 389130p1 & 16 & 4 & 64 & 1/16 & 1 & 4\\
+065 & 389130p4 & 389130p2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+066 & 389130p4 & 389130p3 & 4 & 1 & 4 & 1 & 1 & 4\\
+067 & 389298cf3 & 389298cf1 & 64 & 1 & 64 & 1/4 & 1/2 & 4\\
+068 & 389298cf3 & 389298cf2 & 64 & 1 & 64 & 1/4 & 1/2 & 4\\
+069 & 389298cf3 & 389298cf4 & 8 & 1/2 & 4 & 1 & 1 & 4\\
+070 & 392190k2 & 392190k1 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+071 & 392190n2 & 392190n1 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+072 & 394485g8 & 394485g1 & 1 & 16 & 16 & 1/4 & 1 & 4\\
+\bottomrule\end{tabular}}\par\medskip{\small Full ordered path nodes and hop counts are provided in reference/results.json. No absolute Sha order or hidden-prime exclusion follows from these relative ratios.}
+\newpage
+\section*{Appendix B | Isogeny paths 073--096}\vspace{-3pt}
+{\small Exact fractions use $C=C_F/C_E$, $\Omega=\Omega_F/\Omega_E$, $B=C\Omega$, $R=R_F/R_E$, $t=t_E/t_F$, corrected $Q=BRt^2$. Each row is a relative test.}\par\medskip{\small\setlength{\tabcolsep}{5.0pt}\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}rllrrrrrr@{}}\toprule No.&E&F&C&$\Omega$&B&R&t&Q\\\midrule
+073 & 394485g8 & 394485g2 & 8 & 8 & 64 & 1/4 & 1/2 & 4\\
+074 & 394485g8 & 394485g3 & 1 & 4 & 4 & 1 & 1 & 4\\
+075 & 394485g8 & 394485g4 & 16 & 4 & 64 & 1/4 & 1/2 & 4\\
+076 & 394485g8 & 394485g5 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+077 & 394485g8 & 394485g6 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+078 & 394485g8 & 394485g7 & 4 & 1 & 4 & 1 & 1 & 4\\
+079 & 395850e6 & 395850e1 & 2 & 8 & 16 & 1/4 & 1 & 4\\
+080 & 395850e6 & 395850e2 & 16 & 4 & 64 & 1/4 & 1/2 & 4\\
+081 & 395850e6 & 395850e3 & 2 & 2 & 4 & 1 & 1 & 4\\
+082 & 395850e6 & 395850e4 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+083 & 395850e6 & 395850e5 & 4 & 1 & 4 & 1 & 1 & 4\\
+084 & 401709b4 & 401709b1 & 16 & 4 & 64 & 1/4 & 1/2 & 4\\
+085 & 401709b4 & 401709b2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+086 & 401709b4 & 401709b3 & 16 & 1 & 16 & 1/4 & 1 & 4\\
+087 & 413490da4 & 413490da1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+088 & 413490da4 & 413490da2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+089 & 413490da4 & 413490da3 & 4 & 1 & 4 & 1 & 1 & 4\\
+090 & 427025b4 & 427025b1 & 4 & 4 & 16 & 1 & 1/2 & 4\\
+091 & 427025b4 & 427025b2 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+092 & 427025b4 & 427025b3 & 4 & 1 & 4 & 1 & 1 & 4\\
+093 & 428298m2 & 428298m1 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+094 & 433590v4 & 433590v1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+095 & 433590v4 & 433590v2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+096 & 433590v4 & 433590v3 & 16 & 1 & 16 & 1/4 & 1 & 4\\
+\bottomrule\end{tabular}}\par\medskip{\small Full ordered path nodes and hop counts are provided in reference/results.json. No absolute Sha order or hidden-prime exclusion follows from these relative ratios.}
+\newpage
+\section*{Appendix B | Isogeny paths 097--120}\vspace{-3pt}
+{\small Exact fractions use $C=C_F/C_E$, $\Omega=\Omega_F/\Omega_E$, $B=C\Omega$, $R=R_F/R_E$, $t=t_E/t_F$, corrected $Q=BRt^2$. Each row is a relative test.}\par\medskip{\small\setlength{\tabcolsep}{5.0pt}\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}rllrrrrrr@{}}\toprule No.&E&F&C&$\Omega$&B&R&t&Q\\\midrule
+097 & 439110q4 & 439110q1 & 2 & 2 & 4 & 1 & 1 & 4\\
+098 & 439110q4 & 439110q2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+099 & 439110q4 & 439110q3 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+100 & 442680ba3 & 442680ba1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+101 & 442680ba3 & 442680ba2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+102 & 442680ba3 & 442680ba4 & 4 & 1 & 4 & 1 & 1 & 4\\
+103 & 448800bh4 & 448800bh1 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+104 & 448800bh4 & 448800bh2 & 32 & 2 & 64 & 1/16 & 1 & 4\\
+105 & 448800bh4 & 448800bh3 & 4 & 1 & 4 & 1 & 1 & 4\\
+106 & 451248f4 & 451248f1 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+107 & 451248f4 & 451248f2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+108 & 451248f4 & 451248f3 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+109 & 453390bu4 & 453390bu1 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+110 & 453390bu4 & 453390bu2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+111 & 453390bu4 & 453390bu3 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+112 & 457470j4 & 457470j1 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+113 & 457470j4 & 457470j2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+114 & 457470j4 & 457470j3 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+115 & 463080b4 & 463080b1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+116 & 463080b4 & 463080b2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+117 & 463080b4 & 463080b3 & 4 & 1 & 4 & 1 & 1 & 4\\
+118 & 465120g4 & 465120g1 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+119 & 465120g4 & 465120g2 & 32 & 2 & 64 & 1/16 & 1 & 4\\
+120 & 465120g4 & 465120g3 & 16 & 1 & 16 & 1/4 & 1 & 4\\
+\bottomrule\end{tabular}}\par\medskip{\small Full ordered path nodes and hop counts are provided in reference/results.json. No absolute Sha order or hidden-prime exclusion follows from these relative ratios.}
+\newpage
+\section*{Appendix B | Isogeny paths 121--144}\vspace{-3pt}
+{\small Exact fractions use $C=C_F/C_E$, $\Omega=\Omega_F/\Omega_E$, $B=C\Omega$, $R=R_F/R_E$, $t=t_E/t_F$, corrected $Q=BRt^2$. Each row is a relative test.}\par\medskip{\small\setlength{\tabcolsep}{5.0pt}\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}rllrrrrrr@{}}\toprule No.&E&F&C&$\Omega$&B&R&t&Q\\\midrule
+121 & 472290a4 & 472290a1 & 4 & 4 & 16 & 1/4 & 1 & 4\\
+122 & 472290a4 & 472290a2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+123 & 472290a4 & 472290a3 & 4 & 1 & 4 & 1 & 1 & 4\\
+124 & 485112h4 & 485112h1 & 64 & 4 & 256 & 1/16 & 1/2 & 4\\
+125 & 485112h4 & 485112h2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+126 & 485112h4 & 485112h3 & 16 & 1 & 16 & 1/4 & 1 & 4\\
+127 & 485826t4 & 485826t1 & 1 & 4 & 4 & 1 & 1 & 4\\
+128 & 485826t4 & 485826t2 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+129 & 485826t4 & 485826t3 & 4 & 1 & 4 & 1 & 1 & 4\\
+130 & 488070bp4 & 488070bp1 & 2 & 2 & 4 & 1 & 1 & 4\\
+131 & 488070bp4 & 488070bp2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+132 & 488070bp4 & 488070bp3 & 32 & 2 & 64 & 1/16 & 1 & 4\\
+133 & 491970bp4 & 491970bp1 & 32 & 2 & 64 & 1/16 & 1 & 4\\
+134 & 491970bp4 & 491970bp2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+135 & 491970bp4 & 491970bp3 & 8 & 2 & 16 & 1/4 & 1 & 4\\
+136 & 494760co4 & 494760co1 & 16 & 4 & 64 & 1/4 & 1/2 & 4\\
+137 & 494760co4 & 494760co2 & 32 & 2 & 64 & 1/4 & 1/2 & 4\\
+138 & 494760co4 & 494760co3 & 4 & 1 & 4 & 1 & 1 & 4\\
+139 & 495482q4 & 495482q1 & 4 & 4 & 16 & 1 & 1/2 & 4\\
+140 & 495482q4 & 495482q2 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+141 & 495482q4 & 495482q3 & 1 & 1 & 1 & 4 & 1 & 4\\
+142 & 499290e4 & 499290e1 & 1/2 & 2 & 1 & 4 & 1 & 4\\
+143 & 499290e4 & 499290e2 & 8 & 2 & 16 & 1 & 1/2 & 4\\
+144 & 499290e4 & 499290e3 & 1/2 & 2 & 1 & 4 & 1 & 4\\
+\bottomrule\end{tabular}}\par\medskip{\small Full ordered path nodes and hop counts are provided in reference/results.json. No absolute Sha order or hidden-prime exclusion follows from these relative ratios.}
+\newpage
+\pdfbookmark[0]{Appendix C. Height bounds and index tests}{sec17}\EIThead{Appendix C. Height bounds and index tests \hfill\small 01--23}
+The rows follow Appendix A. Online Resource 2 supplies the points. The columns give the rank $r$, the repeated-prime factor $M_\Delta$, the chart exponent $s$, the box $T$, the number of distinct rational $x$ in that box, the guaranteed height $h_0$, the upper bound $B$ and the primes required by $B$. A dash means that the size bound suffices.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.30}\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrrl@{}}
+\toprule
+No.&Model&$r$&$M_\Delta$&$s$&$T$&$\#x$&$h_0$&$B$&Primes\\\midrule
+01&NEW-R3-5077a1&3&1&0&48&27&\textbf{0.668}&1&--\\
+02&234446a1&4&4&4&192&55&\textbf{0.983}&2&2\\
+03&NEW-R5-001&5&1&3&96&44&\textbf{2.104}&1&--\\
+04&NEW-R5-002&5&1&2&96&35&\textbf{2.252}&1&--\\
+05&NEW-R5-003&5&1&3&96&39&\textbf{1.927}&2&2\\
+\addlinespace[3pt]
+06&NEW-R5-004&5&100&5&720&95&\textbf{1.478}&3&2,3\\
+07&NEW-R5-005&5&256&1&384&66&\textbf{1.822}&2&2\\
+08&NEW-R5-006&5&256&5&1008&86&\textbf{1.856}&2&2\\
+09&NEW-R5-007&5&89401&0&2160&119&\textbf{0.823}&12&2,3,5,7,11\\
+10&NEW-R5-008&5&2187&8&3984&128&\textbf{1.585}&3&2,3\\
+\addlinespace[3pt]
+11&NEW-R5-009&5&9604&2&1632&119&\textbf{1.314}&3&2,3\\
+12&NEW-R5-010&5&1&0&48&21&\textbf{2.278}&1&--\\
+13&NEW-R5-011&5&1&3&96&34&\textbf{2.305}&1&--\\
+14&NEW-R5-012&5&1&4&144&38&\textbf{2.238}&1&--\\
+15&NEW-R5-013&5&1&2&96&36&\textbf{2.442}&1&--\\
+\addlinespace[3pt]
+16&NEW-R5-014&5&1&6&192&40&\textbf{2.133}&2&2\\
+17&NEW-R5-015&5&1&7&288&46&\textbf{2.073}&2&2\\
+18&NEW-R5-016&5&1&0&48&21&\textbf{2.365}&1&--\\
+19&NEW-R5-017&5&9409&3&2064&114&\textbf{2.444}&1&--\\
+20&NEW-R5-018&5&1&3&96&27&\textbf{2.490}&1&--\\
+\addlinespace[3pt]
+21&NEW-R5-019&5&1&0&48&22&\textbf{2.464}&1&--\\
+22&NEW-R5-020&5&1&3&96&31&\textbf{2.602}&1&--\\
+23&NEW-R6-001&6&36&3&336&61&\textbf{2.197}&3&2,3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Result.} Every listed prime is excluded. All rows have index one in the rational span. The independently computed rank intervals identify this span with the full free group. The normalisation here is $H=\lim 4^{-n}\log N(x(2^nP))$. For half-height use $h_0/2$.
+
+\textbf{Audit trail.} The rational endpoint $U$, $\Gamma_r U/h_0^r$ and the prime lists are in \texttt{reference/bounds.csv}. The file \texttt{reference/height.json} records the complete chart covers, all finite point tests and the exterior estimates.
+
+\EITpage
+\EIThead{Appendix C. Height bounds and index tests \hfill\small 24--46}
+The rows follow Appendix A. Online Resource 2 supplies the points. The columns give the rank $r$, the repeated-prime factor $M_\Delta$, the chart exponent $s$, the box $T$, the number of distinct rational $x$ in that box, the guaranteed height $h_0$, the upper bound $B$ and the primes required by $B$. A dash means that the size bound suffices.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.30}\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrrl@{}}
+\toprule
+No.&Model&$r$&$M_\Delta$&$s$&$T$&$\#x$&$h_0$&$B$&Primes\\\midrule
+24&NEW-R6-002&6&2187&8&3984&137&\textbf{2.416}&2&2\\
+25&NEW-R6-003&6&4&4&192&40&\textbf{2.539}&2&2\\
+26&NEW-R6-004&6&8464&5&3120&115&\textbf{1.380}&14&2,3,5,7,11,13\\
+27&NEW-R6-005&6&65536&4&4896&120&\textbf{1.996}&4&2,3\\
+28&NEW-R6-006&6&1&10&528&39&\textbf{2.409}&4&2,3\\
+\addlinespace[3pt]
+29&NEW-R6-007&6&4&2&144&40&\textbf{2.730}&2&2\\
+30&NEW-R6-008&6&2262016&0&6336&164&\textbf{1.570}&9&2,3,5,7\\
+31&NEW-R6-009&6&1&4&144&43&\textbf{3.199}&1&--\\
+32&NEW-R6-010&6&239506576&12&59622&210&\textbf{1.581}&8&2,3,5,7\\
+33&NEW-R6-011&6&1&4&144&40&\textbf{3.185}&1&--\\
+\addlinespace[3pt]
+34&NEW-R6-012&6&1&0&48&24&\textbf{3.042}&1&--\\
+35&NEW-R6-013&6&4&5&288&61&\textbf{2.985}&1&--\\
+36&NEW-R6-014&6&1&4&144&34&\textbf{3.225}&1&--\\
+37&NEW-R6-015&6&1&4&144&37&\textbf{3.231}&1&--\\
+38&NEW-R6-016&6&4&0&96&31&\textbf{2.925}&2&2\\
+\addlinespace[3pt]
+39&NEW-R6-017&6&4&0&96&31&\textbf{2.917}&2&2\\
+40&NEW-R6-018&6&1&11&624&55&\textbf{2.732}&2&2\\
+41&NEW-R6-019&6&9&4&288&45&\textbf{2.947}&2&2\\
+42&NEW-R6-020&6&1&1&96&29&\textbf{3.058}&2&2\\
+43&NEW-R6-021&6&1&7&288&46&\textbf{2.989}&2&2\\
+\addlinespace[3pt]
+44&NEW-R6-022&6&1&4&144&32&\textbf{3.276}&1&--\\
+45&NEW-R6-023&6&1&0&48&21&\textbf{3.352}&1&--\\
+46&NEW-R6-024&6&1&4&144&33&\textbf{3.471}&1&--\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Result.} Every listed prime is excluded. All rows have index one in the rational span. The independently computed rank intervals identify this span with the full free group. The normalisation here is $H=\lim 4^{-n}\log N(x(2^nP))$. For half-height use $h_0/2$.
+
+\textbf{Audit trail.} The rational endpoint $U$, $\Gamma_r U/h_0^r$ and the prime lists are in \texttt{reference/bounds.csv}. The file \texttt{reference/height.json} records the complete chart covers, all finite point tests and the exterior estimates.
+
+\newpage
+\pdfbookmark[0]{Appendix D. Central coefficients 01--23}{coeff0}\EIThead{Appendix D. Central coefficients \hfill\small 01--23}
+The table gives the requested order $r$, the estimated value $A_r$, the radius $\rho$ of the full printed Arb ball and the absolute difference $d$ between its full center and the 64-digit GP result. Both $\rho$ and $d$ refer to the unabridged strings in the CSV. The rounded values below are for orientation.
+\begin{center}\small\renewcommand{\arraystretch}{1.31}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\toprule
+No.&Model&$r$&$A_r$ to 12 decimals&$\rho$&$d$\\\midrule
+01&NEW-R3-5077a1&3&$1.731849900119$&$4.32\cdot10^{-54}$&$3.29\cdot10^{-54}$\\
+02&234446a1&4&$8.943847395901$&$6.94\cdot10^{-53}$&$3.84\cdot10^{-53}$\\
+03&NEW-R5-001&5&$30.285687553865$&$2.07\cdot10^{-51}$&$2.78\cdot10^{-52}$\\
+04&NEW-R5-002&5&$41.941234237421$&$5.56\cdot10^{-51}$&$3.66\cdot10^{-51}$\\
+05&NEW-R5-003&5&$29.656211130448$&$6.73\cdot10^{-51}$&$4.64\cdot10^{-51}$\\
+06&NEW-R5-004&5&$54.009820478173$&$3.43\cdot10^{-51}$&$5.00\cdot10^{-52}$\\
+07&NEW-R5-005&5&$62.217493232786$&$5.89\cdot10^{-51}$&$2.76\cdot10^{-51}$\\
+08&NEW-R5-006&5&$74.691598616138$&$5.43\cdot10^{-51}$&$1.60\cdot10^{-51}$\\
+09&NEW-R5-007&5&$37.097057077819$&$7.81\cdot10^{-51}$&$3.65\cdot10^{-51}$\\
+10&NEW-R5-008&5&$57.182651993678$&$7.23\cdot10^{-51}$&$3.08\cdot10^{-51}$\\
+11&NEW-R5-009&5&$58.631754288029$&$8.82\cdot10^{-51}$&$4.60\cdot10^{-51}$\\
+12&NEW-R5-010&5&$41.975297923386$&$5.85\cdot10^{-51}$&$1.54\cdot10^{-51}$\\
+13&NEW-R5-011&5&$41.009092976655$&$7.21\cdot10^{-51}$&$2.65\cdot10^{-51}$\\
+14&NEW-R5-012&5&$38.849585497521$&$7.11\cdot10^{-51}$&$2.23\cdot10^{-51}$\\
+15&NEW-R5-013&5&$43.531408584153$&$6.18\cdot10^{-51}$&$1.15\cdot10^{-51}$\\
+16&NEW-R5-014&5&$43.771537269065$&$8.60\cdot10^{-51}$&$3.18\cdot10^{-51}$\\
+17&NEW-R5-015&5&$39.883778042277$&$9.69\cdot10^{-51}$&$3.66\cdot10^{-51}$\\
+18&NEW-R5-016&5&$50.263135466144$&$8.87\cdot10^{-51}$&$2.58\cdot10^{-51}$\\
+19&NEW-R5-017&5&$42.721603914008$&$5.18\cdot10^{-50}$&$4.48\cdot10^{-50}$\\
+20&NEW-R5-018&5&$60.804843064900$&$1.09\cdot10^{-50}$&$3.06\cdot10^{-51}$\\
+21&NEW-R5-019&5&$51.692946340646$&$3.08\cdot10^{-50}$&$2.07\cdot10^{-50}$\\
+22&NEW-R5-020&5&$50.061721640336$&$4.94\cdot10^{-50}$&$3.88\cdot10^{-50}$\\
+23&NEW-R6-001&6&$320.781163479690$&$7.60\cdot10^{-49}$&$4.11\cdot10^{-49}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Reading the table.} The Taylor coefficient is the derivative divided by $r!$. For each row $d$ plus half a unit of the last printed GP digit is at most $\rho$. The numerical target and the lower-degree tests are reported separately.
+
+\textbf{Source files.} See \texttt{L\_coefficients\_46\_R04.csv}, the per-curve moment records under \texttt{arb/records} and the raw output in \texttt{gp/results64/raw}. Appendix A supplies the original equation and historical comparator.
+
+\newpage
+\pdfbookmark[0]{Appendix D. Central coefficients 24--46}{coeff23}\EIThead{Appendix D. Central coefficients \hfill\small 24--46}
+The table gives the requested order $r$, the estimated value $A_r$, the radius $\rho$ of the full printed Arb ball and the absolute difference $d$ between its full center and the 64-digit GP result. Both $\rho$ and $d$ refer to the unabridged strings in the CSV. The rounded values below are for orientation.
+\begin{center}\small\renewcommand{\arraystretch}{1.31}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\toprule
+No.&Model&$r$&$A_r$ to 12 decimals&$\rho$&$d$\\\midrule
+24&NEW-R6-002&6&$262.119569221017$&$4.84\cdot10^{-49}$&$1.30\cdot10^{-49}$\\
+25&NEW-R6-003&6&$251.420661275575$&$4.61\cdot10^{-49}$&$8.05\cdot10^{-50}$\\
+26&NEW-R6-004&6&$227.257195379548$&$5.44\cdot10^{-49}$&$1.16\cdot10^{-49}$\\
+27&NEW-R6-005&6&$489.069870401277$&$7.48\cdot10^{-49}$&$3.17\cdot10^{-49}$\\
+28&NEW-R6-006&6&$263.592827749125$&$6.54\cdot10^{-49}$&$2.14\cdot10^{-49}$\\
+29&NEW-R6-007&6&$244.399846552909$&$4.66\cdot10^{-49}$&$2.20\cdot10^{-50}$\\
+30&NEW-R6-008&6&$339.315435501973$&$8.18\cdot10^{-49}$&$3.57\cdot10^{-49}$\\
+31&NEW-R6-009&6&$184.131004442137$&$8.63\cdot10^{-49}$&$3.79\cdot10^{-49}$\\
+32&NEW-R6-010&6&$357.966706104306$&$9.32\cdot10^{-49}$&$4.46\cdot10^{-49}$\\
+33&NEW-R6-011&6&$178.644043455936$&$7.69\cdot10^{-49}$&$2.62\cdot10^{-49}$\\
+34&NEW-R6-012&6&$178.718502560103$&$7.91\cdot10^{-49}$&$2.47\cdot10^{-49}$\\
+35&NEW-R6-013&6&$269.656651110406$&$6.90\cdot10^{-49}$&$1.06\cdot10^{-49}$\\
+36&NEW-R6-014&6&$230.897860668130$&$6.45\cdot10^{-49}$&$5.49\cdot10^{-50}$\\
+37&NEW-R6-015&6&$220.610237645044$&$3.02\cdot10^{-48}$&$2.40\cdot10^{-48}$\\
+38&NEW-R6-016&6&$257.815343560506$&$6.92\cdot10^{-49}$&$4.26\cdot10^{-50}$\\
+39&NEW-R6-017&6&$283.414091202353$&$3.36\cdot10^{-48}$&$2.70\cdot10^{-48}$\\
+40&NEW-R6-018&6&$187.130070378398$&$8.31\cdot10^{-49}$&$1.27\cdot10^{-49}$\\
+41&NEW-R6-019&6&$341.524887113836$&$2.28\cdot10^{-48}$&$1.53\cdot10^{-48}$\\
+42&NEW-R6-020&6&$218.727877817464$&$5.00\cdot10^{-48}$&$4.24\cdot10^{-48}$\\
+43&NEW-R6-021&6&$254.790700214848$&$7.91\cdot10^{-49}$&$2.21\cdot10^{-50}$\\
+44&NEW-R6-022&6&$247.316012335125$&$4.85\cdot10^{-48}$&$3.90\cdot10^{-48}$\\
+45&NEW-R6-023&6&$262.406734301052$&$2.58\cdot10^{-48}$&$9.61\cdot10^{-49}$\\
+46&NEW-R6-024&6&$275.294536513721$&$2.09\cdot10^{-48}$&$4.59\cdot10^{-49}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Reading the table.} The Taylor coefficient is the derivative divided by $r!$. For each row $d$ plus half a unit of the last printed GP digit is at most $\rho$. The numerical target and the lower-degree tests are reported separately.
+
+\textbf{Source files.} See \texttt{L\_coefficients\_46\_R04.csv}, the per-curve moment records under \texttt{arb/records} and the raw output in \texttt{gp/results64/raw}. Appendix A supplies the original equation and historical comparator.
+
+\newpage
+\pdfbookmark[0]{Appendix E}{sec25}\section*{Appendix E | Core.lean \hfill\small 1 of 4}\vspace{-3pt}
+{\small Lean 4.20.0\quad \RunLeanA\hfill Axiom audit\quad \RunAxioms}\par
+\begin{lstlisting}
+import Std
+namespace Paper34
+
+def Compatible (e D m k : Nat) : Prop :=
+  D * (m*m) ≤ D * (k*k) + e * (m*m) ∧
+  D * (k*k) ≤ D * (m*m) + e * (m*m)
+
+def recoveryGap (m : Nat) : Nat := m*m - (m-1)*(m-1)
+
+/-- Monotonicity of multiplication with positive indices. -/
+theorem sqMono {a b : Nat} (h : a ≤ b) : a*a ≤ b*b :=
+  Nat.mul_le_mul h h
+\end{lstlisting}
+\smallskip
+For integers $e,D,m,k$ the two inequalities in \texttt{Compatible} encode the closed interval after multiplying through by $Dm^2$. The expression \texttt{recoveryGap} uses truncated subtraction on natural numbers. For $m\ge1$ the two squares are ordered, so this computes the intended difference.
+\newpage
+\section*{Appendix E | Core.lean \hfill\small 2 of 4}\vspace{-3pt}
+{\small Lean 4.20.0\quad \RunLeanA\hfill Axiom audit\quad \RunAxioms}\par
+\begin{lstlisting}
+/-- Direct square-gap form. The printed 2m-1 identity is independent
+    of the rational/arithmetic interface. -/
+theorem recover (e D m k : Nat) (_hm : 2 ≤ m) (_hk : 1 ≤ k)
+    (h : Compatible e D m k)
+    (hlo : D*((m-1)*(m-1)) + e*(m*m) < D*(m*m))
+    (hhi : D*(m*m) + e*(m*m) < D*((m+1)*(m+1))) :
+    k = m := by
+  unfold Compatible at h
+  by_cases hEq : k = m
+  · exact hEq
+  by_cases hlt : k < m
+  · have hkm : k ≤ m-1 := by omega
+    have hs := Nat.mul_le_mul_left D (sqMono hkm)
+    omega
+  · have hmk : m+1 ≤ k := by omega
+    have hs := Nat.mul_le_mul_left D (sqMono hmk)
+    omega
+\end{lstlisting}
+\smallskip
+If $k\ne m$, either $k\le m-1$ or $k\ge m+1$. Monotonicity of squaring transfers each comparison to a neighbor bound. The two strict gap premises contradict compatibility in the two branches. The positivity assumptions preserve the statement used later.
+\newpage
+\section*{Appendix E | Core.lean \hfill\small 3 of 4}\vspace{-3pt}
+{\small Lean 4.20.0\quad \RunLeanA\hfill Axiom audit\quad \RunAxioms}\par
+\begin{lstlisting}
+theorem diagonal (e D m : Nat) : Compatible e D m m := by
+  unfold Compatible
+  omega
+
+theorem neighbor (e D m : Nat) (_hm : 2 ≤ m)
+    (h : D*(m*m) ≤ D*((m-1)*(m-1)) + e*(m*m)) :
+    Compatible e D m (m-1) := by
+  unfold Compatible
+  have hle : m-1 ≤ m := by omega
+  have hs := Nat.mul_le_mul_left D (sqMono hle)
+  exact ⟨h, by omega⟩
+
+theorem gap_identity (n : Nat) :
+    (n+1)*(n+1) = n*n + (2*n+1) := by
+  rw [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
+  omega
+
+theorem upper_gap_identity (m : Nat) :
+    (m+1)*(m+1) = m*m + (2*m+1) := gap_identity m
+
+theorem lower_gap_identity (m : Nat) (hm : 1 ≤ m) :
+    m*m = (m-1)*(m-1) + (2*(m-1)+1) := by
+  have he : m-1+1 = m := by omega
+  have hg := gap_identity (m-1)
+  rw [he] at hg
+  exact hg
+\end{lstlisting}
+\smallskip
+The diagonal is always admissible. The lower neighbor becomes admissible when its strict inequality fails. The two gap identities provide the exact difference between successive squares, including the boundary case at $m=1$.
+\newpage
+\section*{Appendix E | Core.lean \hfill\small 4 of 4}\vspace{-3pt}
+{\small Lean 4.20.0\quad \RunLeanA\hfill Axiom audit\quad \RunAxioms}\par
+\begin{lstlisting}
+theorem recover_sharp (e D m k : Nat) (hm : 2 ≤ m) (hk : 1 ≤ k)
+    (h : Compatible e D m k) (hs : e*(m*m) < D*(2*(m-1)+1)) :
+    k = m := by
+  have hlo := lower_gap_identity m (by omega)
+  have hu := upper_gap_identity m
+  have hD : D*(2*(m-1)+1) ≤ D*(2*m+1) :=
+    Nat.mul_le_mul_left D (by omega)
+  apply recover e D m k hm hk h
+  · have hL : D*(m*m) = D*((m-1)*(m-1)) + D*(2*(m-1)+1) :=
+      (congrArg (fun x : Nat => D*x) hlo).trans (Nat.mul_add _ _ _)
+    omega
+  · have hU : D*((m+1)*(m+1)) = D*(m*m) + D*(2*m+1) :=
+      (congrArg (fun x : Nat => D*x) hu).trans (Nat.mul_add _ _ _)
+    omega
+
+end Paper34
+\end{lstlisting}
+\smallskip
+The rank and the BSD formula do not enter this implication. The theorem uses the integer compatibility premise and a lower-gap bound. Separate files \texttt{Check.lean} and \texttt{Relative.lean} contain the numerical boundary tests and rational products.
+\newpage
+\restoregeometry
+\pdfbookmark[0]{References}{refs}
+\begingroup\small
+\begin{thebibliography}{999}
+\setlength{\itemsep}{.39em}
+\bibitem{silver} J. H. Silverman. \emph{The Arithmetic of Elliptic Curves}, 2nd ed. Springer, 2009. \url{https://doi.org/10.1007/978-0-387-09494-6}.
+\bibitem{ps} B. Poonen and M. Stoll. The Cassels--Tate pairing on polarized abelian varieties. \emph{Ann. Math.} 150 (1999), 1109--1149. \url{https://doi.org/10.2307/121064}.
+\bibitem{bsdI} B. J. Birch and H. P. F. Swinnerton-Dyer. Notes on elliptic curves. I. \emph{J. Reine Angew. Math.} 212 (1963), 7--25.
+\bibitem{bsd} B. J. Birch and H. P. F. Swinnerton-Dyer. Notes on elliptic curves. II. \emph{J. Reine Angew. Math.} 218 (1965), 79--108. \url{https://doi.org/10.1515/crll.1965.218.79}.
+\bibitem{zagier} D. Zagier. Modular parametrizations of elliptic curves. \emph{Canad. Math. Bull.} 28 (1985), 372--384. \url{https://doi.org/10.4153/CMB-1985-044-8}.
+\bibitem{meBGZ} J. P. Buhler, B. H. Gross and D. B. Zagier. On the conjecture of Birch and Swinnerton-Dyer for an elliptic curve of rank 3. \emph{Mathematics of Computation} 44 (1985), 473--481. \url{https://doi.org/10.2307/2007967}.
+\bibitem{grosszagier} B. H. Gross and D. B. Zagier. Heegner points and derivatives of $L$-series. \emph{Invent. Math.} 84 (1986), 225--320. \url{https://doi.org/10.1007/BF01388809}.
+\bibitem{miller} R. L. Miller. Proving the Birch and Swinnerton-Dyer conjecture for specific elliptic curves of analytic rank zero and one. \emph{LMS J. Comput. Math.} 14 (2011), 327--350. \url{https://doi.org/10.1112/S1461157011000180}.
+\bibitem{iwasawa} W. Stein and C. Wuthrich. Algorithms for the arithmetic of elliptic curves using Iwasawa theory. \emph{Mathematics of Computation} 82 (2013), 1757--1792. \url{https://doi.org/10.1090/S0025-5718-2012-02649-4}.
+\bibitem{fisher} T. Fisher. On binary quartics and the Cassels--Tate pairing. \emph{Res. Number Theory} 8 (2022), 74. \url{https://doi.org/10.1007/s40993-022-00376-z}.
+\bibitem{elkies} N. D. Elkies and M. Watkins. Elliptic curves of large rank and small conductor. In \emph{Algorithmic Number Theory, ANTS VI}, LNCS 3076, Springer, 2004, 42--56. \url{https://doi.org/10.1007/978-3-540-24847-7_3}.
+\bibitem{twists} M. Watkins, S. Donnelly, N. D. Elkies, T. Fisher, A. Granville and N. F. Rogers. Ranks of quadratic twists of elliptic curves. \emph{Publ. Math. Besan\c{c}on Alg\`ebre Th\'eorie Nombres} 2 (2014), 63--98. \url{https://doi.org/10.5802/pmb.9}.
+\bibitem{seSW} W. A. Stein and M. Watkins. A database of elliptic curves---first report. In \emph{Algorithmic Number Theory, ANTS V}, LNCS 2369, Springer, 2002, 267--275.
+\bibitem{seCrem} J. E. Cremona. \emph{Algorithms for Modular Elliptic Curves}, 2nd ed. Cambridge University Press, 1997. \url{https://johncremona.github.io/book/amec.html}.
+\bibitem{seBal} J. S. Balakrishnan, W. Ho, N. Kaplan, S. Spicer, W. Stein and J. Weigandt. Databases of elliptic curves ordered by height and distributions of Selmer groups and ranks. \emph{LMS Journal of Computation and Mathematics} 19, suppl.~A (2016), 351--370. \url{https://doi.org/10.1112/S1461157016000152}.
+\bibitem{seProj} J. E. Cremona. The L-functions and modular forms database project. \emph{Foundations of Computational Mathematics} 16 (2016), 1541--1553. \url{https://doi.org/10.1007/s10208-016-9306-z}.
+\bibitem{seBrSi} A. Brumer and J. H. Silverman. The number of elliptic curves over $\Q$ with conductor $N$. \emph{Manuscripta Mathematica} 91 (1996), 95--102.
+\bibitem{seCL} J. E. Cremona and M. P. Lingham. Finding all elliptic curves with good reduction outside a given set of primes. \emph{Experimental Mathematics} 16 (2007), 303--312.
+\bibitem{best} A.~J. Best and B.~Matschke, Elliptic curves with good reduction outside of the first six primes. \emph{Arithmetic Geometry, Number Theory, and Computation, Simons Symposia} (2021), 215--235. \url{https://doi.org/10.1007/978-3-030-80914-0_5}.
+\bibitem{seBM} A. Brumer and O. McGuinness. The behavior of the Mordell--Weil group of elliptic curves. \emph{Bulletin of the American Mathematical Society} 23 (1990), 375--382.
+\bibitem{seBek} B. Bektemirov, B. Mazur, W. Stein and M. Watkins. Average ranks of elliptic curves: Tension between data and conjecture. \emph{Bulletin of the American Mathematical Society} 44 (2007), 233--254. \url{https://doi.org/10.1090/S0273-0979-07-01138-X}.
+\bibitem{seWat} M. Watkins. Some heuristics about elliptic curves. \emph{Experimental Mathematics} 17 (2008), 105--125. \url{https://doi.org/10.1080/10586458.2008.10129019}.
+\bibitem{sePPVW} J. Park, B. Poonen, J. Voight and M. M. Wood. A heuristic for boundedness of ranks of elliptic curves. \emph{Journal of the European Mathematical Society} 21 (2019), 2859--2903. \url{https://doi.org/10.4171/JEMS/893}.
+\bibitem{sePR} B. Poonen and E. Rains. Random maximal isotropic subspaces and Selmer groups. \emph{Journal of the American Mathematical Society} 25 (2012), 245--269. \url{https://doi.org/10.1090/S0894-0347-2011-00710-8}.
+\bibitem{seBS2} M. Bhargava and A. Shankar. Binary quartic forms having bounded invariants, and the boundedness of the average rank of elliptic curves. \emph{Annals of Mathematics} 181 (2015), 191--242. \url{https://doi.org/10.4007/annals.2015.181.1.3}.
+\bibitem{seBS3} M. Bhargava and A. Shankar. Ternary cubic forms having bounded invariants, and the existence of a positive proportion of elliptic curves having rank 0. \emph{Annals of Mathematics} 181 (2015), 587--621. \url{https://doi.org/10.4007/annals.2015.181.2.4}.
+\bibitem{seXiao} S. Y. Xiao. Elliptic curves with a rational 2-torsion point ordered by conductor and the boundedness of average rank. \emph{Advances in Mathematics} 446 (2024), article 109681. \url{https://doi.org/10.1016/j.aim.2024.109681}.
+\bibitem{phillips} T. Phillips. Average analytic ranks of elliptic curves over number fields. \emph{Forum Math. Sigma} 13 (2025), e40. \url{https://doi.org/10.1017/fms.2024.127}.
+\bibitem{advanced} J. H. Silverman. \emph{Advanced Topics in the Arithmetic of Elliptic Curves}. Springer, 1994. \url{https://doi.org/10.1007/978-1-4612-0851-8}.
+\bibitem{ogg} A. P. Ogg. Elliptic curves and wild ramification. \emph{American Journal of Mathematics} 89 (1967), 1--21.
+\bibitem{tate} J.~Tate, Algorithm for determining the type of a singular fiber in an elliptic pencil. \emph{Modular Functions of One Variable IV, Lecture Notes in Math.} \textbf{476} (1975), 33--52. \url{https://doi.org/10.1007/BFb0097582}.
+\bibitem{sadek} J. E. Cremona and M. Sadek. Local and global densities for Weierstrass models of elliptic curves. \emph{Mathematical Research Letters} 30 (2023), no.~2, 413--461.
+\bibitem{meHasse} H. Hasse. Zur Theorie der abstrakten elliptischen Funktionenk\"orper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung. \emph{Journal f\"ur die reine und angewandte Mathematik} 175 (1936), 193--208. \url{https://doi.org/10.1515/crll.1936.175.193}.
+\bibitem{finite} J.~B. Friedlander, C.~Pomerance and I.~E. Shparlinski, Finding the group structure of elliptic curves over finite fields. \emph{Bull. Austral. Math. Soc.} \textbf{72} (2005), 251--263. \url{https://doi.org/10.1017/S0004972700035048}.
+\bibitem{dz} R.~Dvornicich and U.~Zannier, Local-global divisibility of rational points in some commutative algebraic groups. \emph{Bull. Soc. Math. France} \textbf{129} (2001), 317--338. \url{https://doi.org/10.24033/bsmf.2399}.
+\bibitem{dp} R.~Dvornicich and L.~Paladino, Local-global questions for divisibility in commutative algebraic groups. \emph{Eur. J. Math.} \textbf{8} (Suppl.~2) (2022), S599--S628. \url{https://doi.org/10.1007/s40879-022-00567-z}.
+\bibitem{paladino} L.~Paladino, Local--global divisibility by 4 in elliptic curves defined over $\mathbb{Q}$. \emph{Ann. Mat. Pura Appl.} \textbf{189} (2010), 17--23. \url{https://doi.org/10.1007/s10231-009-0098-5}.
+\bibitem{descent} B.~M. Bekker and Y.~G. Zarhin, Division by 2 of rational points on elliptic curves. \emph{St. Petersburg Math. J.} \textbf{29}(4) (2018), 683--713. \url{https://doi.org/10.1090/spmj/1512}.
+\bibitem{sieve} N. Bruin and M. Stoll. The Mordell--Weil sieve: proving non-existence of rational points on curves. \emph{LMS J. Comput. Math.} 13 (2010), 272--306. \url{https://doi.org/10.1112/S1461157009000187}.
+\bibitem{simon} D.~Simon, Computing the rank of elliptic curves over number fields. \emph{LMS J. Comput. Math.} \textbf{5} (2002), 7--17. \url{https://doi.org/10.1112/S1461157000000668}.
+\bibitem{schaefer} E. F. Schaefer and M. Stoll. How to do a $p$-descent on an elliptic curve. \emph{Transactions of the American Mathematical Society} 356 (2004), 1209--1231.
+\bibitem{nDescent} J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. Explicit $n$-descent on elliptic curves, I. Algebra. \emph{J. Reine Angew. Math.} 615 (2008), 121--155. \url{https://doi.org/10.1515/CRELLE.2008.012}.
+\bibitem{fisherSills} T. Fisher and G. Sills. Local solubility and height bounds for coverings of elliptic curves. \emph{Math. Comp.} 81 (2012), 1635--1662.
+\bibitem{cassels} J. W. S. Cassels. Arithmetic on curves of genus 1. VIII. On conjectures of Birch and Swinnerton-Dyer. \emph{J. Reine Angew. Math.} 217 (1965), 180--199. \url{https://doi.org/10.1515/crll.1965.217.180}.
+\bibitem{dd} T. Dokchitser and V. Dokchitser. Local invariants of isogenous elliptic curves. \emph{Transactions of the American Mathematical Society} 367 (2015), 4339--4358.
+\bibitem{mazur} B.~Mazur, Modular curves and the Eisenstein ideal. \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{47} (1977), 33--186. \url{https://doi.org/10.1007/BF02684339}.
+\bibitem{seMaz} B. Mazur. Rational isogenies of prime degree, with an appendix by D. Goldfeld. \emph{Inventiones Mathematicae} 44 (1978), 129--162. \url{https://doi.org/10.1007/BF01390348}.
+\bibitem{seKen} M. A. Kenku. On the number of $\Q$-isomorphism classes of elliptic curves in each $\Q$-isogeny class. \emph{Journal of Number Theory} 15 (1982), 199--202. \url{https://doi.org/10.1016/0022-314X(82)90025-7}.
+\bibitem{seChi} G. Chiloyan and \'A. Lozano-Robledo. A classification of isogeny-torsion graphs of $\Q$-isogeny classes of elliptic curves. \emph{Transactions of the London Mathematical Society} 8 (2021), no.~1, 1--34. \url{https://doi.org/10.1112/tlm3.12024}.
+\bibitem{hs} M. Hindry and J. H. Silverman. \emph{Diophantine Geometry. An Introduction}. Springer, 2000. \url{https://doi.org/10.1007/978-1-4612-1210-2}.
+\bibitem{comp} J. H. Silverman. Computing heights on elliptic curves. \emph{Mathematics of Computation} 51 (1988), 339--358.
+\bibitem{stoll} J. S. M\"uller and M. Stoll. Computing canonical heights on elliptic curves in quasi-linear time. \emph{LMS J. Comput. Math.} 19(A) (2016), 391--405. \url{https://doi.org/10.1112/S1461157016000139}.
+\bibitem{silverman90} J. H. Silverman. The difference between the Weil height and the canonical height on elliptic curves. \emph{Math. Comp.} 55 (1990), 723--743.
+\bibitem{cps} J. E. Cremona, M. Prickett and S. Siksek. Height difference bounds for elliptic curves over number fields. \emph{J. Number Theory} 116 (2006), 42--68. \url{https://doi.org/10.1016/j.jnt.2005.03.001}.
+\bibitem{csFloor} J. E. Cremona and S. Siksek. Computing a lower bound for the canonical height on elliptic curves over $\mathbb Q$. In \emph{Algorithmic Number Theory, ANTS VII}, LNCS 4076, Springer, 2006, 275--286. \url{https://doi.org/10.1007/11792086_20}.
+\bibitem{hindrySilverman} M. Hindry and J. H. Silverman. The canonical height and integral points on elliptic curves. \emph{Inventiones Mathematicae} 93 (1988), 419--450. \url{https://webusers.imj-prg.fr/~marc.hindry/MarcJoe.pdf}.
+\bibitem{langHeight} J. H. Silverman. Lang's height conjecture and Szpiro's conjecture. \emph{New York J. Math.} 16 (2010), 1--12.
+\bibitem{bernstein} J. Titi and J. Garloff. Fast determination of the tensorial and simplicial Bernstein forms of multivariate polynomials and rational functions. \emph{Reliable Computing} 25 (2017), 24--37.
+\bibitem{siksek} S. Siksek. Infinite descent on elliptic curves. \emph{Rocky Mountain J. Math.} 25 (1995), 1501--1538. \url{https://doi.org/10.1216/rmjm/1181072159}.
+\bibitem{cohen} H. Cohen. \emph{A Course in Computational Algebraic Number Theory}. Springer, 1993. \url{https://doi.org/10.1007/978-3-662-02945-9}.
+\bibitem{stanley} R. P. Stanley. Smith normal form in combinatorics. \emph{J. Combin. Theory Ser. A} 144 (2016), 476--495. \url{https://doi.org/10.1016/j.jcta.2016.06.013}.
+\bibitem{cassGeom} J. W. S. Cassels. \emph{An Introduction to the Geometry of Numbers}. Springer, 1997. \url{https://doi.org/10.1007/978-3-642-62035-5}.
+\bibitem{hermite} P. M. Gruber and C. G. Lekkerkerker. \emph{Geometry of Numbers}, 2nd ed. North-Holland, 1987.
+\bibitem{serre} J.-P. Serre. \emph{A Course in Arithmetic}. Springer, 1973. \url{https://doi.org/10.1007/978-1-4684-9884-4}.
+\bibitem{conway} J. H. Conway and N. J. A. Sloane. \emph{Sphere Packings, Lattices and Groups}. Springer, 1988. \url{https://doi.org/10.1007/978-1-4757-2016-7}.
+\bibitem{horn} R. A. Horn and C. R. Johnson. \emph{Matrix Analysis}, 2nd ed. Cambridge University Press, 2013. \url{https://doi.org/10.1017/CBO9781139020411}.
+\bibitem{bhatia} R. Bhatia. \emph{Matrix Analysis}. Springer, 1997. \url{https://doi.org/10.1007/978-1-4612-0653-8}.
+\bibitem{brent} R. P. Brent, J.-A. H. Osborn and W. D. Smith. Note on best possible bounds for determinants of matrices close to the identity matrix. \emph{Linear Algebra Appl.} 466 (2015), 21--26. \url{https://doi.org/10.1016/j.laa.2014.09.041}.
+\bibitem{rumpPerturb} S. M. Rump. Estimates of the determinant of a perturbed identity matrix. \emph{Linear Algebra Appl.} 558 (2018), 101--107. \url{https://doi.org/10.1016/j.laa.2018.08.009}.
+\bibitem{golub} G. H. Golub and C. F. Van Loan. \emph{Matrix Computations}, 4th ed. Johns Hopkins University Press, 2013.
+\bibitem{higham} N. J. Higham. \emph{Accuracy and Stability of Numerical Algorithms}, 2nd ed. SIAM, 2002.
+\bibitem{rump} S.~M. Rump, Verification of positive definiteness. \emph{BIT Numer. Math.} \textbf{46} (2006), 433--452. \url{https://doi.org/10.1007/s10543-006-0056-1}.
+\bibitem{moore} R.~E. Moore, R.~B. Kearfott and M.~J. Cloud, \emph{Introduction to Interval Analysis}, SIAM, 2009. \url{https://doi.org/10.1137/1.9780898717716}.
+\bibitem{neumaier} A. Neumaier. \emph{Interval Methods for Systems of Equations}. Cambridge University Press, 1990. \url{https://doi.org/10.1017/CBO9780511526473}.
+\bibitem{rumpVerification} S. M. Rump. Verification methods: rigorous results using floating-point arithmetic. \emph{Acta Numer.} 19 (2010), 287--449.
+\bibitem{rumpDet} S. M. Rump. Verified bounds for the determinant of real or complex point or interval matrices. \emph{J. Comput. Appl. Math.} 372 (2020), 112610. \url{https://doi.org/10.1016/j.cam.2019.112610}.
+\bibitem{meWiles} A. Wiles. Modular elliptic curves and Fermat's Last Theorem. \emph{Annals of Mathematics} 141 (1995), 443--551. \url{https://doi.org/10.2307/2118559}.
+\bibitem{meTaylor} R. Taylor and A. Wiles. Ring-theoretic properties of certain Hecke algebras. \emph{Annals of Mathematics} 141 (1995), 553--572. \url{https://doi.org/10.2307/2118560}.
+\bibitem{mod} C. Breuil, B. Conrad, F. Diamond and R. Taylor. On the modularity of elliptic curves over $\mathbb Q$: Wild 3-adic exercises. \emph{Journal of the American Mathematical Society} 14 (2001), 843--939. \url{https://doi.org/10.1090/S0894-0347-01-00370-8}.
+\bibitem{meAL} A. O. L. Atkin and J. Lehner. Hecke operators on $\Gamma_0(m)$. \emph{Mathematische Annalen} 185 (1970), 134--160. \url{https://doi.org/10.1007/BF01359701}.
+\bibitem{meDiamond} F. Diamond and J. Shurman. \emph{A First Course in Modular Forms}. Graduate Texts in Mathematics 228, Springer, 2005. \url{https://doi.org/10.1007/978-0-387-27226-9}.
+\bibitem{meStein} W. A. Stein. \emph{Modular Forms, a Computational Approach}. Graduate Studies in Mathematics 79, American Mathematical Society, 2007.
+\bibitem{meDeligne} P. Deligne. La conjecture de Weil. I. \emph{Publications Math\'ematiques de l'IH\'ES} 43 (1974), 273--307. \url{https://doi.org/10.1007/BF02684373}.
+\bibitem{meLocal} L. Cowland Kellock and V. Dokchitser. Root numbers and parity phenomena. \emph{Bulletin of the London Mathematical Society} 55 (2023), 2557--2597. \url{https://doi.org/10.1112/blms.12931}.
+\bibitem{meBober} J. W. Bober. Conditionally bounding analytic ranks of elliptic curves. In \emph{ANTS X}, The Open Book Series 1 (2013), 135--144. \url{https://doi.org/10.2140/obs.2013.1.135}.
+\bibitem{zeroth} F. Rodriguez-Villegas. Computing central values of $L$-functions. In \emph{Ranks of Elliptic Curves and Random Matrix Theory}, Cambridge University Press, 2007, 260--272. \url{https://doi.org/10.1017/CBO9780511735158.017}.
+\bibitem{meDok} T. Dokchitser. Computing special values of motivic $L$-functions. \emph{Experimental Mathematics} 13 (2004), 137--149. \url{https://doi.org/10.1080/10586458.2004.10504528}.
+\bibitem{meRub} M. Rubinstein. Computational methods and experiments in analytic number theory. In \emph{Recent Perspectives in Random Matrix Theory and Number Theory}, Cambridge University Press, 2005, 425--510. \url{https://doi.org/10.1017/CBO9780511550492.015}.
+\bibitem{pari} PARI Group. \emph{PARI/GP}, version 2.17.2. University of Bordeaux. Catalogue of functions, elliptic curves. \url{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html}.
+\bibitem{trap} L. N. Trefethen and J. A. C. Weideman. The exponentially convergent trapezoidal rule. \emph{SIAM Review} 56 (2014), 385--458. \url{https://doi.org/10.1137/130932132}.
+\bibitem{meDouble} H. Takahasi and M. Mori. Double exponential formulas for numerical integration. \emph{Publications of the Research Institute for Mathematical Sciences} 9 (1974), no. 3, 721--741. \url{https://doi.org/10.2977/prims/1195192451}.
+\bibitem{mePetras} K. Petras. Self-validating integration and approximation of piecewise analytic functions. \emph{Journal of Computational and Applied Mathematics} 145 (2002), 345--359. \url{https://doi.org/10.1016/S0377-0427(01)00586-6}.
+\bibitem{meQuad} F. Johansson. Numerical integration in arbitrary-precision ball arithmetic. In \emph{Mathematical Software --- ICMS 2018}, LNCS 10931, Springer, 2018, 255--263. \url{https://doi.org/10.1007/978-3-319-96418-8_30}.
+\bibitem{meGamma} F. Johansson. Arbitrary-precision computation of the gamma function. \emph{Maple Transactions} 3 (2023), article 14591. \url{https://doi.org/10.5206/mt.v3i1.14591}.
+\bibitem{anMPFR} L. Fousse, G. Hanrot, V. Lef\`evre, P. P\'elissier and P. Zimmermann. MPFR: A multiple-precision binary floating-point library with correct rounding. \emph{ACM Transactions on Mathematical Software} 33 (2007), article 13. \url{https://doi.org/10.1145/1236463.1236468}.
+\bibitem{anMPFI} N. Revol and F. Rouillier. Motivations for an arbitrary precision interval arithmetic and the MPFI library. \emph{Reliable Computing} 11 (2005), 275--290. \url{https://doi.org/10.1007/s11155-005-6891-y}.
+\bibitem{arb} F. Johansson. Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic. \emph{IEEE Transactions on Computers} 66 (2017), 1281--1292. \url{https://doi.org/10.1109/TC.2017.2690633}.
+\bibitem{agm} J. E. Cremona and T. Thongjunthug. The complex AGM, periods of elliptic curves over $\mathbb C$ and complex elliptic logarithms. \emph{Journal of Number Theory} 133 (2013), 2813--2841.
+\bibitem{carlson} B. C. Carlson. Numerical computation of real or complex elliptic integrals. \emph{Numerical Algorithms} 10 (1995), 13--26.
+\bibitem{knight} J. C. Knight and N. G. Leveson. An experimental evaluation of the assumption of independence in multiversion programming. \emph{IEEE Transactions on Software Engineering} 12 (1986), 96--109.
+\bibitem{demillo} R. A. DeMillo, R. J. Lipton and F. G. Sayward. Hints on test data selection: Help for the practicing programmer. \emph{Computer} 11 (1978), no. 4, 34--41.
+\bibitem{jia} Y. Jia and M. Harman. An analysis and survey of the development of mutation testing. \emph{IEEE Transactions on Software Engineering} 37 (2011), 649--678.
+\bibitem{metamorphic} S. Segura, G. Fraser, A. B. S\'anchez and A. Ruiz-Cort\'es. A survey on metamorphic testing. \emph{IEEE Transactions on Software Engineering} 42 (2016), 805--824.
+\bibitem{krLean4} L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. In \emph{CADE-28}, 2021, 625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+\bibitem{krMathlib} The mathlib Community. The Lean mathematical library. In \emph{CPP}, 2020, 367--381. \url{https://doi.org/10.1145/3372885.3373824}.
+\end{thebibliography}\endgroup
+\end{document}
