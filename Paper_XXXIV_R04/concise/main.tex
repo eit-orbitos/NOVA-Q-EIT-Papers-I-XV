@@ -13,17 +13,19 @@
 \newcommand{\Rpari}{\cite{pari}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4.2pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{ink}Arithmetic of elliptic curves}
 \fancyhead[R]{\small\sffamily Index bounds and central coefficients}
-\fancyfoot[L]{\small\sffamily\color{rust}Preprint \quad R04 \quad 1 January 2027}
+\fancyfoot[L]{\small\sffamily\color{rust}Paper XXXIV \quad R04 \quad 2 January 2027}
 \fancyfoot[R]{\thepage}
 \hypersetup{pdfauthor={Toni Mladenovski and Mihail Mladenski}}
 \begin{document}
 {\sffamily\bfseries\color{ink}\fontsize{20.74}{25}\selectfont\raggedright Sharp index thresholds for square-order recovery from a BSD quotient\par}
 \medskip
-{\sffamily\large \href{https://orcid.org/0009-0009-8343-662X}{Toni Mladenovski} and Mihail Mladenski}\par{\small Independent researchers, Woodland Park, NJ 07424, USA. \quad ORCID (T. Mladenovski) 0009-0009-8343-662X.\par Correspondence to Toni Mladenovski at \href{mailto:info@eitnetworks.org}{info@eitnetworks.org}.}
+{\sffamily\large Toni Mladenovski and Mihail Mladenski}\par{\small Independent researchers, Woodland Park, NJ 07424, USA. \par\smallskip
+\textbf{ORCID} (T. Mladenovski) \href{https://orcid.org/0009-0009-8343-662X}{0009-0009-8343-662X}
+\quad\textbf{Preprint DOI} \href{https://doi.org/10.5281/zenodo.25889663}{10.5281/zenodo.25889663}\par Correspondence to Toni Mladenovski at \href{mailto:info@eitnetworks.org}{info@eitnetworks.org}.}
 \par\medskip
 \textbf{Abstract.} A regulator computed on a full-rank subgroup changes the leading-term quotient in the Birch and Swinnerton-Dyer formula by the square of an unknown index. We ask when an interval centered at one determines a square numerator and what extra information fixes the index. The distance to the lower neighboring square gives a sharp strict inequality. We combine this criterion with a relative determinant enclosure, a Hermite bound and simultaneous local reductions. We formalize the matrix and lattice implications in Lean, including the relation between the determinant of an integral change of basis and the cardinality of the quotient. For 46 elliptic curves over the rationals we recompute Taylor coefficients of orders three through six by shifted Mellin quadrature in ball arithmetic and by direct differentiation in PARI/GP. The two methods share exact local arithmetic. All 46 high-precision decimal results lie in the computed enclosures. All lower-order enclosures contain zero, which leaves exact analytic vanishing open. The conclusion about the order of the Tate--Shafarevich group remains conditional on the leading-term formula and the stated arithmetic hypotheses.
 \par\smallskip
@@ -299,9 +301,10 @@ The two central tasks have different arithmetic content. The input subgroup and 
 \textbf{Online Resource 1.} Per-curve table of equations, requested Taylor degrees, enclosures, numerical derivatives divided by the appropriate factorial, and quotient checks. Decimal fields retain their full displayed precision.
 
 \textbf{Online Resource 2.} Code, proof files, comparison inputs, error components and test transcripts for the two analytical methods, formal proofs and exact rational comparisons. Both numerical drivers derive their coefficients from the equations before the comparison with historical data. The archive includes the scripts and machine-readable records for this check.
+
 \textbf{Use of AI in the methods.} The authors provided the research questions, definitions, proposed theorems and directions for testing. They used personally funded access to OpenAI ChatGPT for mathematical analysis, numerical calculations, code, Lean proof development, testing and manuscript drafting. The authors retain responsibility for the mathematical claims, interpretation and text.
 \section*{Statements and Declarations}
-\textbf{Data and code availability.} The 46 equations, numerical results and reproduction scripts accompany the manuscript in Online Resources 1 and 2. The earlier height and saturation records are comparison inputs. Data and code are also available in the \href{https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXXIV_R04}{project repository}. The earlier computational records are distinguished from the present calculations.
+\textbf{Data and code availability.} The 46 equations, numerical results and reproduction scripts accompany the manuscript in Online Resources 1 and 2. The earlier height and saturation records are comparison inputs. The extended preprint and its data have identifier \href{https://doi.org/10.5281/zenodo.25889663}{10.5281/zenodo.25889663}. Code and results are also available in the \href{https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXXIV_R04}{project repository}. 
 
 
 
