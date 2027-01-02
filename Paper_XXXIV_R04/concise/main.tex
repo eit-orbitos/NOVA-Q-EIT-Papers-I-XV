@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[top=2.4cm,bottom=2.5cm,left=2.45cm,right=2.45cm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{RGB}{14,78,87}
+\definecolor{rust}{RGB}{142,54,9}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Sharp index thresholds for square-order recovery from a BSD quotient}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Rheading}[2]{\subsection*{#2}}
+\newcommand{\Rmod}{\cite{mod}}
+\newcommand{\Rtrap}{\cite{trap}}
+\newcommand{\Rarb}{\cite{arb}}
+\newcommand{\Rpari}{\cite{pari}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Arithmetic of elliptic curves}
+\fancyhead[R]{\small\sffamily Index bounds and central coefficients}
+\fancyfoot[L]{\small\sffamily\color{rust}Preprint \quad R04 \quad 1 January 2027}
+\fancyfoot[R]{\thepage}
+\hypersetup{pdfauthor={Toni Mladenovski and Mihail Mladenski}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{20.74}{25}\selectfont\raggedright Sharp index thresholds for square-order recovery from a BSD quotient\par}
+\medskip
+{\sffamily\large \href{https://orcid.org/0009-0009-8343-662X}{Toni Mladenovski} and Mihail Mladenski}\par{\small Independent researchers, Woodland Park, NJ 07424, USA. \quad ORCID (T. Mladenovski) 0009-0009-8343-662X.\par Correspondence to Toni Mladenovski at \href{mailto:info@eitnetworks.org}{info@eitnetworks.org}.}
+\par\medskip
+\textbf{Abstract.} A regulator computed on a full-rank subgroup changes the leading-term quotient in the Birch and Swinnerton-Dyer formula by the square of an unknown index. We ask when an interval centered at one determines a square numerator and what extra information fixes the index. The distance to the lower neighboring square gives a sharp strict inequality. We combine this criterion with a relative determinant enclosure, a Hermite bound and simultaneous local reductions. We formalize the matrix and lattice implications in Lean, including the relation between the determinant of an integral change of basis and the cardinality of the quotient. For 46 elliptic curves over the rationals we recompute Taylor coefficients of orders three through six by shifted Mellin quadrature in ball arithmetic and by direct differentiation in PARI/GP. The two methods share exact local arithmetic. All 46 high-precision decimal results lie in the computed enclosures. All lower-order enclosures contain zero, which leaves exact analytic vanishing open. The conclusion about the order of the Tate--Shafarevich group remains conditional on the leading-term formula and the stated arithmetic hypotheses.
+\par\smallskip
+\textbf{Keywords}\quad elliptic curves, Mordell--Weil lattices, canonical height, saturation, interval arithmetic, formal verification
+
+\textbf{Mathematics Subject Classification (2020)}\quad 11G05, 11G40, 11Y40, 65G20
+\section{The observation and its limits}
+Let $E/\mathbb Q$ be an elliptic curve, $T=E(\mathbb Q)_{\rm tors}$ and $L=E(\mathbb Q)/T$. Write $S$ for a subgroup of full rank $r$ in $L$, with index $m$. Use the pairing convention specified below. The regulator satisfies $R_S=m^2R_L$. For period $\Omega$, product $C$ of finite Tamagawa factors and $t=\#T$, write
+\[
+ Q_S=\frac{L^{(r)}(E,1)t^2}{r!\,\Omega C R_S}.
+\]
+Assume the analytic rank is $r$, the Birch and Swinnerton-Dyer (BSD) leading-term identity is valid with the chosen normalizations, and the Tate--Shafarevich group is finite of order $k^2$. Then $Q_S=k^2/m^2$. We study a centered error bound $|Q_S-1|\le e/D$ with integral $0<e<D$. These assumptions are distinct from the numerical calculation of the coefficient. For background on heights and the pairing see \cite{silver,ps}.
+
+\textbf{Scope of the result.} Our aim is to make the dependencies of the index test explicit. Even at zero observational error every positive diagonal pair $(k,m)=(m,m)$ is compatible. We first determine exactly which precision suffices at a prescribed index. The lattice calculation and reduction maps then yield a separate finite test. Spectral perturbation and Hermite's inequality are classical inputs. The formal proofs make their use in the recovery implication explicit.
+\section{Which integers can the window select?}
+\textbf{Theorem 1 (sharp recovery).} For a fixed $m\ge2$, $k=m$ is the unique positive integer consistent with the error interval if and only if
+\[
+ em^2<D(2m-1).
+\]
+\textit{Proof.} For $k<m$, $m^2-k^2\ge m^2-(m-1)^2=2m-1$. For $k>m$, $k^2-m^2\ge2m+1$. The strict inequality excludes both sides. At equality or failure, $k=m-1$ is positive and consistent. The diagonal $k=m$ is always consistent. For $m=1$, $k=1$ is unique for any $0<e<D$.
+
+\textbf{Theorem 2 (monotonicity).} If the test holds at $M$, it holds at every $2\le m\le M$. Set $d=M-m$. Direct expansion gives
+\[
+ (2m-1)M^2-(2M-1)m^2=d[2m(m-1)+(2m-1)d]\ge0.
+\]
+Thus $(2m-1)/m^2$ decreases with $m$, and failure at $M+1$ forces failure for all larger indices. Two adjacent integer comparisons certify the full cutoff. Solving $em^2-2Dm+D<0$ gives the upper root $(D+\sqrt{D(D-e)})/e$. Choose the greatest integer strictly below it. Our binary search uses integers only and handles equality exactly.
+
+\textbf{Theorem 3 (rounding consistency).} For a positive integer scale $d$ and two determinants $u,v$ printed in millionths, the intervals $[u-1/2,u+1/2]$ and $d^2[v-1/2,v+1/2]$ intersect if and only if
+\[
+ 2|u-d^2v|\le1+d^2.
+\]
+\textit{Proof.} The distance between interval centers must not exceed their combined radii. All pairs pass. The 46 pairs include 30 with $d=1$, 15 with $d=3$ and one with $d=5$. For example, changing $u=v$ to $u=v+2$ with $d=1$ violates the inequality. This checks rounding consistency. Absolute regulator and saturation require separate evidence.
+
+\textbf{Theorem 4 (ambiguity and transport).} For every positive $m$, $(k,m)=(m,m)$ gives $Q_S=1$. Even exact observation cannot distinguish $(1,1)$ from $(3,3)$. If $P\subseteq S\subseteq L$ and $d=[S:P]$, then $G_P=V^tG_SV$ for a basis change $V$ with $|\det V|=d$. Hence
+\[
+ R_P=d^2R_S,\quad Q_P=Q_S/d^2,\quad [L:P]=d[L:S].
+\]
+This is a statement about changing the lattice. A relative enlargement may be completely certified while $S$ still has an unobserved absolute index.
+\section{The integer and local tests}
+Let $L=E(\mathbb Q)/T$ with $T=E(\mathbb Q)_{\rm tors}$. Let $S\subseteq L$ have full rank $r\ge1$ and finite index $m$. Write $R_S=\det G_S=m^2R_L$ for the regulator in the chosen height convention. Throughout, $0<e<D$ are integers and $\epsilon=e/D$. A candidate numerator $N\ge1$ belongs to the centered closed window precisely when
+\[
+           |N-m^2|\le \epsilon m^2.
+\]
+Two separate questions arise. Which integers are allowed by the window at a given $m$? Which indices $m$ can occur for the subgroup under examination?
+
+\textbf{Theorem 5 (integer separation).} For $m\ge2$, the following conditions are equivalent.
+\begin{enumerate}
+\item The window contains only the integer $m^2$.
+\item Every positive integer in the window is a square.
+\item $em^2<D$.
+\end{enumerate}
+When $D\le em^2<D(2m-1)$, the only square in the window is $m^2$, while both $m^2-1$ and $m^2+1$ are admissible nonsquares.
+
+\textit{Proof.} If $em^2<D$, the radius in the numerator is less than one. Integrality forces $N=m^2$, which also proves the second condition. Conversely, if $em^2\ge D$, both adjacent integers are admitted, including at equality. They are positive and satisfy
+\[
+ (m-1)^2<m^2-1<m^2<m^2+1<(m+1)^2.
+\]
+Neither is a square. The nearest distinct square is $(m-1)^2$, at distance $2m-1$. This proves the last assertion with the strict upper endpoint. \hfill$\square$
+
+\textbf{Endpoint example.} For $m=3$ and $\epsilon=1/9$ the full set is $\{8,9,10\}$. Only $9$ is a square. At $\epsilon=5/9$, the square $4$ also enters the closed window.
+
+\textbf{Interpretation.} For an elliptic curve with finite Tate--Shafarevich group, the nondegenerate alternating Cassels--Tate pairing implies square order \cite{ps}. Antisymmetry alone would leave a subtlety at 2. A centered interval always admits $m^2$. Admitting a nonsquare as well indicates insufficient numerical separation. It gives no evidence that the actual order is nonsquare and cannot diagnose a defect of the pairing.
+
+\subsection*{What the local reductions can exclude}
+
+\textbf{Theorem 6 (joint detection of a prime divisor).} Fix a prime $p$. For a finite set $\mathcal Q_p$ of good reduction primes $q$, use the reductions $\rho_q$ and form the map
+\[
+ \Phi_p:S/pS\longrightarrow
+ \prod_{q\in\mathcal Q_p}
+ \frac{E(\mathbb F_q)}{pE(\mathbb F_q)+\rho_q(T)} .
+\]
+If $\Phi_p$ is injective, then $p\nmid m$. If an independent bound $m\le B$ is available and the test succeeds for every prime $p\le B$, then $m=1$. In the square model with $\epsilon<1$, this also forces $k=1$.
+
+\textit{Proof.} Reduction of a lift to $E(\mathbb Q)$ is well defined in the indicated quotient because changing the lift adds an element of $\rho_q(T)$. Multiples of $p$ vanish there. If $p\mid m$, the group $L/S$ has an element $x+S$ of order $p$. Thus $x\notin S$ and $px\in S$. The class of $px$ in $S/pS$ is nonzero, since $px=ps$ with $s\in S$ would imply $x=s$ in the torsion-free group $L$. Its image at every $q$ vanishes. This contradicts injectivity. Any $m>1$ with $m\le B$ has a prime divisor at most $B$. Finally, $|k^2-1|<1$ forces $k=1$. \hfill$\square$
+
+\textbf{Direction of divisibility.} Write $n_q=q+1-a_q$. If $p\nmid n_q$, multiplication by $p$ is invertible on $E(\mathbb F_q)$ and the corresponding target is zero. Such a prime contributes no constraint. The condition $p\mid n_q$ is necessary for a nonzero target. It does not imply injectivity \cite{siksek}.
+
+For $T=0$ and $p\mid n_q$, the simpler homomorphism $P\mapsto[n_q/p]\rho_q(P)$ kills $pL$. Joint injectivity of these maps is sufficient by the same proof. It suffices to test one representative per projective line in $S/pS$, because nonzero scalar multiples have identical vanishing behavior. The simpler maps can discard information. A surviving line is inconclusive.
+
+\textbf{Residual candidates.} For certified exclusions $\mathcal P$, define
+\[
+ \mathcal A(B,\mathcal P)=
+ \{n\in\mathbb Z:1\le n\le B,\ \gcd(n,\textstyle\prod_{p\in\mathcal P}p)=1\}.
+\]
+Then $m\in\mathcal A(B,\mathcal P)$. For $\mathcal P=\{2,3,5,7\}$, a bound $B\le10$ leaves only 1. With $B=11$, the candidate 11 survives even at $Q_S=1$. This distinguishes local exclusion from a full index certificate.
+
+\newpage\subsection*{A certified determinant enclosure}
+
+\textbf{Theorem 7 (spectral perturbation).} Let $A$ be a real symmetric positive definite matrix of size $r$. Suppose $G=A+\Delta$ with $\Delta$ symmetric and $|\Delta_{ij}|\le\delta$. For a certified lower bound $0<\alpha\le\lambda_{\min}(A)$ with $\eta=r\delta/\alpha<1$,
+\[
+ \det A(1-\eta)^r\le\det G\le\det A(1+\eta)^r .
+\]
+Consequently $|\det G-\det A|\le\det A((1+\eta)^r-1)$.
+
+\textit{Proof.} The Frobenius norm bounds the operator norm by $\|\Delta\|_2\le\|\Delta\|_F\le r\delta$. The symmetric matrix $H=A^{-1/2}\Delta A^{-1/2}$ has norm at most $\eta$. Its eigenvalues $\mu_i$ lie in $[-\eta,\eta]$. Since
+\[
+ G=A^{1/2}(I+H)A^{1/2},\qquad
+ \det G=\det A\prod_{i=1}^r(1+\mu_i),
+\]
+each factor is positive and the two-sided estimate follows. The binomial expansion gives $(1+\eta)^r+(1-\eta)^r\ge2$, so the upper deviation also bounds the lower one. \hfill$\square$
+
+\textbf{The cutoff need not increase.} Let $r=6$, $A=I+J$ with $J$ the all-ones matrix and $\delta=10^{-8}$. Here $\lambda_{\min}(A)=1$ and $\det A=7$. The spectral upper excess is $7((1+6\delta)^6-1)<253\delta$.
+
+In the natural interval expansion by permutations, each product has six positive factors with midpoint 1 or 2. For the upper endpoint a positive term takes all upper endpoints and a negative term takes all lower endpoints. Each contributes at least $6(1-\delta)^5\delta$ to the excess by telescoping. The total exceeds $4300\delta$. The same argument bounds the lower deviation from below. Either deviation is at most $720\cdot6\cdot3^5\delta<0.011$. Thus the spectral enclosure is strictly tighter.
+
+Now let the independent numerator factor range over $[7/2,21/2]$ in the quotient by $\det G$. With the wider enclosure the maximum distance from 1 lies in $[1/2,5/9)$, since $7-0.011\le\det G\le7+0.011$. The sharp cutoff $M$ is the largest integer $n\ge1$ satisfying $\epsilon n^2<2n-1$. Here $M=3$ because $7/16<1/2$ and $5/9$ is the threshold at 3. Even an exact determinant at $G=A$ permits $21/(2\cdot7)=3/2$. No valid enclosure can increase $M$ beyond 3. The same example works for every $r\ge6$ with $A=I+J$, numerator $[(r+1)/2,3(r+1)/2]$ and sufficiently small $\delta>0$, since $r!\,r>(r+1)r^2$. Hence no universal gain proportional to $\sqrt{r!}$ follows.
+
+\subsection*{Combining the regulator, local tests and precision}
+
+\textbf{Theorem 8 (conditional index bound and recovery).} Suppose the minimum nonzero canonical height on the \emph{full} lattice $L$ is at least $h_0>0$ and $R_S\le U$. Use the Hermite constant for squared length and set $\Gamma_r=\gamma_r^r$. Define
+\[
+ B=\left\lfloor\sqrt{\frac{\Gamma_r U}{h_0^r}}\right\rfloor,
+ \qquad b=\max\mathcal A(B,\mathcal P).
+\]
+Here $\mathcal P$ consists of primes actually excluded by Theorem 6 or another valid certificate. Then $m\le b$. Under the square-order model the single inequality
+\[
+                      eb^2<D(2b-1)
+\]
+forces $k=m$ for every admissible index. It is sharp for the candidate set alone. If $b=1$, then $k=m=1$.
+
+\textit{Proof.} By the definition of $\gamma_r$ \cite{hermite}, the minimum nonzero squared length on $L$ is at most $\gamma_r R_L^{1/r}$. Consequently
+\[
+ h_0^r\le\Gamma_rR_L=\Gamma_r R_S/m^2,\qquad
+ m^2\le\Gamma_r U/h_0^r.
+\]
+In particular $B\ge1$ for consistent inputs. The local exclusions imply $m\in\mathcal A(B,\mathcal P)$. The function $(2x-1)/x^2$ has derivative $-2(x-1)/x^3$ on $x\ge1$. The threshold at $b$ therefore suffices for all smaller indices by Theorem 1 and its $m=1$ case. For $b\ge2$, failure at $b$ admits $k=b-1$ in the numerical model. It need not be realized by a curve. \hfill$\square$
+
+\textbf{Inverse form.} For any integer $m_0\ge2$, it suffices that
+\[
+ U<\frac{h_0^r}{\Gamma_r}m_0^2,\qquad
+ e(m_0-1)^2<D(2m_0-3).
+\]
+The first inequality forces $m<m_0$. The second forces $k=m$. Choosing $m_0=M+1$ uses the sharp cutoff from Theorem 2. The real period enters through the quotient error. It is absent from the lattice inequality.
+
+\textbf{Counterexample to an exponent change.} The condition $U<(h_0^r/\Gamma_r)(D(2m_0-1)/e)^{r/2}$ need not imply $m<m_0$ or $k=m$. Take $L=\mathbb Z^4$ with squared Euclidean length and $S=\operatorname{diag}(1,1,1,4)L$. Then $m=4$, $R_S=16$, $h_0=1$ and $\Gamma_4=4$. Take $m_0=3$, $e/D=1/2$ and $k=3$. For $U=R_S$ the right side is $10^2/4=25>16$, yet $4\ge3$ and $|9/16-1|=7/16\le1/2$. Both proposed conclusions fail in the stated lattice and quotient model. This example makes no claim of elliptic-curve realization.
+\section{The sample and its arithmetic inputs}
+The fixed cohort has one equation of rank 3, one of rank 4, twenty of rank 5 and twenty-four of rank 6. The identifiers, equations, requested orders, enclosures and independent derivatives are in Online Resource 1. The arithmetic inputs are drawn from the preceding computational study of these equations and are retained as comparison data in Online Resource 2. Methods for height differences and finite-index tests are discussed in \cite{cps,siksek}. We make no statistical assertion about a wider population.
+
+\textbf{Height convention.} For primitive coordinates $(X:Z)$ put $N_x=\max(|X|,|Z|)$ and
+\[
+ H(P)=\lim_{n\to\infty}4^{-n}\log N_x(x(2^nP)).
+\]
+Diagonal pairing entries are $H(P_i)$, and off-diagonal entries are $(H(P_i+P_j)-H(P_i)-H(P_j))/2$. When using $\widehat h=H/2$, scale $h_0$ by $1/2$ and both $R_S$ and $U$ by $2^{-r}$. The quotient $\Gamma_r U/h_0^r$ is invariant under this consistent change.
+
+For reproducibility we summarize the previous height argument. For the integral Weierstrass invariants $b_i$ and discriminant $\Delta_E$, write
+\[
+ F=X^4-b_4X^2Z^2-2b_6XZ^3-b_8Z^4,\quad
+ G=4X^3Z+b_2X^2Z^2+2b_4XZ^3+b_6Z^4.
+\]
+For a rational point, any $p^d$ dividing $\gcd(F,G)$ must have $p\nmid Z$. Translate the point to the origin over $\mathbb Z_p$. The translated $b'_6=G(x,1)$ and $b'_8=xG(x,1)-F(x,1)$ are divisible by $p^d$, hence so is $(b'_4)^2$. In particular $p^d\mid\Delta_E$. As $a'_6=0$, $b'_6=(a'_3)^2$ and $b'_8=a'_2(a'_3)^2-a'_1a'_3a'_4-(a'_4)^2$, both $a'_3$ and $a'_4$ vanish modulo $p$. Thus $p^2\mid\Delta_E$. This bounds the cancellation by $M_\Delta=\prod_{p^v\parallel\Delta_E,\ v\ge2}p^v$.
+
+On the four real unit charts, exact Bernstein coefficients on a finite dyadic cover bound one of $\pm F,\pm G$ below by $2^{-s}$ on each leaf. For $C_E=2^s M_\Delta$ and $N_n=N_x(x(2^nP))$, one gets $N_{n+1}\ge N_n^4/C_E$ and
+\[
+ H(P)\ge\frac{\log(N_n^3/C_E)}{3\cdot4^n}.
+\]
+The case $n=0$ handles $N_0$ beyond the stored box. Inside it, $x=u/d^2$ in lowest terms by the valuation of the Weierstrass equation. Testing whether $d^6G(x,1)$ is a nonnegative integer square exhausts the rational coordinates. The archived calculation takes the minimum over all such cases and the exterior. Its data include 2,731 curve-coordinate pairs. The earlier certificates are inputs to this comparison.
+
+With the certified floors $0.668\le h_0\le3.471$ and the saved regulator upper endpoints we use $\Gamma_3=2$, $\Gamma_4=4$, $\Gamma_5=8$ and $\Gamma_6=64/3$ \cite{hermite}. The result is
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Index bound $B$&1&2&3&4&8&9&12&14\\\midrule
+Number of curves&21&15&4&2&1&1&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+Twenty-one rows require no local prime exclusion. Of the 46 necessary model-prime tests on the other 25 rows, 43 occur among the 184 tests at $p=2,3,5,7$. The three remaining tests use $p=11$ on \texttt{NEW-R5-007}, and $p=11,13$ on \texttt{NEW-R6-004}. The last auxiliary primes in their chains are 443, 409 and 503, respectively. All required intersections are empty. This proves saturation in the rational span under the stated arithmetic inputs. The full-group conclusion also uses the previously computed algebraic upper ranks.
+
+\section{Independent numerical methods}
+\Rheading{10}{Recomputing the central Taylor coefficients}
+For each integral equation with conductor $N$, root number $w$ and requested coefficient order $r$, define
+\[
+ \beta=\frac{2\pi}{\sqrt N},\qquad
+ f(t)=\sum_{n\ge1}a_n e^{-\beta nt},\qquad
+ g(u)=e^u f(e^u),\qquad A_j=[z^j]L(E,1+z).
+\]
+The requested number is $A_r=L^{(r)}(E,1)/r!$. We reserve the term \emph{leading coefficient} for the case where all lower coefficients actually vanish. The calculation takes the integer $r$ as input. A rank inferred from the same calculation could otherwise obscure that distinction.
+
+\textbf{Starting data.} Each analytic driver reads only the model identifier, five integral coefficients and $r$. The comparison stage reads the historical enclosures after both evaluations. The two fresh routes share exact PARI arithmetic on the elliptic curve, including local information used to generate Fourier coefficients. Neither uses an old value of $A_r$, a period, a regulator or the predicted order of a group to compute a new coefficient.
+
+\textbf{Mellin identity.} Modularity \Rmod\ gives $g(-u)=w g(u)$. Integration term by term for large real part, followed by continuation, gives
+\[
+ \int_{\mathbb R}g(u)e^{zu}\,du
+ =\beta^{-1-z}\Gamma(1+z)L(E,1+z).
+\]
+In the strip used below the exponential falloff at both ends permits differentiation under the integral. Set
+\[
+ I_j=\int_{\mathbb R}g(u)\frac{u^j}{j!}\,du,\qquad
+ L(E,1+z)=\frac{\beta e^{z\log\beta}}{\Gamma(1+z)}
+           \sum_{j\ge0} I_j z^j .
+\]
+We evaluate all terms through $j=r$ by polynomial multiplication. Multiplication by the constant factor alone would omit contributions from lower moments. A moment with $w(-1)^j=-1$ vanishes by symmetry. This parity statement concerns the completed function. Convolution with the nonconstant multiplier is essential.
+
+\textbf{Implementation.} Each model passed the unchanged minimal-model transformation check. We used \texttt{ellglobalred}, \texttt{ellrootno} and \texttt{ellan}. The two precision settings share an integer vector of sufficient length, regenerated from the equation. A separate derivative evaluation is described below.
+\Rheading{10A}{A rigorous bound for the Mellin computation}
+Use the shifted mesh $u_k=(k+1/2)h$ with $h=1/H$. Reflection pairs the two half-lines, with no special node at zero. The bound $|a_n|\le d(n)\sqrt n\le2n$ follows from the local Euler factors and the Hasse bound. Here $d(n)$ counts divisors. For $x\ge0$ and $|v|\le1$, $\cos v>1/2$ and
+\[
+ |g(x+iv)|\le 2e^x\sum_{n\ge1}ne^{-n\beta e^x\cos v}
+ \le 8\beta^{-2}e^{-x}.
+\]
+The second step uses $e^{-y}/(1-e^{-y})^2\le y^{-2}$. Reflection gives the bound with $|x|$ on the other half-line. Since $\int_0^\infty e^{-x}(x+1)^j/j!\,dx\le e$, either horizontal boundary has integral norm at most $16e/\beta^2$ after weighting. Apply the strip trapezoid estimate \Rtrap\ to the translated integrand. Its error is bounded by
+\[
+ E_{\rm strip}=\frac{96}{\beta^2(\exp(2\pi H)-1)}.
+\]
+At $u_k>0$ write $t=e^{u_k}$, $y=\beta t$, $q=e^{-y}$ and take $M=\lceil B_f/y\rceil$ with outward rounding. The error in $g$ before weighting is at most
+\[
+ 2t\sum_{n>M}n q^n
+ =\frac{2tq^{M+1}(1+M(1-q))}{(1-q)^2}.
+\]
+The program adds these bounds with weights $2h u_k^j/j!$. Let $u_*$ be the first omitted positive node, with $y>2B_f$. Splitting the exponential into two halves gives $|g(u)|\le8\beta^{-2}\exp(-B_f-u)$ for the omitted nodes. The inequality $u^j/j!\le 2^j e^{u/2}$ then gives the two-sided tail
+\[
+ E_{{\rm mesh},j}=\frac{16\cdot2^j h\,e^{-B_f-u_*/2}}{\beta^2(1-e^{-h/2})}.
+\]
+We add the three error budgets to the Arb balls before series multiplication \Rarb. The settings $(H,B_f,\mathrm{bits})=(16,108,192)$ and $(21,140,256)$ use different nodes and cutoffs. The larger run evaluated 1,221,176,409 Fourier terms across all nodes and curves. Its intervals lie inside their 192-bit counterparts in all 46 cases.
+\Rheading{10B}{Direct differentiation and independent comparisons}
+The second analytic route uses \texttt{lfun(E,1,r)/r!} in a fresh PARI/GP 2.17.2 process for each row and precision \Rpari. We requested 32, 42 and 64 significant digits, corresponding on this build to 128, 192 and 256 working bits. A power-series evaluation on one curve at each order checked the factorial convention.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantities compared & Maximum absolute distance & Row\\\midrule
+GP, 32 vs.\ 42 digits & $4.365291028\,10^{-30}$&31\\
+GP, 42 vs.\ 64 digits & $4.93618\,10^{-40}$&37\\
+GP, 42 digits vs.\ prior center & $4.61750705\,10^{-24}$&39\\
+GP, 64 digits vs.\ new Arb center & $4.23511063\,10^{-48}$&42\\
+\bottomrule
+\end{tabular}
+\end{center}
+The older discrepancy of about $4.6175\,10^{-24}$ arises from the precision of the stored center for \texttt{NEW-R6-017}. Its original radius was $7.01\,10^{-24}$. The first line is the direct comparison between the two requested decimal precisions. A third statistic, the earlier maximum discrepancy between two saved algorithms, was $2.016352403976\,10^{-24}$. The three quantities measure different effects.
+
+Each 64-digit output, even enlarged by half a unit of its last printed digit, lies inside the new 256-bit enclosure. This check concerns decimal rounding. A floating evaluation in GP has no rigorous error bound from the printed digits alone. On rows 1, 2, 3 and 23 of Online Resource 1, a 32- or 42-digit printed point falls outside the much narrower historical ball. Each rounding interval remains compatible with the higher precision evaluation. All 46 unscaled derivatives, sign reversals and deliberate shifts by ten radii fail the new membership test, giving 138 rejected controls.
+
+\textbf{What is established.} Every requested coefficient is positive. All 251 coefficients of lower order across the 46 curves have enclosures containing zero. Thus the analytic order is at most $r$. The analytic order would equal $r$ if the remaining lower derivatives vanished exactly. This last step is open.
+
+In a separate test we recompute $Q_S$ using the new $A_r$ and the saved period and regulator balls. All 46 quotient intervals contain one and all sharp inequalities hold at the respective bounds $B$. This conclusion depends on the other factors in the quotient.
+\begin{center}
+\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Row&Model&$r$&$A_r$ rounded&Full ball radius\\\midrule
+1&NEW-R3-5077a1&3&$1.731849900119$&$4.32\cdot10^{-54}$\\
+2&234446a1&4&$8.943847395901$&$6.94\cdot10^{-53}$\\
+3&NEW-R5-001&5&$30.285687553865$&$2.07\cdot10^{-51}$\\
+42&NEW-R6-020&6&$218.727877817464$&$5.00\cdot10^{-48}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Selected coefficients.} We show the first row at each of orders 3, 4 and 5 and the widest displayed 256-bit ball for order 6. The radii refer to the unrounded centers in Online Resource 1.
+
+\Rheading{10C}{Kernel proofs for Theorems 7 and 8}
+\textbf{Theorem 7.} In \texttt{Theorem7Real.lean}, the theorem \texttt{Paper34Real.theorem7} works over arbitrary finite real matrix dimensions. It takes a positive definite $A$, a symmetric error matrix $\Delta$, an entry bound $\delta$, and a positive lower bound $\alpha$ for every eigenvalue of $A$. The two key estimates are
+\[
+ |x^{\mathsf T}\Delta x|
+ \le\delta\Big(\sum_i|x_i|\Big)^2
+ \le r\delta\sum_i x_i^2,\qquad
+ \alpha\sum_i x_i^2\le x^{\mathsf T}Ax.
+\]
+The code obtains the second inequality by orthogonal diagonalization. The file \texttt{InvLower.lean} proves the lower-eigenvalue estimate used with inverse row sums. With $\eta=r\delta/\alpha<1$ the two inequalities imply
+$(1-\eta)A\preceq G\preceq(1+\eta)A$ and positivity of $G$.
+
+For $0\prec X\preceq Y$, conjugating $Y-X$ by $X^{-1/2}$ gives a positive semidefinite matrix $Z$. Each eigenvalue of $I+Z$ is at least one, so $\det(I+Z)\ge1$. Undoing the conjugation gives $\det X\le\det Y$. The Lean proof derives this comparison and the absolute deviation bound. A second proof in \texttt{Spectral7.lean} uses triangular pivots under explicit factorization laws. The primary real-matrix result is independent of that interface.
+
+\textbf{Theorem 8.} In \texttt{Index8.lean}, \texttt{Paper34T8.index\_theorem8} starts with an integral basis of a free abelian group and an integral basis of a finite-index subgroup. For the coordinate change $V$, the proof obtains
+\[
+ \#(L/S)=|\det V|,\qquad \det(V^{\mathsf T}GV)=\#(L/S)^2\det G.
+\]
+The powered Hermite constant $\Gamma_r=\gamma_r^r$ is the least upper bound of $t^r/\det G$ over positive definite real Gram matrices $G$ and $t\ge0$ satisfying $t\le z^{\mathsf T}Gz$ for every nonzero $z\in\mathbb Z^r$. Instantiation gives $h_0^r\le\gamma_r^r R_L$. The code proves the square-root floor, the maximum residual index by a gcd search and the sharp numerical implication. The inverse is \texttt{inverse\_real}.
+
+\textbf{Scope.} The combined audit covers 504 named theorems across 18 modules. The 46 specializations retain their height and local-exclusion premises. The numerical values of the Hermite constants, the point enumeration, analytic calculation and the leading-term conjecture are outside these kernel proofs.
+
+\section{Interpretation and reproducibility}
+The two central tasks have different arithmetic content. The input subgroup and an independent height lower bound restrict the possible indices. The real determinant theorem controls changes to a regulator bound. Analytical precision restricts a numerator at a fixed index. The separate reductions then remove the surviving index factors. An interval containing one never supplies the missing BSD hypotheses by itself.
+
+\textbf{Online Resource 1.} Per-curve table of equations, requested Taylor degrees, enclosures, numerical derivatives divided by the appropriate factorial, and quotient checks. Decimal fields retain their full displayed precision.
+
+\textbf{Online Resource 2.} Code, proof files, comparison inputs, error components and test transcripts for the two analytical methods, formal proofs and exact rational comparisons. Both numerical drivers derive their coefficients from the equations before the comparison with historical data. The archive includes the scripts and machine-readable records for this check.
+\textbf{Use of AI in the methods.} The authors provided the research questions, definitions, proposed theorems and directions for testing. They used personally funded access to OpenAI ChatGPT for mathematical analysis, numerical calculations, code, Lean proof development, testing and manuscript drafting. The authors retain responsibility for the mathematical claims, interpretation and text.
+\section*{Statements and Declarations}
+\textbf{Data and code availability.} The 46 equations, numerical results and reproduction scripts accompany the manuscript in Online Resources 1 and 2. The earlier height and saturation records are comparison inputs. Data and code are also available in the \href{https://github.com/eit-orbitos/NOVA-Q-EIT-Papers-I-XV/tree/main/Paper_XXXIV_R04}{project repository}. The earlier computational records are distinguished from the present calculations.
+
+
+
+\textbf{Author contributions.} Toni Mladenovski and Mihail Mladenski report equal contributions (50\% each). They jointly formulated the research questions, definitions and theorem statements, developed the research strategy, designed tests and analysed the results. Their collaboration began in April and included six months of work on these questions.
+
+\textbf{Funding.} The authors paid for the AI tools themselves. This research was self-funded and received no external funding.
+
+\textbf{Competing interests.} Toni Mladenovski owns EIT Networks LLC. The authors declare no other relevant financial or non-financial interests.
+\newpage
+\begin{thebibliography}{10}
+\bibitem{silver} Silverman, J.H. The Arithmetic of Elliptic Curves, 2nd ed. Springer (2009). \url{https://doi.org/10.1007/978-0-387-09494-6}
+\bibitem{ps} Poonen, B., Stoll, M. The Cassels--Tate pairing on polarized abelian varieties. Ann. Math. 150, 1109--1149 (1999). \url{https://doi.org/10.2307/121064}
+\bibitem{cps} Cremona, J.E., Prickett, M., Siksek, S. Height difference bounds for elliptic curves over number fields. J. Number Theory 116, 42--68 (2006). \url{https://doi.org/10.1016/j.jnt.2005.03.001}
+\bibitem{siksek} Siksek, S. Infinite descent on elliptic curves. Rocky Mountain J. Math. 25, 1501--1538 (1995). \url{https://doi.org/10.1216/rmjm/1181072159}
+\bibitem{hermite} Gruber, P.M., Lekkerkerker, C.G. Geometry of Numbers, 2nd ed. North-Holland (1987).
+\bibitem{mod} Breuil, C., Conrad, B., Diamond, F., Taylor, R. On the modularity of elliptic curves over $\mathbb Q$. Wild 3-adic exercises. J. Am. Math. Soc. 14, 843--939 (2001). \url{https://doi.org/10.1090/S0894-0347-01-00370-8}
+\bibitem{trap} Trefethen, L.N., Weideman, J.A.C. The exponentially convergent trapezoidal rule. SIAM Rev. 56, 385--458 (2014). \url{https://doi.org/10.1137/130932132}
+\bibitem{arb} Johansson, F. Arb. Efficient arbitrary-precision midpoint-radius interval arithmetic. IEEE Trans. Comput. 66, 1281--1292 (2017). \url{https://doi.org/10.1109/TC.2017.2690633}
+\bibitem{pari} The PARI Group. PARI/GP version 2.17.2. Universit\'e de Bordeaux. \url{https://pari.math.u-bordeaux.fr/}
+\end{thebibliography}
+\end{document}
